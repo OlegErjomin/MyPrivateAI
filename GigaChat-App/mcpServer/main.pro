@@ -49,6 +49,11 @@ clauses
 class predicates
     loop : (inputStream Stream).
     processLine : (string Input).
+    processRequest : (jsonValue Request).
+    parseRequest : (string Line) -> jsonValue Request.
+    writeResponse : (jsonValue Response).
+    writeRequestError : (jsonValue Request, integer Code, string Message).
+    writeError : (jsonValue Id, integer Code, string Message).
 
 clauses
     loop(Stream) :-
@@ -64,27 +69,60 @@ clauses
         end if.
 
     processLine(Line) :-
+        Request = parseRequest(Line),
+        if n = Request then
+            writeError(n, -32700, "Parse error")
+        elseif o(_) = Request then
+            processRequest(Request)
+        else
+            writeError(n, -32600, "Invalid Request")
+        end if.
+
+    processRequest(Request) :-
         try
-            Value = json::fromString(Line), % placeholder: parse
-            %if Value = json::o(Json) then
-            %Id = Json:get("id"),
-            addMissingParams(Value),
-            Future = submit({  = api:callApi_async(session, Value) }),
+            addMissingParams(Request),
+            Future = submit({  = api:callApi_async(session, Request) }),
             Result = Future:getResult(),
             if async\futureDomains::success_(Response) = Result then
-                if n <> Response then
-                    Output = stdio::outputStream,
-                    %Output:setMode(stream::utf8_mode),
-                    Output:write(json::asString(Response), "\n"),
-                    Output:flush()
-                end if
+                writeResponse(Response)
             else
-                session:log("Call did not complete")
+                writeRequestError(Request, -32603, "Internal error")
             end if
-            %end if
         catch TraceId do
-            session:log(string::format("Error processing line: %", exceptionDump::dumpToString(TraceId)))
+            session:log(string::format("Error processing line: %", exceptionDump::dumpToString(TraceId))),
+            writeRequestError(Request, -32603, "Internal error")
         end try.
+
+    parseRequest(Line) = Request :-
+        try
+            Request = json::fromString(Line)
+        catch TraceId do
+            session:log(string::format("Error parsing request: %", exceptionDump::dumpToString(TraceId))),
+            Request = n
+        end try.
+
+    writeResponse(Response) :-
+        if n <> Response then
+            Output = stdio::outputStream,
+            Output:write(json::asString(Response), "\n"),
+            Output:flush()
+        end if.
+
+    writeRequestError(Request, Code, Message) :-
+        % notifications carry no id and must not receive a response
+        if o(Obj) = Request, some(Id) = Obj:get_optional("id") then
+            writeError(Id, Code, Message)
+        end if.
+
+    writeError(Id, Code, Message) :-
+        Error = jsonObject::new(),
+        Error:set_integer("code", Code),
+        Error:set_string("message", Message),
+        Response = jsonObject::new(),
+        Response:set_string("jsonrpc", "2.0"),
+        Response:set("id", Id),
+        Response:set_object("error", Error),
+        writeResponse(o(Response)).
 
 class predicates
     addMissingParams : (jsonValue Request).

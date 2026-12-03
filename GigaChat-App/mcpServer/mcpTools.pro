@@ -134,8 +134,12 @@ clauses
         !,
         if some(QueryText) = Args:get_string_optional("query") then
             Parameters = if some(P) = Args:get_object_optional("parameters") then P else jsonObject::new() end if,
-            Outcome = onecQuery::execute(QueryText, Parameters, maxRows(Args)),
-            Result = onecResult(Session, Outcome)
+            if some(MaxRows) = maxRows(Args) then
+                Outcome = onecQuery::execute(QueryText, Parameters, MaxRows),
+                Result = onecResult(Session, Outcome)
+            else
+                Result = textResult("max_rows must be a positive integer (at most 1000)", true)
+            end if
         else
             Result = textResult("Missing required argument: query", true)
         end if.
@@ -145,17 +149,20 @@ clauses
         jsonRpcApiMap{mcpSession}::raise_callError(jsonRpcError::invalidParams, string::format("Unknown tool: %", Name)).
 
 class predicates
-    maxRows : (jsonObject Args) -> integer MaxRows.
+    maxRows : (jsonObject Args) -> optional{integer} MaxRows.
 clauses
     maxRows(Args) = MaxRows :-
-        if some(r(N)) = Args:get_optional("max_rows") and N >= 1 then
+        if none = Args:get_optional("max_rows") then
+            MaxRows = some(defaultMaxRows)
+        elseif some(r(N)) = Args:get_optional("max_rows") and N >= 1 then
             if N > hardMaxRows then
-                MaxRows = hardMaxRows
+                MaxRows = some(hardMaxRows)
             else
-                MaxRows = math::trunc(N)
+                MaxRows = some(math::trunc(N))
             end if
         else
-            MaxRows = defaultMaxRows
+            % present but not a positive number: report instead of silently using the default
+            MaxRows = none
         end if.
 
 class predicates

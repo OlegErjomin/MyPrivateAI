@@ -20,6 +20,9 @@ clauses
             catch QueryTrace do
                 Dump = exceptionDump::dumpToString(QueryTrace),
                 Outcome = failed(errorText(Dump), Dump)
+            finally
+                % close the 1C connection deterministically instead of waiting for GC
+                Infobase:release()
             end try
         catch ConnectTrace do
             % the details may describe the server and user: log only
@@ -32,19 +35,20 @@ class predicates
 clauses
     errorText(Dump) = Text :-
         if Start = string::search(Dump, "ErrorDescription") then
-            Tail = string::subString(Dump, Start, string::length(Dump) - Start)
+            Tail = string::subString(Dump, Start, string::length(Dump) - Start),
+            if End = string::search(Tail, "Native Error Code") then
+                Description = string::subString(Tail, 0, End)
+            else
+                Description = Tail
+            end if,
+            if string::length(Description) > maxMessageLength then
+                Text = string::subString(Description, 0, maxMessageLength)
+            else
+                Text = Description
+            end if
         else
-            Tail = Dump
-        end if,
-        if End = string::search(Tail, "Native Error Code") then
-            Description = string::subString(Tail, 0, End)
-        else
-            Description = Tail
-        end if,
-        if string::length(Description) > maxMessageLength then
-            Text = string::subString(Description, 0, maxMessageLength)
-        else
-            Text = Description
+            % without the marker the dump may contain the server and user: log it only
+            Text = "The 1C query failed. See the server log for details."
         end if.
 
 % ---------------------------------------------------------------------------
@@ -55,13 +59,18 @@ clauses
 class predicates
     connect : () -> comDispInterface Infobase.
 clauses
-    connect() = objectOf(callMethod(Connector, "Connect", [comDomains::string(ConnectionString)])) :-
+    connect() = Infobase :-
         ConnectionString = string::trim(file::readString(connectionFile)),
         %_ = coInitializeEx(null, coinitMultithreaded),
         % CLSID of V83.COMConnector: {181E893D-73A4-4722-B61D-D604B3D67D47}
         ClassId = core::nativeGuid(0x181E893D, 0x73A4, 0x4722, 0xB6, 0x1D, 0xD6, 0x04, 0xB3, 0xD6, 0x7D, 0x47),
         Unknown = comCreation::createInstance(ClassId, iDispatch::iid),
-        Connector = comDispInterface::new(uncheckedConvert(iDispatch, Unknown)).
+        Connector = comDispInterface::new(uncheckedConvert(iDispatch, Unknown)),
+        try
+            Infobase = objectOf(callMethod(Connector, "Connect", [comDomains::string(ConnectionString)]))
+        finally
+            Connector:release()
+        end try.
 
 class predicates
     runQuery : (comDispInterface Ib, string QueryText, jsonObject Parameters, integer MaxRows) -> jsonObject Data.
