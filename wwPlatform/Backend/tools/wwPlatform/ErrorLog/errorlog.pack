@@ -1,0 +1,16 @@
+﻿% own pack
+#include @"tools\wwPlatform\ErrorLog\errorlog.ph"
+
+% privately used packages
+#include @"pfc\core.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\common\common.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\ErrorLog\errorLogWebService.pro"
+

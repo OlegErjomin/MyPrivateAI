@@ -1,0 +1,23 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\userStore\userwebservice.ph"
+
+% privately used packages
+#include @"pfc\collection\collection.ph"
+#include @"pfc\core.ph"
+#include @"pfc\math\math.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\AppPermissions\apppermissions.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\Security\passWordGenerator\passWordGenerator.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+
+% private interfaces
+#include @"tools\wwPlatform\Security\userStore\user.i"
+#include @"tools\wwPlatform\Security\userStore\userStore.i"
+
+% private classes
+% implementations
+#include @"tools\wwPlatform\Security\userStore\userWebService.pro"

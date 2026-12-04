@@ -1,0 +1,180 @@
+﻿Files: ["..\\generate\\ww.txt"]
+Reading ..\generate\ww.txt: 13261 tegn
+Parsing ..\generate\ww.txt
+Constants substituted : new length 12557
+>>["database","version","ww","\"034\"","old","\"033\"","rename","finish"]
+Parsing version "034"
+old:"033"
+
+>>["rename","finish","rename","changed","finish","changed","new","finish"]
+>>["changed","finish","changed","new","finish","new","deleted","finish"]
+>>["new","finish","new","deleted","finish","deleted","define","Integer_Type"]
+>>["deleted","finish","deleted","define","Integer_Type","=","integer","finish"]
+>>["define","Integer_Type","=","integer","finish","define","define","Clob_Type"]
+>>["define","Clob_Type","=","strings","(","0",")","finish"]
+>>["define","BLOB_Type","=","binaries","(","0",")","finish"]
+>>["define","Boolean_Type","=","integers","(","1",")","finish"]
+>>["define","False","=","0","finish","define","define","True"]
+>>["define","True","=","1","finish","define","varchartype","ms_sql_format"]
+>>["varchartype","ms_sql_format","nvarchar","finish","varchartype","integertype","ms_sql_format","int"]
+>>["integertype","ms_sql_format","int","finish","integertype","sysversion","wwVersion","finish"]
+>>["sysversion","wwVersion","finish","sysversion","generateSqlForeignConstraints","useNULLforNULL","tablegroups","ww"]
+>>["generateSqlForeignConstraints","useNULLforNULL","tablegroups","ww","\"Only group\"","finish","tablegroups","systemtable"]
+>>["useNULLforNULL","tablegroups","ww","\"Only group\"","finish","tablegroups","systemtable","ww"]
+>>["tablegroups","ww","\"Only group\"","finish","tablegroups","systemtable","ww",":"]
+>>["systemtable","ww",":","wwVersion","{ Leo: }","group","ww","is"]
+ - parsing fields
+versionStr dataVersion  - Parsed
+>>["systemtable","ww",":","wwEntityModel","{ Leo: }","group","ww","is"]
+ - parsing fields
+dataSourceId data dateSaved updatedBy  - Parsed
+  parsed primary key for wwEntityModel
+>>["systemtable","ww",":","wwUsers","group","ww","is","fields"]
+ - parsing fields
+userId loweredLogin displayName loweredEmail password isActive isLockedOut createDate lastLoginDate lastPasswordChangeDate lastLockoutDate failedPasswordAttemptCount timeStampPWReset tokenForPWReset lastAccessDate objectGUID algorithm  - Parsed
+  parsed primary key for wwUsers
+>>["databaseindex","unique","\"wwUsers_loweredLogin\"","{ candidate key }","on","\"wwUsers\"","is","fields"]
+>>["databaseindex","unique","\"wwUsers_displayName\"","{ candidate key }","on","\"wwUsers\"","is","fields"]
+>>["databaseindex","\"wwUsers_loweredEmail\"","{ candidate key }","on","\"wwUsers\"","is","fields","loweredEmail"]
+>>["systemtable","ww",":","wwTheme","group","ww","is","fields"]
+ - parsing fields
+id name data whenUpdated updatedBy  - Parsed
+  parsed primary key for wwTheme
+>>["databaseindex","unique","\"wwTheme_name\"","{ candidate key }","on","\"wwTheme\"","is","fields"]
+>>["systemtable","ww",":","wwUserGroups","group","ww","is","fields"]
+ - parsing fields
+id owner name description  - Parsed
+  parsed primary key for wwUserGroups
+>>["databaseindex","unique","\"wwUserGroups_name\"","{ candidate key }","on","\"wwUserGroups\"","is","fields"]
+>>["systemtable","ww",":","wwUserGroupMembers","group","ww","is","fields"]
+ - parsing fields
+groupId groupOrUserID  - Parsed
+  parsed primary key for wwUserGroupMembers
+>>["systemtable","ww",":","wwDirPermissionsDef","group","ww","is","fields"]
+ - parsing fields
+id description  - Parsed
+  parsed primary key for wwDirPermissionsDef
+>>["systemtable","ww",":","wwDBTableCounters","group","ww","is","fields"]
+ - parsing fields
+TableName counter  - Parsed
+  parsed primary key for wwDBTableCounters
+>>["systemtable","ww",":","wwRoles","{ Table for Enum of the Roles }","group","ww","is"]
+ - parsing fields
+id name permissions  - Parsed
+  parsed primary key for wwRoles
+>>["systemtable","ww",":","wwDirPermissions","group","ww","is","fields"]
+ - parsing fields
+userID dirID permissionsAdded permissionsDenied  - Parsed
+  parsed primary key for wwDirPermissions
+>>["systemtable","ww",":","wwUserTokenStore","group","ww","is","fields"]
+ - parsing fields
+userToken lastUsed userID  - Parsed
+  parsed primary key for wwUserTokenStore
+>>["systemtable","ww",":","wwStateStorage","group","ww","is","fields"]
+ - parsing fields
+id data dateReferred  - Parsed
+  parsed primary key for wwStateStorage
+>>["systemtable","ww",":","wwDirTree","group","ww","is","fields"]
+ - parsing fields
+dirID name parent owner  - Parsed
+  parsed primary key for wwDirTree
+>>["systemtable","ww",":","wwWorkspaces","group","ww","is","fields"]
+ - parsing fields
+wSID dirID name data owner dateCreated dateUpdated updatedBy idguid  - Parsed
+  parsed primary key for wwWorkspaces
+>>["databaseindex","unique","\"wwWorkspaces1\"","{ candidate key }","on","\"wwWorkspaces\"","is","fields"]
+>>["systemtable","ww",":","wwWorkSpaceFavorites","group","ww","is","fields"]
+ - parsing fields
+userID wSID name  - Parsed
+  parsed primary key for wwWorkSpaceFavorites
+>>["systemtable","ww",":","wwWorkSpaceHomeDir","group","ww","is","fields"]
+ - parsing fields
+userID dirID  - Parsed
+  parsed primary key for wwWorkSpaceHomeDir
+>>["systemtable","ww",":","wwWorkSpaceRecent","group","ww","is","fields"]
+ - parsing fields
+userID wSID timeAccessed  - Parsed
+  parsed primary key for wwWorkSpaceRecent
+>>["systemtable","ww",":","wwWidgetTemplates","group","ww","is","fields"]
+ - parsing fields
+wTId dirID name data owner  - Parsed
+  parsed primary key for wwWidgetTemplates
+>>["databaseindex","unique","\"wwWidgetTemplates_name\"","{ candidate key }","on","\"wwWidgetTemplates\"","is","fields"]
+>>["systemtable","ww",":","wwImages","group","ww","is","fields"]
+ - parsing fields
+id name prefix mime image  - Parsed
+  parsed primary key for wwImages
+>>["systemtable","ww",":","wwAppSettings","group","ww","is","fields"]
+ - parsing fields
+name JSONValue EnvVarName  - Parsed
+>>["systemtable","ww",":","wwAppPermissions","group","ww","is","fields"]
+ - parsing fields
+groupOrUserID permissionId  - Parsed
+  parsed primary key for wwAppPermissions
+>>["systemtable","ww",":","wwDataPermissions","group","ww","is","fields"]
+ - parsing fields
+dataPermissionID aql userID  - Parsed
+>>["systemtable","ww",":","wwDataPermissionsDef","group","ww","is","fields"]
+ - parsing fields
+id dataSourceId entity title dataPermissions dataFilter groupID  - Parsed
+  parsed primary key for wwDataPermissionsDef
+>>["systemtable","ww",":","wwNewDevices","group","ww","is","fields"]
+ - parsing fields
+Id UserID Fingerprint Time Token DeviceName Approved  - Parsed
+>>["systemtable","ww",":","wwDataSources","group","ww","is","fields"]
+ - parsing fields
+Id Name ConnectionString TimeZone analyzeOnStartup serverType  - Parsed
+  parsed primary key for wwDataSources
+>>["databaseindex","unique","\"wwDataSources_Name\"","{ candidate key }","on","\"wwDataSources\"","is","fields"]
+>>["systemtable","ww",":","wwResource","group","ww","is","fields"]
+ - parsing fields
+guid dirId Name dateUpdated MimeType Data Thumbnail  - Parsed
+  parsed primary key for wwResource
+>>["systemtable","ww",":","wwEntityModelDiagram","group","ww","is","fields"]
+ - parsing fields
+dataSourceId name layoutData  - Parsed
+  parsed primary key for wwEntityModelDiagram
+>>["systemtable","ww",":","wwWSUsage","group","ww","is","fields"]
+ - parsing fields
+UserID WSID Time  - Parsed
+>>["systemtable","ww",":","wwSQLTests","group","ww","is","fields"]
+ - parsing fields
+Id dataSourceId AQL SQL  - Parsed
+  parsed primary key for wwSQLTests
+>>["systemtable","ww",":","wwSQLTestsParmValues","group","ww","is","fields"]
+ - parsing fields
+Id QueryID ParamValueList  - Parsed
+  parsed primary key for wwSQLTestsParmValues
+>>["systemtable","ww",":","wwStatAQL","group","ww","is","fields"]
+ - parsing fields
+Id AQL Hash  - Parsed
+  parsed primary key for wwStatAQL
+>>["databaseindex","unique","\"wwStatAQL_Hash\"","{ candidate key }","on","\"wwStatAQL\"","is","fields"]
+>>["systemtable","ww",":","wwStatSQL","group","ww","is","fields"]
+ - parsing fields
+Id SQL Hash  - Parsed
+  parsed primary key for wwStatSQL
+>>["databaseindex","unique","\"wwStatSQL_Hash\"","{ candidate key }","on","\"wwStatSQL\"","is","fields"]
+>>["systemtable","ww",":","wwStatParams","group","ww","is","fields"]
+ - parsing fields
+Id Params Hash  - Parsed
+  parsed primary key for wwStatParams
+>>["databaseindex","unique","\"wwStatParams_Hash\"","{ candidate key }","on","\"wwStatParams\"","is","fields"]
+>>["systemtable","ww",":","wwStatistics","group","ww","is","fields"]
+ - parsing fields
+ID AQLID SQLID ParamID DataSourceID UserID WSID WidgetID startCall queryTime succeeded  - Parsed
+  parsed primary key for wwStatistics
+>>["systemtable","ww",":","wwStatErrors","group","ww","is","fields"]
+ - parsing fields
+Id QueryID Error  - Parsed
+  parsed primary key for wwStatErrors
+>>["systemtable","ww",":","wwExport","group","ww","is","fields"]
+ - parsing fields
+Id Name ExportContent whenUpdated  - Parsed
+  parsed primary key for wwExport
+>>["systemtable","ww",":","wwSessionStore","group","ww","is","fields"]
+ - parsing fields
+SessionId userId authSourceType authSourceId samlSessionIndex samlSubject oidTokens refreshToken prevRefreshToken issuedAt lastUsedAt expiresAt idleExpiresAt prevExpiresAt  - Parsed
+  parsed primary key for wwSessionStore
+>>["procedure","ms_sql","enumeratedDaysfromTo","is","\nif  exists (select * from dbo.sysobjects where id = object_id('EnumeratedDaysfromTo'))\ndrop procedure EnumeratedDaysfromTo\nGO\n\nCREATE Function enumeratedDaysfromTo(@DateFrom date, @DateTo date)\n  RETURNS @Array TABLE (Value date)\nAS \nBEGIN\nDECLARE\n  @I date = @DateFrom\n  WHILE @I <= @DateTo BEGIN\n    INSERT @Array (Value) VALUES (@I)\n    SET @I = DATEADD(day, 1, @I)\n  END\n  RETURN\nEND\n","finish","procedure","procedure"]
+>>["procedure","oracle","enumeratedDaysfromTo","is","\ncreate or replace type table_of_date_type as table  of date\n/\nCREATE OR REPLACE function enumeratedDaysfromTo(dateFrom in date,DateTo in date) return table_of_date_type\nDETERMINISTIC\nas\n  l_data          table_of_date_type := table_of_date_type();\n  i date := dateFrom;\nbegin\n  loop\n      exit when i > dateTo;                   \n        l_data.extend;\n        l_data(l_data.count) := i;\n        i := i + 1;\n    end loop;\n    return l_data;\nend;\n","finish","procedure"]

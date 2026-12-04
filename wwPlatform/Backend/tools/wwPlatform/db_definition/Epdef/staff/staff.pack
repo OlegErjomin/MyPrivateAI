@@ -1,0 +1,27 @@
+﻿/*****************************************************************************
+
+                        Copyright © 
+
+******************************************************************************/
+
+#include @"staff\staff.ph"
+
+% privately used packages
+#include @"parse\parse.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\5xVIP\5xConversion\5xConversion.ph"
+#include @"pfc\math\math.ph"
+#include @"pfc\5xVIP\5xPlatformSupport\5xPlatformSupport.ph"
+#include @"pfc\5xVIP\5xString\5xString.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\exception\exception.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"staff\strings.pro"
+#include @"staff\dbtools.pro"
+#include @"staff\tools.pro"
+#include @"staff\staffCrypt.pro"

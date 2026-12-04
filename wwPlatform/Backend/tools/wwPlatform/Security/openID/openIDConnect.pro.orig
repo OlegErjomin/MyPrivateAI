@@ -1,0 +1,366 @@
+﻿% Copyright (c) PDC A/S
+
+namespace wwPlatform
+
+implement openIDConnect
+    open core, json, pfc\log, http, appSettings, httpServerApi
+
+facts
+    authSendFrom : authSendFrom := backend.
+
+facts
+    baseUrl : string := erroneous.
+    clientPath : string := erroneous.
+    %requestQueryStrings : mapM{string, webQueryString} := mapM_redBlack{string, webQueryString}::new(). %(string Nonce, webQueryString QueryString) nondeterm.
+    providers : mapM{string, tuple{string, string, openIDProvider}} := mapM_redBlack{string, tuple{string, string, openIdProvider}}::new().
+    openIDResponseHandler : openIDResponseHandler::oAuthResponseCallback.
+    requestQueueOpenID : requestQueue := erroneous.
+    urlGroupOpenID : urlGroup := erroneous.
+
+clauses
+    new(ConfigPathName, BaseUrl, ClientPath) :-
+        baseUrl := BaseUrl,
+        clientPath := ClientPath,
+        try
+            ConfigText = file::readString(ConfigPathName),
+            openIDResponseHandler := onOpenIDResponse,
+            J = json::fromString(ConfigText),
+            if o(ConfigObj) = J then
+                if some(Options) = ConfigObj:get_object_optional("options") then
+                    AuthFrom = Options:get_string_default("authSendFrom", "backend"),
+                    if "backend" = AuthFrom then
+                        authSendFrom := backend
+                    else
+                        authSendFrom := frontend
+                    end if
+                end if,
+                Providers = ConfigObj:get_array("providers"),
+                foreach o(ProviderObj) in Providers do
+                    Name = ProviderObj:get_string("name"),
+                    Icon = ProviderObj:get_string_default("icon", ""),
+                    Description = ProviderObj:get_string_default("description", ""),
+                    ProviderConfigObj = ProviderObj:get_object("config"),
+                    ProviderConfig = openIdProvider::new(ProviderConfigObj),
+                    providers:set(Name, tuple(Icon, Description, ProviderConfig))
+                end foreach,
+                log::write(log::info, "Config parsed")
+            else
+                exception::raise_definiteUser("Malformed OpenID configuration")
+            end if
+        catch TraceId do
+            if exception::isDefiniteUserError(TraceId) and ErrorMessage = exceptionDump::tryGetUserMessage(TraceId) then
+                exception::raise_definiteUser(ErrorMessage)
+            end if
+        end try.
+
+clauses
+    setResponseHandler(Handler) :-
+        openIDResponseHandler := Handler.
+
+clauses
+    addProvider(ProviderName, Icon, Description, ProviderConfig) :-
+        providers:set(ProviderName, tuple(Icon, Description, ProviderConfig)).
+
+clauses
+    % Returns the first provider in a list. Used for backend initiated authentication
+    getDefaultProvider() = ProviderName :-
+        [ProviderName | _] = providers:keyList,
+        !.
+    getDefaultProvider() = "".
+
+clauses
+    getOpenIDProvider(ProviderName) = Provider :-
+        tuple(_Icon, _Descr, Provider) = providers:tryGet(ProviderName).
+
+clauses
+    sendAuthorizeRequest(Request, ProviderName, RedirectUri) :-
+        log::write(log::debug, "sendAuthorizeRequest(", Request:url_raw, ", ", ProviderName, ", ", RedirectUri, ")"),
+        if tuple(_Icon, _Descr, Provider) = providers:tryGet(ProviderName) then
+            State = Provider:state:isSome() otherwise jsonObject::new(),
+            State:set_string(state_origurl_field, Request:url_raw),
+            ActualRedirectUri =
+                if RedirectUri = "" then
+                    makeNormalizedUrl(getBaseUrl(), Provider:redirect_uri)
+                else
+                    makeNormalizedUrl(getBaseUrl(), RedirectUri)
+                end if,
+            QueryParams0 =
+                [
+                    string::format("client_id=%", Provider:client_id),
+                    string::format("response_type=%", Provider:response_type),
+                    string::format("scope=%", Provider:scope),
+                    string::format("redirect_uri=%", ActualRedirectUri),
+                    string::format("state=%", openID::encodeState(State))
+                ],
+            QueryParams1 =
+                if some(AcrValues) = Provider:acr_values then [string::format("acr_values=%", AcrValues) | QueryParams0] else QueryParams0 end if,
+            QueryParams = if some(Prompt) = Provider:prompt then [string::format("prompt=%", Prompt) | QueryParams1] else QueryParams1 end if,
+            Location = string::format("%?%", Provider:autorizationEndpoint, string::concatWithDelimiter(QueryParams, "&")),
+            Request:status := http::status_302_found,
+            ResponseHeaders = Request:responseHeaders,
+            ResponseHeaders:set(http::header_contentType, "text/plain"),
+            % default
+            ResponseHeaders:set(http::header_accessControlAllowOrigin, "*"),
+            ResponseHeaders:set(http::header_accessControlAllowMethods, "GET, POST"),
+            ResponseHeaders:set(http::header_accessControlAllowHeaders, "origin, content-type"),
+            ResponseHeaders:set(http::header_location, Location)
+        else
+            exception::raise_definiteUser(string::format("OpenID provider % is not configured", ProviderName))
+        end if.
+
+predicates
+    getBaseUrl : () -> string.
+clauses
+    getBaseUrl() = BaseUrl :-
+        BaseURL0 = getKeyValue("Authentication/VVRealURL"),
+        BaseURL = if string::hasSuffix(BaseURL0, "/") then BaseUrl0 else string::concat(BaseURL0, "/") end if.
+
+predicates
+    makeNormalizedUrl : (string BaseUrl, string LocalPath) -> string.
+clauses
+    makeNormalizedURL(BaseUrl, LocalDocument) = URL :-
+        httputility::uri(LocalScheme, LocalServer, LocalPath, _) = httpUtility::uriParse(LocalDocument),
+        if not(string::isWhitespace(LocalScheme)) and not(string::isWhitespace(LocalServer)) and not(string::isWhitespace(LocalPath)) then
+            URL = LocalDocument
+        else
+            Path2 = if '/' <> string::tryFrontChar(LocalDocument) then string::concat("/", LocalDocument) else LocalDocument end if,
+            httpUtility::uri(Scheme, Server, Path, _Query) = httpUtility::uriParse(BaseUrl),
+            BasePath = cutTailSlash(Path),
+            FullPath = string::replaceAll(string::concatList(["/", BasePath, Path2]), "//", "/"),
+            URL = string::concatList([Scheme, Server, FullPath])
+        end if.
+
+clauses
+    sendLogoutRequest(Request, ProviderName, UserToken, RefreshToken, AccessToken) :-
+        openId::onLogout(Request, UserToken),
+        %requestQueryStrings:removeKey(SessionId),
+        if some(RToken) = RefreshToken then
+            Response1 = callOpenIdProvider(ProviderName, revokeToken, RToken),
+            log::write(log::info, "Revoke refresh token response: ", Response1)
+        end if,
+        if not(string::isWhitespace(AccessToken)) then
+            Response2 = callOpenIdProvider(ProviderName, revokeToken, AccessToken),
+            log::write(log::info, "Revoke access token response: ", Response2)
+        end if.
+
+predicates
+    cutTailSlash : (string) -> string.
+    addTailSlash : (string) -> string.
+
+clauses
+    cutTailSlash(In) = if string::hasSuffix(In, "/", Front) then Front else In end if.
+    addTailSlash(In) = if string::hasSuffix(In, "/", _Front) then In else string::concat(In, "/") end if.
+
+/**********************************************************************************
+    OpenID callback endpoints
+**********************************************************************************/
+facts
+    endPoints : (string Url, httpServerApi\requestHandler Handler).
+
+clauses
+    start(Session) :-
+        %log::write(log::debug, "start(Session)"),
+        retractAll(endPoints(_, _)),
+        requestQueueOpenID := httpServerApi\requestQueue::new(),
+        urlGroupOpenID := httpServerApi\urlGroup::new(Session),
+        urlGroupOpenID:binding := requestQueueOpenID,
+        httpUtility::uri(_Scheme, _Server, Url_Path, _Query) = httpUtility::uriParse(baseUrl),
+        foreach ProviderName = providers:getKey_nd() do
+            if tuple(_, _, Provider) = providers:tryGet(ProviderName) then
+                SignOnUrl = makeNormalizedUrl(baseUrl, Provider:redirect_uri),
+                NormalRedirectUrl =
+                    if '/' <> string::tryFrontChar(Provider:redirect_uri) then
+                        string::concat("/", Provider:redirect_uri)
+                    else
+                        Provider:redirect_uri
+                    end if,
+                SignOnSubUrl =
+                    string::format("%s%s",
+                        cutTailSlash(
+                            if '/' <> string::tryFrontChar(Url_Path) then
+                                string::concat("/", Url_Path)
+                            else
+                                Url_Path
+                            end if),
+                        addTailSlash(NormalRedirectUrl)),
+                if not(endPoints(SignOnSubUrl, _)) then
+                    urlGroupOpenID:addUrl(string::concat(SignOnUrl, "/")), % maybe not needed %"https://+:443/FHSDashboard/openidcb/"
+                    createEndPoint(SignOnSubUrl, ProviderName), % needed
+                    log::writef(log::info, "% %", ProviderName, SignOnUrl)
+                end if
+            end if
+        end foreach,
+        requestQueueOpenID:receive(async\executionContext_pool::defaultPool).
+
+predicates
+    createEndPoint : (string Url, string ProviderName).
+clauses
+    createEndPoint(Url, ProviderName) :-
+        Handler = openIDResponseHandler::new(),
+        Handler:onResponse := openIDResponseHandler,
+        Handler:provider := ProviderName,
+        Handler:authSendFrom := authSendFrom,
+        Handler:clientPath := clientPath,
+        requestQueueOpenID:addRequestHandler(Url, Handler),
+        assert(endPoints(Url, Handler)).
+
+/**********************************************************************************
+   Close OpenID callback endpoint
+**********************************************************************************/
+clauses
+    shutdown() :-
+        if not(isErroneous(requestQueueOpenID)) then
+            requestQueueOpenID:dispose()
+        end if,
+        if not(isErroneous(urlGroupOpenID)) then
+            urlGroupOpenID:dispose()
+        end if.
+
+/**********************************************************************************
+    OpenID Response handling
+**********************************************************************************/
+predicates
+    onOpenIDResponse : openIDResponseHandler::oAuthResponseCallback.
+clauses
+    onOpenIDResponse(Request, ProviderName, Response) = RedirectTo :-
+        log::write(log::debug, "onOpenIDResponse(", Request:url_raw, ", ", ProviderName, ", ", Response:asList, ")"),
+        try
+            if Code = Response:tryGet("code") then
+                SubResponse = callOpenIdProvider(ProviderName, authorizationCode, Code),
+                OAuthToken = oAuthToken::decode(SubResponse),
+                IdTokenPayload = OAuthToken:decodeIdToken()
+            elseif ID_Token_Str = Response:tryGet("id_token") then
+                OAuthToken = oAuthToken::decode(ID_Token_Str),
+                IdTokenPayload = OAuthToken:decodeIdToken()
+            else
+                OAuthToken = oAuthToken::newNothing(),
+                IdTokenPayload = OAuthToken:decodeIdToken()
+            end if,
+            Error = openID::onSignOn(Request, IdTokenPayload, OAuthToken:refresh_token, OAuthToken:access_token, ProviderName),
+            RedirectUrl = getBaseUrl(),
+<<<<<<< HEAD
+            if Message = Error:isSome() then
+                RedirectTo = string::format("%s/#authfailed/%s", RedirectUrl, cryptography::base64_encode(binary::mkBinary_utf8(Message)))
+            elseif State = IdTokenPayload:state:isSome() and RedirectTo = State:tryGet_string(state_origurl_field) then
+                succeed
+=======
+            if some(Message) = Error then
+                Query = string::format("/#authfailed/%", cryptography::base64_encode(binary::mkBinary_utf8(Message)))
+            elseif some(State) = IdTokenPayload:state and tuple(QueryString, Hash) = tryGetQueryString(State) then
+                if not(string::isWhitespace(Hash)) then
+                    Query = string::concat("/", Hash)
+                elseif not(string::isWhitespace(QueryString)) then
+                    Query = string::format("/%", QueryString)
+                    /*
+                elseif Value = QueryString:tryGet("ws") then
+                    % Special case for handling frontend hash /# ... as ws query arg
+                    OtherArgs =
+                        [ string::format("%=%", Key, Value) ||
+                            Key = QueryString:getKey_nd(),
+                            not(Key = "ws"),
+                            Value = QueryString:tryGet(Key)
+                        ],
+                    if list::length(OtherArgs) > 0 then
+                        Query = string::format("/#%/?%", Value, string::concatWithDelimiter(OtherArgs, "&"))
+                    else
+                        Query = string::format("/#%", Value)
+                    end if
+                elseif not(string::isWhitespace(Hash)) then
+                    Query = Hash
+                else
+                    QList =
+                        [ string::format("%=%", Key, Value) ||
+                            Key = QueryString:getKey_nd(),
+                            Value = QueryString:tryGet(Key)
+                        ],
+                    if list::length(QList) > 0 then
+                        Query = string::format("/?%", string::concatWithDelimiter(QList, "&"))
+                    else
+                        Query = ""
+                    end if
+                    */
+                else
+                    Query = ""
+                end if
+>>>>>>> 09be9d867906e5229d291a5864cd46568c1c8418
+            else
+                exception::raise_error("could not find original Url")
+            end if
+        catch Tr do
+<<<<<<< HEAD
+            exception::continue_unknown(Tr)
+=======
+            log::write(log::error, exceptionDump::dumpToString(Tr)),
+            exception::continue_unknown(Tr, "In OpenIdResponse")
+        end try.
+
+predicates
+    tryGetQueryString : (string State) -> tuple{string, string} determ.
+clauses
+    %tryGetQueryString(RequestID) = requestQueryStrings:tryGet(RequestID).
+    tryGetQueryString(State) = tuple(Query, Hash) :-
+        try
+            Json = jsonObject::fromBase64(State),
+            Query = Json:get_string_default("query", ""),
+            Hash = Json:get_string_default("hash", "")
+            %QueryString = webQueryString::new(),
+            %QueryString:parse_string(Query)
+        catch _ do
+            fail
+>>>>>>> 09be9d867906e5229d291a5864cd46568c1c8418
+        end try.
+
+predicates
+    callOpenIdProvider : (string ProviderName, oAuthMethod, string Param) -> string.
+clauses
+    callOpenIdProvider(ProviderName, authorizationCode, Code) = Response :-
+        tuple(_Icon, _Descr, Provider) = providers:get(ProviderName),
+        RedirectUri = makeNormalizedUrl(getBaseUrl(), Provider:redirect_uri),
+        Request =
+            string::concat(
+                string::concat("grant_type=authorization_code", "&"), %
+                string::concat("code=", Code, "&"), %
+                string::concat("redirect_uri=", string::replaceAll(RedirectUri, "&", "%26"), "&"),
+                string::concat("client_id=", Provider:client_id, "&"), %
+                string::concat("client_secret=", Provider:client_secret)),
+        Response = sendRequest(Request, Provider:tokenEndpoint).
+
+    callOpenIdProvider(ProviderName, refreshToken, RefreshToken) = Response :-
+        tuple(_Icon, _Descr, Provider) = providers:get(ProviderName),
+        Request =
+            string::concat(
+                string::concat("grant_type=refresh_token", "&"), %
+                string::concat("refresh_token=", RefreshToken, "&"), %
+                string::concat("client_id=", Provider:client_id, "&"), %
+                string::concat("client_secret=", Provider:client_secret)),
+        Response = sendRequest(Request, Provider:tokenEndpoint).
+
+    callOpenIdProvider(ProviderName, revokeToken, RefreshToken) = Response :-
+        tuple(_Icon, _Descr, Provider) = providers:get(ProviderName),
+        if string::isWhiteSpace(Provider:revokeEndpoint) then
+            Response = ""
+        else
+            Request =
+                string::concat(
+                    string::concat("token=", RefreshToken, "&"), %
+                    string::concat("client_id=", Provider:client_id, "&"), %
+                    string::concat("client_secret=", Provider:client_secret)),
+            Response = sendRequest(Request, Provider:revokeEndpoint)
+        end if.
+
+predicates
+    sendRequest : (string, string) -> string.
+clauses
+    sendRequest(Request, Endpoint) = Response :-
+%        log::write(log::debug, "Send request: ", Request),
+        Http = msxml_HTTP_api::newXmlhttp60(),
+        Http:open_predicate("POST", Endpoint, comDomains::boolean(false), comDomains::string(""), comDomains::string("")),
+        Http:setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=utf-8"),
+        Http:send(comDomains::string(Request)),
+        Status = Http:status,
+        if Status <> 200 then
+            exception::raise_user(Http:statusText)
+        end if,
+        Response = Http:responseText.
+
+end implement openIDConnect

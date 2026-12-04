@@ -1,0 +1,14 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\ActiveDS\native\ActiveDS_native.ph"
+
+% privately used packages
+#include @"pfc\com\comSupport\comSupport.ph"
+#include @"pfc\memory\memory.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Security\ActiveDS\native\activeDS_types.pro"
+

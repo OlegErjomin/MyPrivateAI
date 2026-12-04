@@ -1,0 +1,28 @@
+﻿#include @"tools\wwPlatform\Security\sessionStore\sessionStore.ph"
+
+% privately used packages
+#include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\guid\guid.ph"
+#include @"pfc\string8\string8.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"pfc\binary\binary.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"pfc\core.ph"
+#include @"pfc\cryptography\cryptography.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\time\time.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\windowsApi\time_api\time_api.ph"
+#include @"tools\wwPlatform\appsettings\appsettings.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+
+% private classes
+#include @"tools\wwPlatform\db_definition\Prog\ww_dataModelConstants.cl"
+
+% implementations
+#include @"tools\wwPlatform\Security\sessionStore\sessionStore.pro"
+#include @"tools\wwPlatform\Security\sessionStore\jwt.pro"

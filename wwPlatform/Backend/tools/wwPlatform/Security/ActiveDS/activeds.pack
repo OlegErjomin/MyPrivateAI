@@ -1,0 +1,39 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\ActiveDS\activeds.ph"
+
+% privately used packages
+#include @"pfc\string\string.ph"
+#include @"tools\wwPlatform\Security\ActiveDS\import\activeds_import.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Security\ActiveDS\AccessControlEntry.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\AccessControlList.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\activeDS.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\ADsSecurityUtility.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\ADSystemInfo.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\BackLink.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\CaseIgnoreList.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\DNWithBinary.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\DNWithString.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\Email.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\FaxNumber.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\Hold.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\LargeInteger.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\NameTranslate.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\NetAddress.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\OctetList.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\Path.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\Pathname.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\PostalAddress.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\PropertyEntry.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\PropertyValue.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\ReplicaPointer.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\SecurityDescriptor.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\Timestamp.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\TypedName.pro"
+#include @"tools\wwPlatform\Security\ActiveDS\WinNTSystemInfo.pro"
+

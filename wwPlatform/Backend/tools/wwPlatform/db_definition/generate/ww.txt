@@ -1,0 +1,533 @@
+
+database version ww '035' old '034'
+
+rename /# "table.newname=oldname" #/
+finish rename
+
+changed
+finish changed
+
+new /# remember to change table version number #/
+finish new
+
+deleted /# "procedure.pdcCommitSnapshot", "function.pdcCommitSnapshot" "index.nui_prd_orgunit_decision_rule1", for deleting procedures or functions or index #/
+finish deleted
+
+define Integer_Type    = integer finish define
+define Clob_Type       = strings(0) finish define
+define BLOB_Type       = binaries(0)  finish define   /# BLOB in database #/
+define Boolean_Type    = integers(1) finish define
+define False    = 0 finish define
+define True    = 1 finish define
+
+varchartype ms_sql_format nvarchar finish varchartype
+integertype ms_sql_format int finish integertype
+sysversion  wwVersion finish sysversion 
+
+generateSqlForeignConstraints
+useNULLforNULL
+
+tablegroups
+  ww "Only group"
+finish tablegroups
+   
+systemtable ww:  wwVersion  /* Leo: */ 
+  group ww is
+  fields
+    versionStr:  strings(10) mandatory
+    dataVersion: Integer_Type mandatory default 0
+finish systemtable
+
+  
+systemtable ww:  wwEntityModel  /* Leo: */ 
+  group ww is
+  fields
+	dataSourceId: Integer_Type mandatory
+	data: Clob_Type mandatory
+	dateSaved: datetime
+	updatedBy: Integer_Type foreignkey (nullable) wwUsers.userId 
+  primary key(dataSourceId)
+finish systemtable
+
+
+systemtable ww:  wwUsers
+  group ww is
+  fields
+	userId:        Integer_Type identity wwUsers
+	loweredLogin:  strings(100) mandatory /* loginname lowercase */
+	displayName:   strings(100) mandatory
+	loweredEmail:  strings(100) mandatory
+	password:      strings(255) mandatory
+	isActive:      Boolean_Type default True
+	isLockedOut:   Boolean_Type default False
+	createDate: datetime
+	lastLoginDate: datetime null
+	lastPasswordChangeDate: datetime null
+	lastLockoutDate: datetime null
+	failedPasswordAttemptCount: Integer_Type default 0
+	timeStampPWReset: datetime null
+	tokenForPWReset: strings(100)
+	lastAccessDate: datetime null
+	objectGUID: strings(36) null
+	algorithm: Integer_Type default 0
+  primary key(userId) 
+finish systemtable
+ 
+databaseindex unique "wwUsers_loweredLogin" /* candidate key */ on "wwUsers" is
+  fields
+    loweredLogin
+finish databaseindex
+
+databaseindex unique "wwUsers_displayName" /* candidate key */ on "wwUsers" is
+  fields
+    displayName
+finish databaseindex
+
+databaseindex "wwUsers_loweredEmail" /* candidate key */ on "wwUsers" is
+  fields
+    loweredEmail
+finish databaseindex
+
+
+systemtable ww:  wwTheme 
+  group ww is
+  fields
+	id:          Integer_Type identity wwTheme  
+	name:        strings(100) mandatory /* systemuniqueue - fixed by making name primary key */
+	data:        Clob_Type mandatory
+	whenUpdated: datetime 
+	updatedBy:   Integer_Type foreignkey (nullable) wwUsers.userId 
+  primary key(id) 
+finish systemtable
+
+databaseindex unique "wwTheme_name" /* candidate key */ on "wwTheme" is
+  fields
+    name
+finish databaseindex
+
+
+
+systemtable ww:  wwUserGroups 
+  group ww is
+  fields
+	id:          Integer_Type identity wwUserGroups  
+        owner:       Integer_Type  foreignkey wwUsers.userId 
+	name:        strings(100) mandatory 
+	description: strings(255) mandatory 
+  primary key(id) 
+finish systemtable
+
+databaseindex unique "wwUserGroups_name" /* candidate key */ on "wwUserGroups" is
+  fields
+    name
+finish databaseindex
+
+
+systemtable ww:  wwUserGroupMembers 
+  group ww is
+  fields
+	groupId: Integer_Type foreignkey wwUserGroups.id
+	groupOrUserID: Integer_Type /* what is this */
+	primary key(groupId, groupOrUserID)
+finish systemtable
+
+systemtable ww:  wwDirPermissionsDef
+  group ww is
+  fields
+	id: Integer_Type mandatory  
+	description: strings(20) mandatory 
+	primary key(id)
+finish systemtable
+
+systemtable ww:  wwDBTableCounters
+  group ww is
+  fields
+	TableName: strings(30) mandatory
+	counter: Integer_Type
+	primary key(TableName)
+finish systemtable
+
+systemtable ww:  wwRoles /* Table for Enum of the Roles */
+group ww is
+  fields
+	id: Integer_Type mandatory 
+	name: strings(100) mandatory 
+	permissions: Integer_Type mandatory  /* ?*/
+	primary key(id)
+finish systemtable
+
+
+systemtable ww:  wwDirPermissions
+group ww is
+  fields
+	userID: Integer_Type
+	dirID: Integer_Type
+	permissionsAdded: Integer_Type
+	permissionsDenied: Integer_Type
+  primary key(userID, dirID)
+finish systemtable
+
+
+systemtable ww:  wwUserTokenStore
+group ww is
+  fields
+    userToken: strings(22) mandatory
+    lastUsed: datetime
+    userID: Integer_Type  foreignkey wwUsers.userId
+  primary key(userToken)
+finish systemtable
+
+
+systemtable ww:  wwStateStorage
+group ww is
+  fields
+    id: Integer_Type identity  wwStateStorage
+    data: Clob_Type mandatory
+    dateReferred: datetime null
+  primary key(id)
+finish systemtable
+
+
+systemtable ww:  wwDirTree
+group ww is
+  fields
+    dirID: Integer_Type identity wwDirTree
+    name: strings(100) mandatory
+    parent: Integer_Type
+    owner: Integer_Type  foreignkey wwUsers.userId 
+  primary key(dirId)
+finish systemtable
+
+
+systemtable ww:  wwWorkspaces
+group ww is
+  fields
+    wSID: Integer_Type identity wwWorkspaces 
+    dirID: Integer_Type foreignkey wwDirTree.dirId 
+    name: strings(100) mandatory
+    data: Clob_Type mandatory
+    owner: Integer_Type  foreignkey wwUsers.userId 
+    dateCreated: datetime
+    dateUpdated: datetime null
+    updatedBy: Integer_Type null foreignkey (nullable) wwUsers.userId 
+    idguid: strings(36) mandatory
+  primary key(wSID)
+finish systemtable
+
+databaseindex unique "wwWorkspaces1" /* candidate key */ on "wwWorkspaces" is
+  fields
+    dirID,name
+finish databaseindex
+
+
+systemtable ww:  wwWorkSpaceFavorites
+group ww is
+  fields
+    userID: Integer_Type foreignkey wwUsers.userId
+    wSID: Integer_Type foreignkey wwWorkspaces.WSID
+    name: strings(100) mandatory
+  primary key(userID,wSid)
+finish systemtable
+
+
+systemtable ww:  wwWorkSpaceHomeDir
+group ww is
+  fields
+    userID: Integer_Type  foreignkey wwUsers.userId 
+    dirID: Integer_Type foreignkey wwDirTree.dirId 
+  primary key(userID)
+finish systemtable
+
+
+systemtable ww:  wwWorkSpaceRecent
+group ww is
+  fields
+    userID: Integer_Type  foreignkey wwUsers.userId 
+    wSID: Integer_Type foreignkey wwWorkspaces.WSID
+    timeAccessed: datetime 
+  primary key(userID,wSID)
+finish systemtable
+
+
+systemtable ww:  wwWidgetTemplates
+group ww is
+  fields
+    wTId: Integer_Type identity wwWidgetTemplates /* START WITH 1000 IGNORED */
+    dirID: Integer_Type foreignkey wwDirTree.dirId 
+    name: strings(100) mandatory
+    data: Clob_Type mandatory
+    owner: Integer_Type  foreignkey wwUsers.userId 
+  primary key(wTId)
+finish systemtable
+
+databaseindex unique "wwWidgetTemplates_name" /* candidate key */ on "wwWidgetTemplates" is
+  fields
+    dirID, name
+finish databaseindex
+
+
+systemtable ww:  wwImages
+group ww is
+  fields
+    id: Integer_Type identity  wwImages 
+    name: strings(255) mandatory 
+    prefix: strings(1024) mandatory /* ? */
+    mime: strings(50) mandatory
+    image: BLOB_Type mandatory
+  primary key(id)
+finish systemtable
+
+systemtable ww:  wwAppSettings
+group ww is
+  fields
+    name: strings(100) mandatory 
+    JSONValue: Clob_Type mandatory
+    EnvVarName: strings(255) null
+finish systemtable
+
+systemtable ww:  wwAppPermissions
+  group ww is
+  fields
+	groupOrUserID: Integer_Type
+	permissionId: Integer_Type
+	primary key(groupOrUserID, permissionId)
+finish systemtable
+
+systemtable ww:  wwDataPermissions
+  group ww is
+  fields
+	dataPermissionID: Integer_Type foreignkey wwDataPermissionsDef.id
+	aql: Clob_Type null
+	userID: Integer_Type null
+finish systemtable
+
+systemtable ww:  wwDataPermissionsDef
+  group ww is
+  fields
+	id: Integer_Type identity wwDataPermissionsDef
+	dataSourceId: Integer_Type mandatory
+	entity: strings(100) mandatory
+	title: strings(100) null
+	dataPermissions: Integer_Type mandatory
+	dataFilter: Clob_Type null
+	groupID: Integer_Type mandatory
+	primary key(id)
+finish systemtable
+
+systemtable ww:  wwNewDevices
+  group ww is
+  fields
+	Id: Integer_Type identity wwNewDevices
+	UserID: Integer_Type mandatory
+	Fingerprint: Clob_Type mandatory
+	Time: datetime mandatory
+	Token: Clob_Type null
+	DeviceName: Clob_Type mandatory
+	Approved: Boolean_Type mandatory
+finish systemtable
+
+systemtable ww:  wwDataSources
+  group ww is
+  fields
+	Id: Integer_Type identity wwDataSources
+	Name: strings(100) mandatory
+	ConnectionString: Clob_Type mandatory
+	TimeZone: Clob_Type mandatory
+	analyzeOnStartup: Boolean_Type mandatory
+	serverType: Integer_Type mandatory
+	primary key(Id)
+finish systemtable
+
+databaseindex unique "wwDataSources_Name" /* candidate key */ on "wwDataSources" is
+  fields
+    Name
+finish databaseindex
+
+
+systemtable ww: wwResource
+  group ww is
+  fields
+	guid: strings(40) mandatory
+	dirId: Integer_Type mandatory foreignkey wwDirTree.dirid
+	Name: strings(255) mandatory
+	dateUpdated: datetime
+	MimeType: strings(100) null
+	Data: BLOB_Type null
+	Thumbnail: BLOB_Type null
+	primary key(guid)
+finish systemtable
+
+systemtable ww: wwEntityModelDiagram
+    group ww is
+    fields
+        dataSourceId: Integer_Type mandatory foreignkey wwDataSources.id
+        name: strings(1024) mandatory
+        layoutData: Clob_Type mandatory
+        primary key(dataSourceId, name)
+finish systemtable
+
+systemtable ww: wwWSUsage
+  group ww is
+  fields
+	UserID: Integer_Type mandatory
+	WSID:   Integer_Type mandatory
+	Time:   datetime     mandatory
+finish systemtable
+
+systemtable ww:  wwSQLTests
+  group ww is
+  fields
+	Id: Integer_Type identity wwSQLTests
+	dataSourceId: Integer_Type mandatory
+        AQL: Clob_Type mandatory
+        SQL: Clob_Type mandatory
+  primary key(Id)
+finish systemtable
+
+systemtable ww: wwSQLTestsParmValues
+  group ww is
+  fields
+	Id: Integer_Type identity wwSQLTestsParmValues
+	QueryID: Integer_Type mandatory foreignkey wwSQLTests.Id
+	ParamValueList: Clob_Type mandatory
+	primary key(Id)
+finish systemtable
+
+systemtable ww: wwStatAQL
+  group ww is
+  fields
+	Id: Integer_Type identity wwStatAQL
+	AQL: Clob_Type mandatory
+	Hash: strings(30) mandatory
+      primary key(Id)
+finish systemtable
+
+databaseindex unique "wwStatAQL_Hash" /* candidate key */ on "wwStatAQL" is
+  fields
+    Hash
+finish databaseindex
+
+systemtable ww: wwStatSQL
+  group ww is
+  fields
+	Id: Integer_Type mandatory identity wwStatSQL
+	SQL: Clob_Type mandatory
+	Hash: strings(30) mandatory
+      primary key(Id)
+finish systemtable
+
+databaseindex unique "wwStatSQL_Hash" /* candidate key */ on "wwStatSQL" is
+  fields
+    Hash
+finish databaseindex
+
+systemtable ww: wwStatParams
+  group ww is
+  fields
+	Id: Integer_Type identity wwStatParams
+	Params: Clob_Type mandatory
+	Hash: strings(30) mandatory
+      primary key(Id)
+finish systemtable
+
+databaseindex unique "wwStatParams_Hash" /* candidate key */ on "wwStatParams" is
+  fields
+    Hash
+finish databaseindex
+
+
+systemtable ww: wwStatistics
+  group ww is
+  fields
+    ID: Integer_Type identity wwStatistics
+    AQLID: Integer_Type foreignkey wwStatAQL.Id
+    SQLID: Integer_Type foreignkey wwStatSQL.Id
+    ParamID: Integer_Type foreignkey wwStatParams.Id
+    DataSourceID: Integer_Type mandatory
+    UserID: Integer_Type foreignkey wwUsers.userId
+    WSID: Integer_Type mandatory
+    WidgetID: Integer_Type mandatory
+    startCall: datetime mandatory
+    queryTime: Integer_Type mandatory
+    succeeded: Boolean_Type mandatory
+  primary key(ID)
+finish systemtable
+
+systemtable ww: wwStatErrors
+  group ww is
+  fields
+	Id: Integer_Type mandatory identity wwStatErrors
+	QueryID: Integer_Type mandatory
+	Error: strings(1024) mandatory
+      primary key(Id)
+finish systemtable
+
+systemtable ww: wwExport
+  group ww is
+  fields
+	Id: Integer_Type mandatory identity wwExport
+	Name: strings(1024) mandatory
+	ExportContent: Clob_Type mandatory
+	whenUpdated: datetime mandatory
+      primary key(Id)
+finish systemtable
+
+systemtable ww: wwSessionStore
+	group ww is
+	fields
+	SessionId: Integer_Type mandatory identity wwSessionStore
+	userId: Integer_Type foreignkey wwUsers.userId
+	authSourceType: Integer_Type mandatory
+	authSourceId: string(255)
+	samlSessionIndex: string(50)
+	samlSubject: string(255)
+	oidTokens: string(4000)
+	refreshToken: string(64) mandatory
+	prevRefreshToken: string(64)
+	issuedAt: datetime mandatory
+	lastUsedAt: datetime mandatory
+	expiresAt: datetime mandatory
+	idleExpiresAt: datetime mandatory
+	prevExpiresAt: datetime null
+			primary key(SessionId)
+finish systemtable
+
+procedure ms_sql enumeratedDaysfromTo is {
+if  exists (select * from dbo.sysobjects where id = object_id('EnumeratedDaysfromTo'))
+drop procedure EnumeratedDaysfromTo
+GO
+
+CREATE Function enumeratedDaysfromTo(@DateFrom date, @DateTo date)
+  RETURNS @Array TABLE (Value date)
+AS 
+BEGIN
+DECLARE
+  @I date = @DateFrom
+  WHILE @I <= @DateTo BEGIN
+    INSERT @Array (Value) VALUES (@I)
+    SET @I = DATEADD(day, 1, @I)
+  END
+  RETURN
+END
+} finish procedure
+
+
+procedure oracle enumeratedDaysfromTo is {
+create or replace type table_of_date_type as table  of date
+/
+CREATE OR REPLACE function enumeratedDaysfromTo(dateFrom in date,DateTo in date) return table_of_date_type
+DETERMINISTIC
+as
+  l_data          table_of_date_type := table_of_date_type();
+  i date := dateFrom;
+begin
+  loop
+      exit when i > dateTo;                   
+        l_data.extend;
+        l_data(l_data.count) := i;
+        i := i + 1;
+    end loop;
+    return l_data;
+end;
+} finish procedure
+

@@ -1,0 +1,17 @@
+symb root = ".."
+symb datamodel = "@root\generate"
+symb prog = "@root\Prog"
+symb oracle = "@root\Scripts\Oracle"
+symb mssqlserver = "@root\Scripts\MsSqlServer"
+symb txt  = "@root\datamodel\generate"
+symb staffrel  = "@root\Prog"
+symb dataModelConstants  = "@root\Prog"
+
+parse database "" "@datamodel\ww.txt" 
+
+format wwScope oracle  "" "@oracle\ww_tabledef.sql"
+format wwScope mssql  "" "@mssqlserver\ww_tabledef.sql"
+
+generate constants7 wwScope "@prog\ww_dataModelConstants.cl"
+generate domains7 "@prog\ww_dataModelDomains.cl"
+generate code7 "@prog\ww_dataModelCode.pro"

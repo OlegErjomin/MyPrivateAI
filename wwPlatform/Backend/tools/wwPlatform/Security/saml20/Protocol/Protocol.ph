@@ -1,0 +1,26 @@
+﻿#requires @"tools\wwPlatform\Security\saml20\Protocol\Protocol.pack"
+#include @"pfc\web\http\httpServerApi\request\request.ph"
+#include @"pfc\web\http\httpServerApi\requestQueue\requestQueue.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\core.ph"
+#include @"pfc\multiThread\threadpool\threadpool.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\web\http\httpServerApi\httpserverapi.ph"
+#include @"pfc\windowsApi\windowsAPI.ph"
+#include @"tools\wwPlatform\Security\saml20\Config\federationConfig.ph"
+#include @"tools\wwPlatform\Security\saml20\Schema\Metadata\saml_schema_metadata_2_0.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+
+% exported interfaces
+#include @"tools\wwPlatform\Security\saml20\Protocol\commonDomainCookie.i"
+#include @"tools\wwPlatform\Security\saml20\Protocol\endPointHandler.i"
+#include @"tools\wwPlatform\Security\saml20\Protocol\logoutHandler.i"
+#include @"tools\wwPlatform\Security\saml20\Protocol\metadataHandler.i"
+#include @"tools\wwPlatform\Security\saml20\Protocol\signOnHandler.i"
+
+% exported classes
+#include @"tools\wwPlatform\Security\saml20\Protocol\commonDomainCookie.cl"
+#include @"tools\wwPlatform\Security\saml20\Protocol\endPointHandler.cl"
+#include @"tools\wwPlatform\Security\saml20\Protocol\logoutHandler.cl"
+#include @"tools\wwPlatform\Security\saml20\Protocol\metadataHandler.cl"
+#include @"tools\wwPlatform\Security\saml20\Protocol\signOnHandler.cl"

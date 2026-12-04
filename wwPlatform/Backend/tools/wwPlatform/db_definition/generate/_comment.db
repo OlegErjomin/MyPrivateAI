@@ -1,0 +1,84 @@
+﻿
+clauses
+table_comment("wwVersion",["Leo:"]).
+table_comment("wwEntityModel",["Leo:"]).
+table_comment("wwUsers",[]).
+table_comment("wwTheme",[]).
+table_comment("wwUserGroups",[]).
+table_comment("wwUserGroupMembers",[]).
+table_comment("wwDirPermissionsDef",[]).
+table_comment("wwDBTableCounters",[]).
+table_comment("wwRoles",["Table for Enum of the Roles"]).
+table_comment("wwDirPermissions",[]).
+table_comment("wwUserTokenStore",[]).
+table_comment("wwStateStorage",[]).
+table_comment("wwDirTree",[]).
+table_comment("wwWorkspaces",[]).
+table_comment("wwWorkSpaceFavorites",[]).
+table_comment("wwWorkSpaceHomeDir",[]).
+table_comment("wwWorkSpaceRecent",[]).
+table_comment("wwWidgetTemplates",[]).
+table_comment("wwImages",[]).
+table_comment("wwAppSettings",[]).
+table_comment("wwAppPermissions",[]).
+table_comment("wwDataPermissions",[]).
+table_comment("wwDataPermissionsDef",[]).
+table_comment("wwNewDevices",[]).
+table_comment("wwDataSources",[]).
+table_comment("wwResource",[]).
+table_comment("wwEntityModelDiagram",[]).
+table_comment("wwWSUsage",[]).
+table_comment("wwSQLTests",[]).
+table_comment("wwSQLTestsParmValues",[]).
+table_comment("wwStatAQL",[]).
+table_comment("wwStatSQL",[]).
+table_comment("wwStatParams",[]).
+table_comment("wwStatistics",[]).
+table_comment("wwStatErrors",[]).
+table_comment("wwExport",[]).
+table_comment("wwSessionStore",[]).
+procedure_def("ms_sql","enumeratedDaysfromTo","\nif  exists (select * from dbo.sysobjects where id = object_id('EnumeratedDaysfromTo'))\ndrop procedure EnumeratedDaysfromTo\nGO\n\nCREATE Function enumeratedDaysfromTo(@DateFrom date, @DateTo date)\n  RETURNS @Array TABLE (Value date)\nAS \nBEGIN\nDECLARE\n  @I date = @DateFrom\n  WHILE @I <= @DateTo BEGIN\n    INSERT @Array (Value) VALUES (@I)\n    SET @I = DATEADD(day, 1, @I)\n  END\n  RETURN\nEND\n").
+procedure_def("oracle","enumeratedDaysfromTo","\ncreate or replace type table_of_date_type as table  of date\n/\nCREATE OR REPLACE function enumeratedDaysfromTo(dateFrom in date,DateTo in date) return table_of_date_type\nDETERMINISTIC\nas\n  l_data          table_of_date_type := table_of_date_type();\n  i date := dateFrom;\nbegin\n  loop\n      exit when i > dateTo;                   \n        l_data.extend;\n        l_data(l_data.count) := i;\n        i := i + 1;\n    end loop;\n    return l_data;\nend;\n").
+databaseindex_def("wwEntityModel","pk_wwEntityModel",[],true,true,["dataSourceId"]).
+databaseindex_def("wwUsers","pk_wwUsers",[],true,true,["userId"]).
+databaseindex_def("wwUsers","wwUsers_loweredLogin",[" candidate key "],false,true,["loweredLogin"]).
+databaseindex_def("wwUsers","wwUsers_displayName",[" candidate key "],false,true,["displayName"]).
+databaseindex_def("wwUsers","wwUsers_loweredEmail",[" candidate key "],false,false,["loweredEmail"]).
+databaseindex_def("wwTheme","pk_wwTheme",[],true,true,["id"]).
+databaseindex_def("wwTheme","wwTheme_name",[" candidate key "],false,true,["name"]).
+databaseindex_def("wwUserGroups","pk_wwUserGroups",[],true,true,["id"]).
+databaseindex_def("wwUserGroups","wwUserGroups_name",[" candidate key "],false,true,["name"]).
+databaseindex_def("wwUserGroupMembers","pk_wwUserGroupMembers",[],true,true,["groupId","groupOrUserID"]).
+databaseindex_def("wwDirPermissionsDef","pk_wwDirPermissionsDef",[],true,true,["id"]).
+databaseindex_def("wwDBTableCounters","pk_wwDBTableCounters",[],true,true,["TableName"]).
+databaseindex_def("wwRoles","pk_wwRoles",[],true,true,["id"]).
+databaseindex_def("wwDirPermissions","pk_wwDirPermissions",[],true,true,["userID","dirID"]).
+databaseindex_def("wwUserTokenStore","pk_wwUserTokenStore",[],true,true,["userToken"]).
+databaseindex_def("wwStateStorage","pk_wwStateStorage",[],true,true,["id"]).
+databaseindex_def("wwDirTree","pk_wwDirTree",[],true,true,["dirID"]).
+databaseindex_def("wwWorkspaces","pk_wwWorkspaces",[],true,true,["wSID"]).
+databaseindex_def("wwWorkspaces","wwWorkspaces1",[" candidate key "],false,true,["dirID","name"]).
+databaseindex_def("wwWorkSpaceFavorites","pk_wwWorkSpaceFavorites",[],true,true,["userID","wSID"]).
+databaseindex_def("wwWorkSpaceHomeDir","pk_wwWorkSpaceHomeDir",[],true,true,["userID"]).
+databaseindex_def("wwWorkSpaceRecent","pk_wwWorkSpaceRecent",[],true,true,["userID","wSID"]).
+databaseindex_def("wwWidgetTemplates","pk_wwWidgetTemplates",[],true,true,["wTId"]).
+databaseindex_def("wwWidgetTemplates","wwWidgetTemplates_name",[" candidate key "],false,true,["dirID","name"]).
+databaseindex_def("wwImages","pk_wwImages",[],true,true,["id"]).
+databaseindex_def("wwAppPermissions","pk_wwAppPermissions",[],true,true,["groupOrUserID","permissionId"]).
+databaseindex_def("wwDataPermissionsDef","pk_wwDataPermissionsDef",[],true,true,["id"]).
+databaseindex_def("wwDataSources","pk_wwDataSources",[],true,true,["Id"]).
+databaseindex_def("wwDataSources","wwDataSources_Name",[" candidate key "],false,true,["Name"]).
+databaseindex_def("wwResource","pk_wwResource",[],true,true,["guid"]).
+databaseindex_def("wwEntityModelDiagram","pk_wwEntityModelDiagram",[],true,true,["dataSourceId","name"]).
+databaseindex_def("wwSQLTests","pk_wwSQLTests",[],true,true,["Id"]).
+databaseindex_def("wwSQLTestsParmValues","pk_wwSQLTestsParmValues",[],true,true,["Id"]).
+databaseindex_def("wwStatAQL","pk_wwStatAQL",[],true,true,["Id"]).
+databaseindex_def("wwStatAQL","wwStatAQL_Hash",[" candidate key "],false,true,["Hash"]).
+databaseindex_def("wwStatSQL","pk_wwStatSQL",[],true,true,["Id"]).
+databaseindex_def("wwStatSQL","wwStatSQL_Hash",[" candidate key "],false,true,["Hash"]).
+databaseindex_def("wwStatParams","pk_wwStatParams",[],true,true,["Id"]).
+databaseindex_def("wwStatParams","wwStatParams_Hash",[" candidate key "],false,true,["Hash"]).
+databaseindex_def("wwStatistics","pk_wwStatistics",[],true,true,["ID"]).
+databaseindex_def("wwStatErrors","pk_wwStatErrors",[],true,true,["Id"]).
+databaseindex_def("wwExport","pk_wwExport",[],true,true,["Id"]).
+databaseindex_def("wwSessionStore","pk_wwSessionStore",[],true,true,["SessionId"]).

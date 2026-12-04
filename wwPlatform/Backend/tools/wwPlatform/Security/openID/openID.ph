@@ -1,0 +1,28 @@
+﻿#requires @"tools\wwPlatform\Security\openID\openID.pack"
+% publicly used packages
+#include @"pfc\web\http\httpServerApi\session\session.ph"
+#include @"pfc\web\http\httpServerApi\request\request.ph"
+#include @"pfc\web\http\httpServerApi\requestQueue\requestQueue.ph"
+#include @"pfc\web\http\httpServerApi\httpServerApi.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\core.ph"
+
+% exported interfaces
+#include @"tools\wwPlatform\Security\openID\openIDAuthHandler.i"
+#include @"tools\wwPlatform\Security\openID\openIdProvider.i"
+#include @"tools\wwPlatform\Security\openID\openIDResponseHandler.i"
+#include @"tools\wwPlatform\Security\openID\openIDConnect.i"
+#include @"tools\wwPlatform\Security\openID\accessTokenPayload.i"
+#include @"tools\wwPlatform\Security\openID\idTokenPayload.i"
+#include @"tools\wwPlatform\Security\openID\jwToken.i"
+#include @"tools\wwPlatform\Security\openID\oAuthToken.i"
+% exported classes
+#include @"tools\wwPlatform\Security\openID\openIDAuthHandler.cl"
+#include @"tools\wwPlatform\Security\openID\openIDProvider.cl"
+#include @"tools\wwPlatform\Security\openID\openIDResponseHandler.cl"
+#include @"tools\wwPlatform\Security\openID\openIDConnect.cl"
+#include @"tools\wwPlatform\Security\openID\openID.cl"
+#include @"tools\wwPlatform\Security\openID\accessTokenPayload.cl"
+#include @"tools\wwPlatform\Security\openID\idTokenPayload.cl"
+#include @"tools\wwPlatform\Security\openID\jwToken.cl"
+#include @"tools\wwPlatform\Security\openID\oAuthToken.cl"

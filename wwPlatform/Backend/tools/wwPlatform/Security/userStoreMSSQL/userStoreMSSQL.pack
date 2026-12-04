@@ -1,0 +1,31 @@
+﻿% own pack
+#include @"tools\dashboard\Security\userStoreMSSQL\userStoreMSSQL.ph"
+
+% privately used packages
+#include @"tools\dashboard\Permissions\permissions.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack\mapM_redBlack.ph"
+#include @"pfc\core.ph"
+#include @"pfc\cryptography\cryptography.ph"
+#include @"pfc\fileSystem\fileSystem.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\time\time.ph"
+#include @"pfc\web\sendMail_smtp\sendMail_smtp.ph"
+#include @"pfc\windowsApi\Odbc_api\Odbc_api.ph"
+#include @"tools\dashboard\common\common.ph"
+#include @"tools\dashboard\Security\passWordGenerator\passwordgenerator.ph"
+#include @"tools\dashboard\Security\userStore\userstore.ph"
+#include @"tools\dashboard\Security\userTokenStore\userTokenStore.ph"
+#include @"tools\dashboard\serviceException\serviceexception.ph"
+#include @"tools\dashboard\webWorkspace\webworkspace.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\dashboard\Security\userStoreMSSQL\mailSupport.pro"
+#include @"tools\dashboard\Security\userStoreMSSQL\userStoreMSSQL.pro"
+

@@ -1,0 +1,15 @@
+﻿% own pack
+#include @"tools\wwPlatform\Expressions\expressionGrm\expressionGrmSem\expressionGrmSem.ph"
+
+% privately used packages
+#include @"tools\wwPlatform\Expressions\expression\expression.ph"
+#include @"pfc\core.ph"
+#include @"pfc\exception\exception.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Expressions\expressionGrm\expressionGrmSem\expressionGrmSem.pro"
+

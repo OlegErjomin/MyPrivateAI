@@ -1,0 +1,53 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\userStore\userStoreSQL.ph"
+
+% privately used packages
+#include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\collection\M\setM_redBlack\setM_redBlack.ph"
+#include @"pfc\math\math.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\binary\binary.ph"
+#include @"pfc\regEx\regEx.ph"
+#include @"tools\wwPlatform\AppPermissions\AppPermissions.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack\mapM_redBlack.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"pfc\collection\M\varM\varM.ph"
+#include @"pfc\core.ph"
+#include @"pfc\cryptography\cryptography.ph"
+#include @"pfc\windowsApi\bCrypt_api\bCrypt_api.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\registry\registry.ph"
+#include @"pfc\string8\string8.ph"
+#include @"pfc\time\time.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\windowsApi\exe_api\exe_api.ph"
+#include @"pfc\windowsApi\Odbc_api\Odbc_api.ph"
+#include @"pfc\windowsApi\string8_api\string8_api.ph"
+#include @"tools\wwPlatform\appsettings\AppSettings.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\Security\passWordGenerator\passWordGenerator.ph"
+#include @"tools\wwPlatform\Security\userStore\sendemail\sendemail.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+#include @"tools\wwPlatform\Security\userStore\userStoreSupport\userStoreSupport.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+
+% private interfaces
+#include @"tools\wwPlatform\Security\userStore\user.i"
+#include @"tools\wwPlatform\Security\userStore\userStore.i"
+
+% private classes
+#include @"tools\wwPlatform\db_definition\Prog\ww_dataModelConstants.cl"
+#include @"tools\wwPlatform\Security\userStore\user.cl"
+#include @"tools\wwPlatform\Security\userStore\passwordValidation.cl"
+
+% implementations
+#include @"tools\wwPlatform\Security\userStore\mailSupport.pro"
+#include @"tools\wwPlatform\Security\userStore\userStoreSQL.pro"
+#include @"tools\wwPlatform\Security\userStore\passwordValidation.pro"

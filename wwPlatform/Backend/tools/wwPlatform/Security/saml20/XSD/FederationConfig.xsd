@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="FederadtionConfig"
+    targetNamespace="http://saml.pdc.dk/FederationConfig.xsd"
+    elementFormDefault="qualified"
+    xmlns="http://saml.pdc.dk/FederationConfig.xsd"
+    xmlns:mstns="http://saml.pdc.dk/FederationConfig.xsd"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+>
+
+  <xs:element name="Federation" type="Federation"></xs:element>
+  <xs:element name="SAML20Federation" type="SAML20Federation"></xs:element>
+  
+  <xs:complexType name="certificate">
+    <xs:attribute name="findValue" type="xs:string" use="required"/>
+    <xs:attribute name="storeLocation" type="xs:string" use="optional"/>
+    <xs:attribute name="storeName" type="xs:string" use="optional"/>
+    <xs:attribute name="x509findType" type="xs:string" use="optional"/>
+    <xs:attribute name="validOnly" type="xs:boolean" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="AudienceUris">
+    <xs:sequence>
+      <xs:element name="Audience" type="xs:string" maxOccurs="unbounded"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Federation">
+    <xs:sequence>
+      <xs:element name="SigningCertificate" type ="certificate"></xs:element>
+      <xs:element name="SessionTimeout" type="xs:integer" default="30" minOccurs="0"></xs:element>
+      <xs:element name="PreventOpenRedirectAttack" type="xs:boolean" default="false" minOccurs="0"></xs:element>
+      <xs:element name="TrustedIssuers" type="certificate" minOccurs="0"></xs:element>
+      <xs:element name="AllowedAudienceUris" type="AudienceUris" minOccurs="0"></xs:element>
+      <xs:element name="IntendedAudienceUris" type="AudienceUris" minOccurs="0"></xs:element>
+      <xs:element name="auditLoggingType" type="xs:string" minOccurs="0"></xs:element>
+      <xs:element name="sessionType" type="xs:string" minOccurs="0"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+ 
+  <xs:complexType name="SAML20Federation">
+    <xs:sequence>
+      <xs:element name="RequestedAttributes" type="RequestedAttribute" minOccurs="0"></xs:element>
+      <xs:element name="ServiceProvider" type="ServiceProviderElement" minOccurs="1"></xs:element>
+      <xs:element name="CommonDomain" type="CommonDomainElement" minOccurs="0"></xs:element>
+      <xs:element name="NameIdFormat" type="xs:string" minOccurs="0"></xs:element>
+      <xs:element name="ShowError" type="xs:boolean" minOccurs="0"></xs:element>
+      <xs:element name="MinimumAssuranceLevel" type="xs:string" default="3" minOccurs="0"></xs:element>
+      <xs:element name="IDPEndPoints" type="IDPEndPointList" minOccurs="1"></xs:element>
+      <xs:element name="Metadata" type ="ConfigMetadata" minOccurs="0"></xs:element>
+    </xs:sequence> 
+  </xs:complexType>
+
+  <xs:complexType name="RequestedAttribute">
+    <xs:sequence>
+      <xs:element name="att" type="Attribute" minOccurs="0" maxOccurs="unbounded"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Attribute">
+    <xs:attribute name="name" type="xs:string"></xs:attribute>
+    <xs:attribute name="isRequired" type="xs:boolean"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="ServiceProviderElement">
+    <xs:sequence>
+      <xs:element name="ServiceEndpoint" type="Saml20ServiceEndpoint" minOccurs="1" maxOccurs="unbounded" ></xs:element>  
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string"></xs:attribute>
+    <xs:attribute name="server" type="xs:string"></xs:attribute>
+    
+  </xs:complexType>
+
+  <xs:complexType name="Saml20ServiceEndpoint">
+    <xs:attribute name="localpath" type="xs:string"></xs:attribute>
+    <xs:attribute name="type" type="EndPointType"></xs:attribute>
+    <xs:attribute name="index" type="xs:integer"></xs:attribute>
+    <xs:attribute name="redirectUrl" type="xs:anyURI"></xs:attribute>
+    <xs:attribute name="binding" type="SAMLBinding"></xs:attribute>
+    <xs:attribute name="errorBehaviour" type="ErrorBehaviour"></xs:attribute>
+  </xs:complexType>
+
+  <xs:simpleType name="EndPointType" final="restriction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="signon"></xs:enumeration>
+      <xs:enumeration value="logout"></xs:enumeration>
+      <xs:enumeration value="soaplogout"></xs:enumeration>
+      <xs:enumeration value="metadata"></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SAMLBinding" final="restriction">
+    <xs:restriction base="xs:unsignedShort">
+      <xs:enumeration value="NOT_SET"></xs:enumeration>
+      <xs:enumeration value="POST"></xs:enumeration>
+      <xs:enumeration value="REDIRECT"></xs:enumeration>
+      <xs:enumeration value="ARTIFACT"></xs:enumeration>
+      <xs:enumeration value="SOAP"></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ErrorBehaviour" final="restriction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="showpage"></xs:enumeration>
+      <xs:enumeration value="throwexception"></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="CommonDomainElement">
+    <xs:attribute name="enabled" type="xs:boolean"></xs:attribute>
+    <xs:attribute name="localReaderEndpoint" type="xs:string"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="IDPEndPointList">
+    <xs:sequence>
+      <xs:element name="add" type="IDPEndPoint" minOccurs="1" maxOccurs="unbounded"></xs:element>
+    </xs:sequence>
+    <xs:attribute name="metadata" type="xs:string"></xs:attribute>
+    <xs:attribute name="encodings" type="xs:string"></xs:attribute>
+    <xs:attribute name="idpSelectionUrl" type="xs:string"></xs:attribute>
+    
+  </xs:complexType>
+
+  <xs:complexType name="IDPEndPoint">
+    <xs:sequence>
+      <xs:element name="CertificateValidation" type="CertificateValidationElements" minOccurs="0"></xs:element>
+      <xs:element name="AttributeQuery" type="HttpBasicAuthElement" minOccurs="0"></xs:element>
+      <xs:element name="ArtifactResolution" type="HttpBasicAuthElement" minOccurs="0"></xs:element>
+      <xs:element name="SSO" type="IDPEndPointElement" minOccurs="0"></xs:element>
+      <xs:element name="SLO" type="IDPEndPointElement" minOccurs="0"></xs:element>
+      <xs:element name="CDC" type="CDCElement" minOccurs="0"></xs:element>
+      <xs:element name="PersistentPseudonym" type="PersistentPseudonymMapper" minOccurs="0"></xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string"></xs:attribute>
+    <xs:attribute name="name" type="xs:string"></xs:attribute>
+    <xs:attribute name="responseEncoding" type="xs:string"></xs:attribute>
+    <xs:attribute name="QuirksMode" type="xs:boolean"></xs:attribute>
+    <xs:attribute name="omitAssertionSignatureCheck" type="xs:boolean"></xs:attribute>
+    <xs:attribute name="forceAuthn" type="xs:boolean"></xs:attribute>
+    <xs:attribute name="isPassive" type="xs:boolean"></xs:attribute>
+    <xs:attribute name="default" type="xs:boolean"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="CertificateValidationElements">
+    <xs:sequence>
+      <xs:element name="add" type="CertificateValidationElement"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CertificateValidationElement">
+    <xs:attribute name="type" type="xs:string"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="HttpBasicAuthElement">
+    <xs:attribute name="enableHttpBasicAuth" type="xs:boolean"></xs:attribute>
+    <xs:attribute name="username" type="xs:string"></xs:attribute>
+    <xs:attribute name="password" type="xs:string"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="IDPEndPointElement">
+    <xs:attribute name="url" type="xs:string"></xs:attribute>
+    <xs:attribute name="binding" type="SAMLBinding"></xs:attribute>
+    <xs:attribute name="ForceProtocolBinding" type="xs:string"></xs:attribute>
+    <xs:attribute name="idpTokenAccessor" type="xs:string"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="CDCElement">
+    <xs:sequence>
+      <xs:element name="Settings" type="ExtraSettings"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ExtraSettings">
+    <xs:sequence>
+      <xs:element name="add" type="KeyValue"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="KeyValue">
+    <xs:attribute name="key" type="xs:string"></xs:attribute>
+    <xs:attribute name="value" type="xs:string"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="PersistentPseudonymMapper">
+    <xs:attribute name="mapper" type="xs:string"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="ConfigMetadata">
+    <xs:attribute name="IncludeArtifactEndpoints" type="xs:boolean"></xs:attribute>
+  </xs:complexType>
+  
+</xs:schema>

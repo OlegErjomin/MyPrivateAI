@@ -1,0 +1,26 @@
+﻿% own pack
+#include @"tools\wwPlatform\menu\menu.ph"
+
+% privately used packages
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"pfc\core.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\AppPermissions\AppPermissions.ph"
+#include @"tools\wwPlatform\appsettings\AppSettings.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+#include @"tools\wwPlatform\webWorkspace\webworkspace.ph"
+
+% private interfaces
+
+% private classes
+#include @"tools\wwPlatform\db_definition\Prog\ww_dataModelConstants.cl"
+
+% implementations
+#include @"tools\wwPlatform\menu\menu.pro"
+#include @"tools\wwPlatform\menu\MenuWebService.pro"
+

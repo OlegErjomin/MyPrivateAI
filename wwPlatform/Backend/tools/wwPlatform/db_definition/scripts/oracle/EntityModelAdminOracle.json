@@ -1,0 +1,2047 @@
+{
+    "entityModel": [
+        {
+            "AnalyzeOnStartup": false,
+            "ConnectionString": "",
+            "EntityModel": {
+                "CorrectPath": [],
+                "EntityList": [
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "GROUPORUSERID",
+                                "SQLCol": "GROUPORUSERID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "PERMISSIONID",
+                                "SQLCol": "PERMISSIONID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2
+                            }
+                        ],
+                        "Entity": "WWAPPPERMISSIONS",
+                        "SQLTable": "WWAPPPERMISSIONS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "JSONVALUE",
+                                "SQLCol": "JSONVALUE",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 1
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWAPPSETTINGS",
+                        "SQLTable": "WWAPPSETTINGS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "AQL",
+                                "SQLCol": "AQL",
+                                "Type": "s",
+                                "length": 4000,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "DATAPERMISSIONID",
+                                "SQLCol": "DATAPERMISSIONID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "length": 22,
+                                "order": 3,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "Entity": "WWDATAPERMISSIONS",
+                        "SQLTable": "WWDATAPERMISSIONS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATAFILTER",
+                                "SQLCol": "DATAFILTER",
+                                "Type": "s",
+                                "length": 4000,
+                                "order": 6
+                            },
+                            {
+                                "Attribute": "DATAPERMISSIONS",
+                                "SQLCol": "DATAPERMISSIONS",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "DATASOURCEID",
+                                "SQLCol": "DATASOURCEID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "ENTITY",
+                                "SQLCol": "ENTITY",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "GROUPID",
+                                "SQLCol": "GROUPID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 7
+                            },
+                            {
+                                "Attribute": "ID",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "TITLE",
+                                "SQLCol": "TITLE",
+                                "Type": "s",
+                                "length": 100,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "^WWDATASOURCES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWDATASOURCES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWDIRPERMISSIONSDEF",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWDIRPERMISSIONSDEF",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWNEWDEVICES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWNEWDEVICES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWROLES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWROLES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWSQLTESTS",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWSQLTESTS",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWSQLTESTSPARMVALUES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWSQLTESTSPARMVALUES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWSTATESTORAGE",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWSTATESTORAGE",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWTHEME",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWTHEME",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWUSERGROUPS",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWUSERGROUPS",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "ID",
+                        "Entity": "WWDATAPERMISSIONSDEF",
+                        "SQLIdCollumn": "ID",
+                        "SQLTable": "WWDATAPERMISSIONSDEF",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "ANALYZEONSTARTUP",
+                                "SQLCol": "ANALYZEONSTARTUP",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "CONNECTIONSTRING",
+                                "SQLCol": "CONNECTIONSTRING",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "SERVERTYPE",
+                                "SQLCol": "SERVERTYPE",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 6
+                            },
+                            {
+                                "Attribute": "TIMEZONE",
+                                "SQLCol": "TIMEZONE",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWDATASOURCES",
+                        "SQLIdCollumn": "WWDATAPERMISSIONSDEF",
+                        "SQLTable": "WWDATASOURCES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "COUNTER",
+                                "SQLCol": "COUNTER",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "TABLENAME",
+                                "SQLCol": "TABLENAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 30,
+                                "order": 1
+                            }
+                        ],
+                        "DefaultAttribute": "TABLENAME",
+                        "Entity": "WWDBTABLECOUNTERS",
+                        "SQLIdCollumn": "TABLENAME",
+                        "SQLTable": "WWDBTABLECOUNTERS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "PERMISSIONSADDED",
+                                "SQLCol": "PERMISSIONSADDED",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "PERMISSIONSDENIED",
+                                "SQLCol": "PERMISSIONSDENIED",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "WWDIRTREE",
+                                "ReferEntity": "WWDIRTREE",
+                                "SQLCol": "DIRID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "Entity": "WWDIRPERMISSIONS",
+                        "SQLTable": "WWDIRPERMISSIONS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DESCRIPTION",
+                                "SQLCol": "DESCRIPTION",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 20,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "WWDATAPERMISSIONSDEF",
+                        "Entity": "WWDIRPERMISSIONSDEF",
+                        "SQLIdCollumn": "WWDATAPERMISSIONSDEF",
+                        "SQLTable": "WWDIRPERMISSIONSDEF",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "OWNER",
+                                "SQLCol": "OWNER",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "PARENT",
+                                "SQLCol": "PARENT",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "WWDIRTREE",
+                                "ReferEntity": "WWDIRTREE",
+                                "SQLCol": "DIRID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWDIRPERMISSIONS",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "DIRID",
+                                        "SourceSQLCol": "DIRID"
+                                    }
+                                ],
+                                "ReferEntity": "WWDIRPERMISSIONS",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 2,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWRESOURCE",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "DIRID",
+                                        "SourceSQLCol": "DIRID"
+                                    }
+                                ],
+                                "ReferEntity": "WWRESOURCE",
+                                "Type": "s",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWIDGETTEMPLATES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "DIRID",
+                                        "SourceSQLCol": "DIRID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWIDGETTEMPLATES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWORKSPACEHOMEDIR",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "DIRID",
+                                        "SourceSQLCol": "DIRID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWORKSPACEHOMEDIR",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWORKSPACES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "DIRID",
+                                        "SourceSQLCol": "DIRID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWORKSPACES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWDIRTREE",
+                        "SQLIdCollumn": "WWDIRTREE",
+                        "SQLTable": "WWDIRTREE",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATA",
+                                "SQLCol": "DATA",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "DATASOURCEID",
+                                "SQLCol": "DATASOURCEID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "DATESAVED",
+                                "PeriodType": "event",
+                                "SQLCol": "DATESAVED",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "UPDATEDBY",
+                                "SQLCol": "UPDATEDBY",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 4
+                            }
+                        ],
+                        "DefaultAttribute": "DATASOURCEID",
+                        "Entity": "WWENTITYMODEL",
+                        "SQLIdCollumn": "DATASOURCEID",
+                        "SQLTable": "WWENTITYMODEL",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATASOURCEID",
+                                "SQLCol": "DATASOURCEID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "LAYOUTDATA",
+                                "SQLCol": "LAYOUTDATA",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 1024,
+                                "order": 2
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWENTITYMODELDIAGRAM",
+                        "SQLTable": "WWENTITYMODELDIAGRAM",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "ID",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "MIME",
+                                "SQLCol": "MIME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 50,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 255,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "PREFIX",
+                                "SQLCol": "PREFIX",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 1024,
+                                "order": 3
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWIMAGES",
+                        "SQLIdCollumn": "ID",
+                        "SQLTable": "WWIMAGES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "APPROVED",
+                                "SQLCol": "APPROVED",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 7
+                            },
+                            {
+                                "Attribute": "DEVICENAME",
+                                "SQLCol": "DEVICENAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 6
+                            },
+                            {
+                                "Attribute": "FINGERPRINT",
+                                "SQLCol": "FINGERPRINT",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "TIME",
+                                "PeriodType": "event",
+                                "SQLCol": "TIME",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "TOKEN",
+                                "SQLCol": "TOKEN",
+                                "Type": "s",
+                                "length": 4000,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "Entity": "WWNEWDEVICES",
+                        "SQLTable": "WWNEWDEVICES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATEUPDATED",
+                                "PeriodType": "event",
+                                "SQLCol": "DATEUPDATED",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "GUID",
+                                "SQLCol": "GUID",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 40,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "MIMETYPE",
+                                "SQLCol": "MIMETYPE",
+                                "Type": "s",
+                                "length": 100,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 255,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "wwDirTree",
+                                "ReferEntity": "WWDIRTREE",
+                                "SQLCol": "DIRID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "Entity": "WWRESOURCE",
+                        "SQLIdCollumn": "GUID",
+                        "SQLTable": "WWRESOURCE",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "PERMISSIONS",
+                                "SQLCol": "PERMISSIONS",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWROLES",
+                        "SQLIdCollumn": "WWDATAPERMISSIONSDEF",
+                        "SQLTable": "WWROLES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "AQL",
+                                "SQLCol": "AQL",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "DATASOURCEID",
+                                "SQLCol": "DATASOURCEID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "SQL",
+                                "SQLCol": "SQL",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "WWDATAPERMISSIONSDEF",
+                        "Entity": "WWSQLTESTS",
+                        "SQLIdCollumn": "WWDATAPERMISSIONSDEF",
+                        "SQLTable": "WWSQLTESTS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "PARAMVALUELIST",
+                                "SQLCol": "PARAMVALUELIST",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "QUERYID",
+                                "SQLCol": "QUERYID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "WWDATAPERMISSIONSDEF",
+                        "Entity": "WWSQLTESTSPARMVALUES",
+                        "SQLIdCollumn": "WWDATAPERMISSIONSDEF",
+                        "SQLTable": "WWSQLTESTSPARMVALUES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATA",
+                                "SQLCol": "DATA",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "DATEREFERRED",
+                                "PeriodType": "event",
+                                "SQLCol": "DATEREFERRED",
+                                "Type": "datetime",
+                                "length": 7,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "WWDATAPERMISSIONSDEF",
+                        "Entity": "WWSTATESTORAGE",
+                        "SQLIdCollumn": "WWDATAPERMISSIONSDEF",
+                        "SQLTable": "WWSTATESTORAGE",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATA",
+                                "SQLCol": "DATA",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "UPDATEDBY",
+                                "SQLCol": "UPDATEDBY",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "WHENUPDATED",
+                                "PeriodType": "event",
+                                "SQLCol": "WHENUPDATED",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "WWDATAPERMISSIONSDEF",
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWTHEME",
+                        "SQLIdCollumn": "WWDATAPERMISSIONSDEF",
+                        "SQLTable": "WWTHEME",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "GROUPID",
+                                "SQLCol": "GROUPID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "GROUPORUSERID",
+                                "SQLCol": "GROUPORUSERID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2
+                            }
+                        ],
+                        "Entity": "WWUSERGROUPMEMBERS",
+                        "SQLTable": "WWUSERGROUPMEMBERS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DESCRIPTION",
+                                "SQLCol": "DESCRIPTION",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 255,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "ID",
+                                "SQLCol": "ID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "OWNER",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWDATAPERMISSIONSDEF",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "ID",
+                                        "SourceSQLCol": "ID"
+                                    }
+                                ],
+                                "ReferEntity": "WWDATAPERMISSIONSDEF",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWUSERGROUPS",
+                        "SQLIdCollumn": "ID",
+                        "SQLTable": "WWUSERGROUPS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "ALGORITHM",
+                                "SQLCol": "ALGORITHM",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 17
+                            },
+                            {
+                                "Attribute": "CREATEDATE",
+                                "SQLCol": "CREATEDATE",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 8
+                            },
+                            {
+                                "Attribute": "DISPLAYNAME",
+                                "SQLCol": "DISPLAYNAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "FAILEDPASSWORDATTEMPTCOUNT",
+                                "SQLCol": "FAILEDPASSWORDATTEMPTCOUNT",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 12
+                            },
+                            {
+                                "Attribute": "ISACTIVE",
+                                "SQLCol": "ISACTIVE",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 6
+                            },
+                            {
+                                "Attribute": "ISLOCKEDOUT",
+                                "SQLCol": "ISLOCKEDOUT",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 7
+                            },
+                            {
+                                "Attribute": "LASTACCESSDATE",
+                                "SQLCol": "LASTACCESSDATE",
+                                "Type": "datetime",
+                                "length": 7,
+                                "order": 15
+                            },
+                            {
+                                "Attribute": "LASTLOCKOUTDATE",
+                                "SQLCol": "LASTLOCKOUTDATE",
+                                "Type": "datetime",
+                                "length": 7,
+                                "order": 11
+                            },
+                            {
+                                "Attribute": "LASTLOGINDATE",
+                                "SQLCol": "LASTLOGINDATE",
+                                "Type": "datetime",
+                                "length": 7,
+                                "order": 9
+                            },
+                            {
+                                "Attribute": "LASTPASSWORDCHANGEDATE",
+                                "SQLCol": "LASTPASSWORDCHANGEDATE",
+                                "Type": "datetime",
+                                "length": 7,
+                                "order": 10
+                            },
+                            {
+                                "Attribute": "LOWEREDEMAIL",
+                                "SQLCol": "LOWEREDEMAIL",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "LOWEREDLOGIN",
+                                "SQLCol": "LOWEREDLOGIN",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "OBJECTGUID",
+                                "SQLCol": "OBJECTGUID",
+                                "Type": "s",
+                                "length": 36,
+                                "order": 16
+                            },
+                            {
+                                "Attribute": "PASSWORD",
+                                "SQLCol": "PASSWORD",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 255,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "TIMESTAMPPWRESET",
+                                "SQLCol": "TIMESTAMPPWRESET",
+                                "Type": "datetime",
+                                "length": 7,
+                                "order": 13
+                            },
+                            {
+                                "Attribute": "TOKENFORPWRESET",
+                                "SQLCol": "TOKENFORPWRESET",
+                                "Type": "s",
+                                "length": 100,
+                                "order": 14
+                            },
+                            {
+                                "Attribute": "USERID",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "^WWDATAPERMISSIONS",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWDATAPERMISSIONS",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWDIRPERMISSIONS",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWDIRPERMISSIONS",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWNEWDEVICES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWNEWDEVICES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWUSERGROUPS",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "OWNER",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWUSERGROUPS",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 2,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWUSERTOKENSTORE",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWUSERTOKENSTORE",
+                                "Type": "s",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWORKSPACEFAVORITES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWORKSPACEFAVORITES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWORKSPACEHOMEDIR",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWORKSPACEHOMEDIR",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWORKSPACERECENT",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWORKSPACERECENT",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWSUSAGE",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "USERID",
+                                        "SourceSQLCol": "USERID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWSUSAGE",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            }
+                        ],
+                        "DefaultAttribute": "USERID",
+                        "Entity": "WWUSERS",
+                        "SQLIdCollumn": "USERID",
+                        "SQLTable": "WWUSERS",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "LASTUSED",
+                                "PeriodType": "event",
+                                "SQLCol": "LASTUSED",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "USERTOKEN",
+                                "SQLCol": "USERTOKEN",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 3,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "USERTOKEN",
+                        "Entity": "WWUSERTOKENSTORE",
+                        "SQLIdCollumn": "USERTOKEN",
+                        "SQLTable": "WWUSERTOKENSTORE",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATAVERSION",
+                                "SQLCol": "DATAVERSION",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2
+                            },
+                            {
+                                "Attribute": "VERSIONSTR",
+                                "SQLCol": "VERSIONSTR",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 10,
+                                "order": 1
+                            }
+                        ],
+                        "Entity": "WWVERSION",
+                        "SQLTable": "WWVERSION",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATA",
+                                "SQLCol": "DATA",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "OWNER",
+                                "SQLCol": "OWNER",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "WTID",
+                                "SQLCol": "WTID",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1
+                            },
+                            {
+                                "Attribute": "WWDIRTREE",
+                                "ReferEntity": "WWDIRTREE",
+                                "SQLCol": "DIRID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWWIDGETTEMPLATES",
+                        "SQLIdCollumn": "WTID",
+                        "SQLTable": "WWWIDGETTEMPLATES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "WWWORKSPACES",
+                                "ReferEntity": "WWWORKSPACES",
+                                "SQLCol": "WSID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWWORKSPACEFAVORITES",
+                        "SQLTable": "WWWORKSPACEFAVORITES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "WWDIRTREE",
+                                "ReferEntity": "WWDIRTREE",
+                                "SQLCol": "DIRID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "DefaultAttribute": "WWUSERS",
+                        "Entity": "WWWORKSPACEHOMEDIR",
+                        "SQLIdCollumn": "WWUSERS",
+                        "SQLTable": "WWWORKSPACEHOMEDIR",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "TIMEACCESSED",
+                                "PeriodType": "event",
+                                "SQLCol": "TIMEACCESSED",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "WWWORKSPACES",
+                                "ReferEntity": "WWWORKSPACES",
+                                "SQLCol": "WSID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "Entity": "WWWORKSPACERECENT",
+                        "SQLTable": "WWWORKSPACERECENT",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "DATA",
+                                "SQLCol": "DATA",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 4000,
+                                "order": 4
+                            },
+                            {
+                                "Attribute": "DATECREATED",
+                                "SQLCol": "DATECREATED",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 6
+                            },
+                            {
+                                "Attribute": "DATEUPDATED",
+                                "SQLCol": "DATEUPDATED",
+                                "Type": "datetime",
+                                "length": 7,
+                                "order": 7
+                            },
+                            {
+                                "Attribute": "IDGUID",
+                                "SQLCol": "IDGUID",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 36,
+                                "order": 9
+                            },
+                            {
+                                "Attribute": "NAME",
+                                "SQLCol": "NAME",
+                                "Type": "s",
+                                "isNullable": false,
+                                "length": 100,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "OWNER",
+                                "SQLCol": "OWNER",
+                                "Type": "i",
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 5
+                            },
+                            {
+                                "Attribute": "UPDATEDBY",
+                                "SQLCol": "UPDATEDBY",
+                                "Type": "i",
+                                "length": 22,
+                                "order": 8
+                            },
+                            {
+                                "Attribute": "WWDIRTREE",
+                                "ReferEntity": "WWDIRTREE",
+                                "SQLCol": "DIRID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "WWWORKSPACES",
+                                "ReferEntity": "WWWORKSPACES",
+                                "SQLCol": "WSID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWWORKSPACEFAVORITES",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "WSID",
+                                        "SourceSQLCol": "WSID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWORKSPACEFAVORITES",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            },
+                            {
+                                "Attribute": "^WWWORKSPACERECENT",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "WSID",
+                                        "SourceSQLCol": "WSID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWORKSPACERECENT",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 2,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "^WWWSUSAGE",
+                                "MultiColLink": [
+                                    {
+                                        "DestSQLCol": "WSID",
+                                        "SourceSQLCol": "WSID"
+                                    }
+                                ],
+                                "ReferEntity": "WWWSUSAGE",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 3,
+                                "isAnalyzed": true,
+                                "isAutoAddedReverseLink": true,
+                                "isNullable": false
+                            }
+                        ],
+                        "DefaultAttribute": "NAME",
+                        "Entity": "WWWORKSPACES",
+                        "SQLIdCollumn": "WWWORKSPACES",
+                        "SQLTable": "WWWORKSPACES",
+                        "isAnalyzed": true
+                    },
+                    {
+                        "AttributeList": [
+                            {
+                                "Attribute": "TIME",
+                                "PeriodType": "event",
+                                "SQLCol": "TIME",
+                                "Type": "datetime",
+                                "isNullable": false,
+                                "length": 7,
+                                "order": 3
+                            },
+                            {
+                                "Attribute": "WWUSERS",
+                                "ReferEntity": "WWUSERS",
+                                "SQLCol": "USERID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 1,
+                                "targetRowDoesAlwaysExists": true
+                            },
+                            {
+                                "Attribute": "WWWORKSPACES",
+                                "ReferEntity": "WWWORKSPACES",
+                                "SQLCol": "WSID",
+                                "Type": "i",
+                                "estimatedNoOfRowsForLink": 1,
+                                "isAnalyzed": true,
+                                "isLinkToPrimaryKey": true,
+                                "isNullable": false,
+                                "length": 22,
+                                "order": 2,
+                                "targetRowDoesAlwaysExists": true
+                            }
+                        ],
+                        "Entity": "WWWSUSAGE",
+                        "SQLTable": "WWWSUSAGE",
+                        "isAnalyzed": true
+                    }
+                ],
+                "NotAllowedPath": [
+                    "WWUSERS"
+                ]
+            },
+            "Name": "Default",
+            "ServerType": 1,
+            "TimeZone": "Etc/GMT",
+            "skipNotUniqueError": false,
+            "skipNullableError": false
+        }
+    ],
+    "version": 1,
+    "versionAQL": 15,
+    "workspaces": [
+        {
+            "data": {
+                "layout": {
+                    "columns": [
+                        {
+                            "ratio": 1
+                        }
+                    ],
+                    "pos": [
+                        [
+                            0,
+                            0
+                        ]
+                    ],
+                    "rows": [
+                        {
+                            "ratio": 1
+                        }
+                    ],
+                    "size": [
+                        [
+                            1,
+                            1
+                        ]
+                    ]
+                },
+                "settings": {
+                    "updateInterval": null
+                },
+                "theme": {
+                    "_custom": {
+                        "btn-border-radius": 4,
+                        "progress-bar-height": 10,
+                        "tree-font-size": "inherit",
+                        "workspace-tab-icon": "https://wwpf-dev01.pdc.xx/dashboard/dev/Resources/%7B6C18C136-480E-4BA4-838A-397B3D4A1835%7D"
+                    },
+                    "_keys": []
+                },
+                "widgets": [
+                    {
+                        "cid": 1440101259671,
+                        "id": 1440101259671,
+                        "type": "pdc-widget-multiple",
+                        "values": {
+                            "pdc-widget-multiple": {
+                                "name": "Multi Widget",
+                                "theme": {
+                                    "_custom": {
+                                        "nav-tabs-material-style": false,
+                                        "widget-multiple-tab-height": 24,
+                                        "widget-multiple-wrap": true
+                                    },
+                                    "_keys": []
+                                },
+                                "themeInner": {
+                                    "_custom": {
+                                        "widget-always-show-header": false,
+                                        "widget-padding": 10
+                                    },
+                                    "_keys": [
+                                        23
+                                    ],
+                                    "nullHandling-behaviour": 0,
+                                    "widget-always-show-header": false,
+                                    "widget-always-title-visible": false,
+                                    "widget-bg": "transparent",
+                                    "widget-border-width": 0,
+                                    "widget-padding": 5
+                                },
+                                "widgets": [
+                                    {
+                                        "cid": 1468324838119,
+                                        "id": 1468324838119,
+                                        "type": "pdc-widget-datasources",
+                                        "values": {
+                                            "pdc-widget-datasources": {
+                                                "name": "Data Sources",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1440101167140,
+                                        "id": 1440101167140,
+                                        "type": "pdc-widget-entity-model-editor",
+                                        "values": {
+                                            "pdc-widget-entity-model-editor": {
+                                                "name": "Entity Model",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1528491134034,
+                                        "id": 1528491134034,
+                                        "type": "pdc-widget-entity-model-dx-diagram",
+                                        "values": {
+                                            "pdc-widget-entity-model-dx-diagram": {
+                                                "name": "Emtity Model Diagram",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1468324870625,
+                                        "id": 1468324870625,
+                                        "type": "pdc-widget-data-permissions",
+                                        "values": {
+                                            "pdc-widget-data-permissions": {
+                                                "name": "Data Permissions",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1444906066157,
+                                        "id": 1444906066157,
+                                        "type": "pdc-widget-application-permissions",
+                                        "values": {
+                                            "pdc-widget-application-permissions": {
+                                                "name": "Application Permissions",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1440101171793,
+                                        "id": 1440101171793,
+                                        "type": "pdc-widget-export-import",
+                                        "values": {
+                                            "pdc-widget-export-import": {
+                                                "name": "Import/Export",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1440101175151,
+                                        "id": 1440101175151,
+                                        "type": "pdc-widget-themes",
+                                        "values": {
+                                            "pdc-widget-themes": {
+                                                "name": "Themes",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1440101184046,
+                                        "id": 1440101184046,
+                                        "type": "pdc-widget-users",
+                                        "values": {
+                                            "pdc-widget-users": {
+                                                "name": "Users",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1440101187785,
+                                        "id": 1440101187785,
+                                        "type": "pdc-widget-groups",
+                                        "values": {
+                                            "pdc-widget-groups": {
+                                                "name": "Groups",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1512473000711,
+                                        "id": 1512473000711,
+                                        "type": "pdc-widget-resource-manager",
+                                        "values": {
+                                            "pdc-widget-resource-manager": {
+                                                "name": "Resources",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1444906083308,
+                                        "id": 1444906083308,
+                                        "type": "pdc-widget-settings",
+                                        "values": {
+                                            "pdc-widget-settings": {
+                                                "name": "Settings",
+                                                "widgets": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "cid": 1528470897572,
+                                        "id": 1528470897572,
+                                        "type": "pdc-widget-about",
+                                        "values": {
+                                            "pdc-widget-about": {
+                                                "name": "About",
+                                                "widgets": []
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            },
+            "dirpath": [],
+            "guid": "3D85A430-FC5A-4BC2-9CE0-68F6B0E878C5",
+            "name": "Administration"
+        }
+    ]
+}

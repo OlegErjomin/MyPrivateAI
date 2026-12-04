@@ -1,0 +1,551 @@
+﻿grammar expressionGrm
+    open exprCompiler, expressionGrmSem
+
+terminals
+    [number] :  [integer] [real].
+    [boolean] :  ["true"] ["false"].
+    [compare] :  ["<"] ["<="] ["="] [">"] [">="] ["<>"] ["!="] ["like"] ["LIKE"].
+    [plus] :  ["+"] ["-"].
+    [mult] :  ["*"] ["/"].
+    [andop] :  ["and"] ["AND"].
+    [orop] :  ["or"] ["OR"].
+    [not] :  ["NOT"] ["not"].
+    [bitwise] :  ["~"] ["&"] ["|"].
+    [intdiv] :  ["idiv"].
+    ["("].
+    [")"].
+    [","].
+    ["["].
+    ["]"].
+    ["."].
+    [".@"].
+    [isIN] :  ["in"] ["IN"].
+    [isSubnodeOf] :  ["isSubnodeOf"] ["issubnodeof"].
+    ["if"].
+    ["then"].
+    ["else"].
+    ["elseif"].
+    ["end"].
+    [over] :  ["over"] ["OVER"].
+    [order] :  ["order"] ["ORDER"].
+    [partition] :  ["partition"] ["PARTITION"].
+    [by] :  ["by"] ["BY"].
+    [rows_range] :  ["rows"] ["ROWS"] ["range"] ["RANGE"].
+    [ascDesc] :  ["asc"] ["ASC"] ["desc"] ["DESC"].
+    ["unbounded"].
+    ["preceding"].
+    ["following"].
+    ["current"].
+    ["row"].
+    ["between"].
+    ["_and_"].
+    ["^"].
+    [asof] :  ["asof"] ["ASOF"].
+    [all] :  ["all"] ["ALL"].
+    [containedIn] :  ["containedin"] ["CONTAINEDIN"] ["ContainedIn"].
+
+precedence
+    [orop] right.
+    [andop] right.
+    [not] right.
+    [plus] left.
+    [mult] left.
+    [bitwise] left.
+    [intdiv] left.
+    [compare] nonassoc.
+    [isIN] nonassoc.
+    [isSubnodeOf] nonassoc.
+    [asof] nonassoc.
+    [all] nonassoc.
+    [containedIn] nonassoc.
+
+startsymbols
+    exp : expression.
+rules
+    exp { var(mkName(Cursor, AtName)) } ==>
+        [atId] { AtName }.
+
+    exp { mkUnaryOp(Op, A) } ==>
+        [plus] { Op },
+        exp { A }.
+
+    exp { mkBinOp(Op, A, B) } ==>
+        exp { A },
+        [compare] { Op },
+        exp { B }.
+
+    exp { mkBinOp(Op, A, B) } ==>
+        exp { A },
+        [bitwise] { Op },
+        exp { B }.
+
+    exp { mkBinOp(Op, A, B) } ==>
+        exp { A },
+        [intdiv] { Op },
+        exp { B }.
+
+    exp { mkBinOp(Op, A, B) } ==>
+        exp { A },
+        [mult] { Op },
+        exp { B }.
+
+    exp { mkBinOp(Op, A, B) } ==>
+        exp { A },
+        [plus] { Op },
+        exp { B }.
+
+    exp { mkBinOp(Op, A, B) } ==>
+        exp { A },
+        [andop] { Op },
+        exp { B }.
+
+    exp { mkBinOp(Op, A, B) } ==>
+        exp { A },
+        [orop] { Op },
+        exp { B }.
+
+    exp { mkIsIn(Op, A, unRevList(ArgL)) } ==>
+        exp { A },
+        [isIN] { Op },
+        ["("],
+        argument_list { ArgL },
+        [")"].
+
+    exp { mkIsSubnodeOf(Op, unRevList(ArgL), unRevList(Attr), unRevList(Parent)) } ==>
+        [isSubnodeOf] { Op },
+        ["("],
+        attr_list { Attr },
+        [","],
+        attr_list { Parent },
+        [","],
+        argument_list { ArgL },
+        [")"].
+
+    exp { mkUnaryOp(Op, A) } ==>
+        [not] { Op },
+        exp { A }.
+
+    exp { asof(Cursor, unRevList(ArgL), E2) } ==>
+        attr_list { ArgL },
+        [asof],
+        exp { E2 }.
+
+    exp { all(Cursor, unRevList(ArgL)) } ==>
+        attr_list { ArgL },
+        [all].
+
+    exp { containedin(Cursor, unRevList(ArgL), From, To) } ==>
+        attr_list { ArgL },
+        [containedIn],
+        [string] { From },
+        [","],
+        [string] { To }.
+
+    exp { E } ==>
+        ["("],
+        exp { E },
+        [")"].
+
+    exp { number(toTerm(real, N)) } ==>
+        [number] { N }.
+
+    exp { bool(toTerm(boolean, N)) } ==>
+        [boolean] { N }.
+
+    exp { str(N) } ==>
+        [string] { N }.
+
+    exp { strList(unRevList(mkRevList(L, L1))) } ==>
+        [string] { L },
+        [string] { L1 }.
+
+    exp { func(Name, unRevList(ArgL)) } ==>
+        funcName { Name },
+        ["("],
+        argument_list_opt { ArgL },
+        [")"].
+
+    exp { attr(unRevList(ArgL)) } ==>
+        attr_list { ArgL }.
+
+    exp { ifThenElseTerm(Cursor, Condition, Then, Else) } ==>
+        ["if"],
+        formulaSingle { Condition },
+        ["then"],
+        formulaSingle { Then },
+        ifExpressionElse_opt { Else },
+        ["end"].
+
+    exp { over(Cursor, func(Name, unRevList(ArgL)), PartitionBy, OrderBy, RowsOrRange) } ==>
+        funcName { Name },
+        ["("],
+        argument_list_opt { ArgL },
+        [")"],
+        [over],
+        ["("],
+        partitionByOpt { PartitionBy },
+        orderByOpt { OrderBy },
+        rowsOrRangeOpt { RowsOrRange },
+        [")"].
+
+    exp { expList(unRevList(mkRevList(L, L1))) } ==>
+        ["("],
+        exp { L },
+        [","],
+        exp { L1 },
+        [")"].
+
+/**************** OVER CLAUSE RULES *********************/
+nonterminals
+    partitionByOpt : expression.
+rules
+    partitionByOpt { empty } ==>
+        .
+
+    partitionByOpt { expList([A]) } ==>
+        [partition],
+        [by],
+        exp { A }.
+
+    partitionByOpt { expList([A, A1]) } ==>
+        [partition],
+        [by],
+        exp { A },
+        [","],
+        exp { A1 }.
+
+    partitionByOpt { expList([A, A1, A2]) } ==>
+        [partition],
+        [by],
+        exp { A },
+        [","],
+        exp { A1 },
+        [","],
+        exp { A2 }.
+
+    partitionByOpt { expList([A, A1, A2, A3]) } ==>
+        [partition],
+        [by],
+        exp { A },
+        [","],
+        exp { A1 },
+        [","],
+        exp { A2 },
+        [","],
+        exp { A3 }.
+
+nonterminals
+    orderByOpt : expression.
+rules
+    orderByOpt { empty } ==>
+        .
+
+    orderByOpt { expList([A, O]) } ==>
+        [order],
+        [by],
+        exp { A },
+        orderBy { O }.
+
+    orderByOpt { expList([A, A1, O, O1]) } ==>
+        [order],
+        [by],
+        exp { A },
+        orderBy { O },
+        [","],
+        exp { A1 },
+        orderBy { O1 }.
+
+    orderByOpt { expList([A, A1, A2, O, O1, O2]) } ==>
+        [order],
+        [by],
+        exp { A },
+        orderBy { O },
+        [","],
+        exp { A1 },
+        orderBy { O1 },
+        [","],
+        exp { A2 },
+        orderBy { O2 }.
+
+    orderByOpt { expList([A, A1, A2, A3, O, O1, O2, O3]) } ==>
+        [order],
+        [by],
+        exp { A },
+        orderBy { O },
+        [","],
+        exp { A1 },
+        orderBy { O1 },
+        [","],
+        exp { A2 },
+        orderBy { O2 },
+        [","],
+        exp { A3 },
+        orderBy { O3 }.
+
+nonterminals
+    orderBy : expression.
+rules
+    orderBy { empty } ==>
+        .
+
+    orderBy { str(A) } ==>
+        [ascDesc] { A }.
+
+nonterminals
+    rowsOrRangeOpt : expression.
+
+rules
+    rowsOrRangeOpt { empty } ==>
+        .
+
+    rowsOrRangeOpt { strList([A1, "unbounded preceding"]) } ==>
+        [rows_range] { A1 },
+        unboundedPreceding.
+
+    rowsOrRangeOpt { strList([A1, Value, "preceding"]) } ==>
+        [rows_range] { A1 },
+        valuePreceding { Value }.
+
+    rowsOrRangeOpt { strList([A1, "current row"]) } ==>
+        [rows_range] { A1 },
+        currentRow.
+
+    rowsOrRangeOpt { strList([A1, "between unbounded preceding _and_", Value, "preceding"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        unboundedPreceding,
+        ["_and_"],
+        valuePreceding { Value }.
+
+    rowsOrRangeOpt { strList([A1, "between unbounded preceding _and_ current row"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        unboundedPreceding,
+        ["_and_"],
+        currentRow.
+
+    rowsOrRangeOpt { strList([A1, "between unbounded preceding _and_ unbounded following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        unboundedPreceding,
+        ["_and_"],
+        unboundedFollowing.
+
+    rowsOrRangeOpt { strList([A1, "between unbounded preceding _and_", Value, "following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        unboundedPreceding,
+        ["_and_"],
+        valueFollowing { Value }.
+
+    rowsOrRangeOpt { strList([A1, "between", Value, "preceding _and_", Value1, "preceding"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        valuePreceding { Value },
+        ["_and_"],
+        valuePreceding { Value1 }.
+
+    rowsOrRangeOpt { strList([A1, "between", Value, "preceding _and_ current row"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        valuePreceding { Value },
+        ["_and_"],
+        currentRow.
+
+    rowsOrRangeOpt { strList([A1, "between", Value, "preceding _and_ unbounded following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        valuePreceding { Value },
+        ["_and_"],
+        unboundedFollowing.
+
+    rowsOrRangeOpt { strList([A1, "between", Value, "preceding _and_", Value1, "following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        valuePreceding { Value },
+        ["_and_"],
+        valueFollowing { Value1 }.
+
+    rowsOrRangeOpt { strList([A1, "between current row _and_ current row"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        currentRow,
+        ["_and_"],
+        currentRow.
+
+    rowsOrRangeOpt { strList([A1, "between current row _and_ unbounded following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        currentRow,
+        ["_and_"],
+        unboundedFollowing.
+
+    rowsOrRangeOpt { strList([A1, "between current row _and_", Value, "following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        currentRow,
+        ["_and_"],
+        valueFollowing { Value }.
+
+    rowsOrRangeOpt { strList([A1, "between", Value, "following _and_", Value1, "following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        valueFollowing { Value },
+        ["_and_"],
+        valueFollowing { Value1 }.
+
+    rowsOrRangeOpt { strList([A1, "between", Value, "following _and_ unbounded following"]) } ==>
+        [rows_range] { A1 },
+        ["between"],
+        valueFollowing { Value },
+        ["_and_"],
+        unboundedFollowing.
+
+nonterminals
+    unboundedPreceding : expression.
+rules
+    unboundedPreceding { empty } ==>
+        ["unbounded"],
+        ["preceding"].
+
+nonterminals
+    unboundedFollowing : expression.
+rules
+    unboundedFollowing { empty } ==>
+        ["unbounded"],
+        ["following"].
+
+nonterminals
+    valuePreceding : string.
+rules
+    valuePreceding { N } ==>
+        [number] { N },
+        ["preceding"].
+
+nonterminals
+    valueFollowing : string.
+rules
+    valueFollowing { N } ==>
+        [number] { N },
+        ["following"].
+
+nonterminals
+    currentRow : expression.
+rules
+    currentRow { empty } ==>
+        ["current"],
+        ["row"].
+
+/**************** END OF OVER CLAUSE RULES *********************/
+nonterminals
+    ifExpressionElse_opt : expression.
+rules
+    ifExpressionElse_opt { empty } ==>
+        .
+
+    ifExpressionElse_opt { F } ==>
+        ["else"],
+        formulaSingleOpt { F }.
+
+    ifExpressionElse_opt { ifThenElseTerm(Cursor, Condition, Then, Else) } ==>
+        ["elseif"],
+        formulaSingle { Condition },
+        ["then"],
+        formulaSingleOpt { Then },
+        ifExpressionElse_opt { Else }.
+
+nonterminals
+    lowerName : name.
+rules
+    lowerName { mkName(Cursor, Name) } ==>
+        [lowercaseId] { Name }.
+
+nonterminals
+    upperName : name.
+rules
+    upperName { mkName(Cursor, Name) } ==>
+        [uppercaseId] { Name }.
+
+nonterminals
+    funcName : name.
+rules
+    funcName { Name } ==>
+        lowerName { Name }.
+
+    funcName { Name } ==>
+        upperName { Name }.
+
+nonterminals
+    argument_list_opt : revList{expression}.
+rules
+    argument_list_opt { nil } ==>
+        .
+
+    argument_list_opt ==>
+        argument_list.
+
+nonterminals
+    argument_list : revList{expression}.
+rules
+    argument_list { mkRevList(Arg) } ==>
+        formulaSingle { Arg }.
+
+    argument_list { consRear(ArgL, Arg) } ==>
+        argument_list { ArgL },
+        [","],
+        formulaSingle { Arg }.
+
+nonterminals
+    formulaSingle : expression.
+rules
+    formulaSingle ==>
+        exp.
+
+nonterminals
+    formulaSingleOpt : expression.
+rules
+    formulaSingleOpt { empty } ==>
+        .
+
+    formulaSingleOpt ==>
+        formulaSingle.
+
+nonterminals
+    attr_list : revList{name}.
+rules
+    attr_list { consRear(mkRevList(FuncName), mkName(Cursor, string::concat("@", getOriginalName(InputParam)))) } ==>
+        nameSingle { FuncName },
+        [".@"],
+        nameSingle { InputParam }.
+
+    attr_list { mkRevList(Arg) } ==>
+        nameSingle { Arg }.
+
+    attr_list { consRear(ArgL, Arg) } ==>
+        attr_list { ArgL },
+        ["."],
+        nameSingle { Arg }.
+
+nonterminals
+    nameSingle : name.
+rules
+    nameSingle { mkName(Cursor, Name) } ==>
+        [lowercaseId] { Name }.
+
+    nameSingle { mkName(Cursor, Name) } ==>
+        [uppercaseId] { Name }.
+
+    nameSingle { mkName(Cursor, Name) } ==>
+        ["["],
+        [string] { Name },
+        ["]"].
+
+    nameSingle { mkName(Cursor, string::concat("^", Name)) } ==>
+        ["^"],
+        [lowercaseId] { Name }.
+
+    nameSingle { mkName(Cursor, string::concat("^", Name)) } ==>
+        ["^"],
+        [uppercaseId] { Name }.
+
+end grammar expressionGrm

@@ -1,0 +1,40 @@
+﻿-- 034
+  -- 
+
+insert into wwAppPermissions values (0,0);
+insert into wwAppSettings values ('x','x','x');
+insert into wwDBTableCounters values ('x',0);
+insert into wwDataPermissions values (0,'x',0);
+insert into wwDataPermissionsDef values (0,0,'x','x',0,'x',0);
+insert into wwDataSources values (0,'x','x','x',0,0);
+insert into wwDirPermissions values (0,0,0,0);
+insert into wwDirPermissionsDef values (0,'x');
+insert into wwDirTree values (0,'x',0,0);
+insert into wwEntityModel values (0,'x',GETDATE(),0);
+insert into wwEntityModelDiagram values (0,'x','x');
+insert into wwExport values (0,'x','x',GETDATE());
+insert into wwImages values (0,'x','x','x',0xF0);
+insert into wwNewDevices values (0,0,'x',GETDATE(),'x','x',0);
+insert into wwResource values ('x',0,'x',GETDATE(),'x',0xF0,0xF0);
+insert into wwRoles values (0,'x',0);
+insert into wwSQLTests values (0,0,'x','x');
+insert into wwSQLTestsParmValues values (0,0,'x');
+insert into wwSessionStore values (0,0,0,'x','x','x','x','x','x',GETDATE(),GETDATE(),GETDATE(),GETDATE(),GETDATE());
+insert into wwStatAQL values (0,'x','x');
+insert into wwStatErrors values (0,0,'x');
+insert into wwStatParams values (0,'x','x');
+insert into wwStatSQL values (0,'x','x');
+insert into wwStateStorage values (0,'x',GETDATE());
+insert into wwStatistics values (0,0,0,0,0,0,0,0,GETDATE(),0,0);
+insert into wwTheme values (0,'x','x',GETDATE(),0);
+insert into wwUserGroupMembers values (0,0);
+insert into wwUserGroups values (0,0,'x','x');
+insert into wwUserTokenStore values ('x',GETDATE(),0);
+insert into wwUsers values (0,'x','x','x','x',0,0,GETDATE(),GETDATE(),GETDATE(),GETDATE(),0,GETDATE(),'x',GETDATE(),'x',0);
+insert into wwVersion values ('x',0);
+insert into wwWSUsage values (0,0,GETDATE());
+insert into wwWidgetTemplates values (0,0,'x','x',0);
+insert into wwWorkSpaceFavorites values (0,0,'x');
+insert into wwWorkSpaceHomeDir values (0,0);
+insert into wwWorkSpaceRecent values (0,0,GETDATE());
+insert into wwWorkspaces values (0,0,'x','x',0,GETDATE(),GETDATE(),0,'x');

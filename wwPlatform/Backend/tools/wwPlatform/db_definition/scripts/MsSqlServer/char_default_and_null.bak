@@ -1,0 +1,1 @@
+﻿/* not implementet  full for ms sql server */

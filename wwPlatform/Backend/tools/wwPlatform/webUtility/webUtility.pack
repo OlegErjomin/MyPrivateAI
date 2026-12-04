@@ -1,0 +1,14 @@
+﻿#include @"tools\wwPlatform\webUtility\webUtility.ph"
+% privately used packages
+#include @"pfc\list\list.ph"
+#include @"pfc\regEx\regEx.ph"
+#include @"pfc\log\log.ph"
+#include @"tools\wwPlatform\Security\auth\auth.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\time\time.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\core.ph"
+% implementations
+#include @"tools\wwPlatform\webUtility\meta.pro"
+#include @"tools\wwPlatform\webUtility\redirect.pro"
+#include @"tools\wwPlatform\webUtility\cookie.pro"

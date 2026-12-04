@@ -1,0 +1,19 @@
+﻿% own pack
+#include @"tools\wwPlatform\Diagnostics\diagnostics.ph"
+
+% privately used packages
+#include @"pfc\profile\performanceCounter\performanceCounter.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"pfc\core.ph"
+#include @"pfc\time\time.ph"
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\common\common.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Diagnostics\diagnosticsWebService.pro"
+
