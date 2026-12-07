@@ -4,7 +4,7 @@ implement onecQuery
     open core, json
 
 constants
-    connectionFile : string = "onec.connection".
+    %connectionFile : string = "onec.connection".
     % One line in the current directory, UTF-8, for example
     %   Srvr="server";Ref="erp";Usr="mcp_reader";Pwd="secret";
     %   File="C:\Bases\ERP";Usr="mcp_reader";Pwd="secret";
@@ -60,17 +60,45 @@ class predicates
     connect : () -> comDispInterface Infobase.
 clauses
     connect() = Infobase :-
-        ConnectionString = string::trim(file::readString(connectionFile)),
-        %_ = coInitializeEx(null, coinitMultithreaded),
-        % CLSID of V83.COMConnector: {181E893D-73A4-4722-B61D-D604B3D67D47}
-        ClassId = core::nativeGuid(0x181E893D, 0x73A4, 0x4722, 0xB6, 0x1D, 0xD6, 0x04, 0xB3, 0xD6, 0x7D, 0x47),
-        Unknown = comCreation::createInstance(ClassId, iDispatch::iid),
-        Connector = comDispInterface::new(uncheckedConvert(iDispatch, Unknown)),
-        try
-            Infobase = objectOf(callMethod(Connector, "Connect", [comDomains::string(ConnectionString)]))
-        finally
-            Connector:release()
-        end try.
+        %ConnectionString = string::trim(file::readString(connectionFile)),
+        AppDataDir = environment::getVariable("APPDATA"),
+        IBasesFile = filename::createPath(AppDataDir, @"1C\1CEStart\ibases.v8i"),
+        InputStream = inputStream_file::openFile(IBasesFile, stream::ansi(utf8)),
+        InputList = getInputList(InputStream),
+        InputStream:close(),
+        if [Line] = list::filter(InputList, { (S) :- string::hasPrefix(S, "Connect=") }) then
+            string::front(Line, 8, _, ValueWithSemicolon), % 8 is the length of "Connect="
+            ConnectionString = string::format("%;User=mcp_reader;Pwd=Prolog#1;", trimQuotes(ValueWithSemicolon)),
+            %_ = coInitializeEx(null, coinitMultithreaded),
+            % CLSID of V83.COMConnector: {181E893D-73A4-4722-B61D-D604B3D67D47}
+            ClassId = core::nativeGuid(0x181E893D, 0x73A4, 0x4722, 0xB6, 0x1D, 0xD6, 0x04, 0xB3, 0xD6, 0x7D, 0x47),
+            Unknown = comCreation::createInstance(ClassId, iDispatch::iid),
+            Connector = comDispInterface::new(uncheckedConvert(iDispatch, Unknown)),
+            try
+                Infobase = objectOf(callMethod(Connector, "Connect", [comDomains::string(ConnectionString)]))
+            finally
+                Connector:release()
+            end try
+        else
+            exception::raise_user("No 1C connection string is specified", [])
+        end if.
+
+class predicates
+    getInputList : (inputStream) -> string*.
+    trimQuotes : (string) -> string.
+
+clauses
+    getInputList(InputStream) = [] :-
+        InputStream:endOfStream(),
+        !.
+    getInputList(InputStream) = [InputStream:readLine() | getInputList(InputStream)].
+
+% Helper: clean string (remove trailing semicolon and extra quotes)
+    trimQuotes(Str) = Result :-
+        % Remove trailing semicolon first
+        NoSemi = string::replaceAll(Str, ";", ""),
+        % Remove possible leading/trailing whitespace
+        Result = string::trim(NoSemi).
 
 class predicates
     runQuery : (comDispInterface Ib, string QueryText, jsonObject Parameters, integer MaxRows) -> jsonObject Data.

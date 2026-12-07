@@ -11,6 +11,7 @@
 #include @"pfc\programControl\programControl.ph"
 #include @"pfc\console\console.ph"
 #include @"pfc\core.ph"
+#include @"pfc\environment\environment.ph"
 #include @"pfc\stream\stream.ph"
 #include @"pfc\time\time.ph"
 #include @"pfc\list\list.ph"
