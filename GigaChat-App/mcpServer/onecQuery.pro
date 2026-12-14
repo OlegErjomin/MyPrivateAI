@@ -66,9 +66,9 @@ clauses
         InputStream = inputStream_file::openFile(IBasesFile, stream::ansi(utf8)),
         InputList = getInputList(InputStream),
         InputStream:close(),
-        if [Line] = list::filter(InputList, { (S) :- string::hasPrefix(S, "Connect=") }) then
+        if [Line | _] = list::filter(InputList, { (S) :- string::hasPrefix(S, "Connect=") }) then
             string::front(Line, 8, _, ValueWithSemicolon), % 8 is the length of "Connect="
-            ConnectionString = string::format("%;User=mcp_reader;Pwd=Prolog#1;", trimQuotes(ValueWithSemicolon)),
+            ConnectionString = string::format("%sUsr=\"Ирина Михайловна\";Pwd=\"\";", trimQuotes(ValueWithSemicolon)),
             %_ = coInitializeEx(null, coinitMultithreaded),
             % CLSID of V83.COMConnector: {181E893D-73A4-4722-B61D-D604B3D67D47}
             ClassId = core::nativeGuid(0x181E893D, 0x73A4, 0x4722, 0xB6, 0x1D, 0xD6, 0x04, 0xB3, 0xD6, 0x7D, 0x47),
@@ -96,9 +96,9 @@ clauses
 % Helper: clean string (remove trailing semicolon and extra quotes)
     trimQuotes(Str) = Result :-
         % Remove trailing semicolon first
-        NoSemi = string::replaceAll(Str, ";", ""),
+        %NoSemi = string::replaceAll(Str, ";", ""),
         % Remove possible leading/trailing whitespace
-        Result = string::trim(NoSemi).
+        Result = string::trim(Str).
 
 class predicates
     runQuery : (comDispInterface Ib, string QueryText, jsonObject Parameters, integer MaxRows) -> jsonObject Data.

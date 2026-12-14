@@ -26,7 +26,9 @@ clauses
             % mcpGetClient starts the server and performs the MCP handshake (initialize) itself
             MCP = GigaChat:mcpGetClient(),
             try
-                Agent = gigaChatAgent::new(GigaChat, MCP, "Ты помощник. Используй инструменты, когда это нужно."),
+                Agent =
+                    gigaChatAgent::new(GigaChat, MCP,
+                        "Ты квалифицированный пользователь 1С. Используй MCP сервер для выполнения запросов к информационной базе, и другие инструменты когда это нужно."),
                 conversationLoop(Agent)
             finally
                 % always stop the MCP server process, even if the loop ends with an exception
