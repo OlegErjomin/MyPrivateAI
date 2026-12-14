@@ -1,0 +1,16 @@
+﻿% own pack
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+
+% privately used packages
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\webWorkspace\webworkspace.ph"
+#include @"pfc\multiThread\criticalSection\criticalSection.ph"
+#include @"pfc\core.ph"
+#include @"pfc\log\Log.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+
+% private interfaces
+% private classes
+% implementations
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.pro"

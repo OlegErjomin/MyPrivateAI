@@ -1,0 +1,35 @@
+﻿% own pack
+#include @"tools\wwPlatform\AttrQueryLanguage\Expressions\exprcompiler\exprcompiler.ph"
+
+% privately used packages
+#include @"pfc\collection\M\varM\varM_integer\varM_integer.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack\mapM_redBlack.ph"
+#include @"pfc\collection\M\varM\varM.ph"
+#include @"pfc\core.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\syntax\ppStream\ppStream.ph"
+#include @"pfc\syntax\syntax.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\web\json\jsonRpc\jsonRpc.ph"
+#include @"pfc\web\json\jsonRpcApi\jsonRpcApi.ph"
+#include @"tools\wwPlatform\AttrQueryLanguage\AttrQueryService.ph"
+#include @"tools\wwPlatform\AttrQueryLanguage\Expressions\expressionGrm\expressionGrm.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+
+% private interfaces
+
+% private classes
+#include @"tools\wwPlatform\AttrQueryLanguage\aqlTools.cl"
+
+% implementations
+#include @"tools\wwPlatform\AttrQueryLanguage\Expressions\exprcompiler\exprcompiler.pro"
+#include @"tools\wwPlatform\AttrQueryLanguage\Expressions\exprcompiler\exprHelp.pro"
+#include @"tools\wwPlatform\AttrQueryLanguage\Expressions\exprcompiler\exprRepository.pro"
+

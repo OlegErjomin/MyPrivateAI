@@ -1,0 +1,18 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+
+% privately used packages
+#include @"pfc\core.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\cryptography\cryptography.ph"
+#include @"pfc\binary\binary.ph"
+#include @"pfc\web\json\json.ph"
+
+% private interfaces
+% private classes
+#include @"tools\wwPlatform\Security\userStore\user.cl"
+#include @"tools\wwPlatform\Security\userStore\userStore.cl"
+
+% implementations
+#include @"tools\wwPlatform\Security\userStore\user.pro"
+#include @"tools\wwPlatform\Security\userStore\userStore.pro"

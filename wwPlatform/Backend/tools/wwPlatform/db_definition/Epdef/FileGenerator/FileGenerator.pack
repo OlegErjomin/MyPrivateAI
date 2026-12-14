@@ -1,0 +1,40 @@
+﻿/*****************************************************************************
+
+                        Copyright ©
+
+******************************************************************************/
+
+#include @"FileGenerator\FileGenerator.ph"
+
+% privately used packages
+#include @"pfc\collection\M\varM\varM.ph"
+#include @"pfc\math\math.ph"
+#include @"pfc\std\std.ph"
+#include @"parse\parse.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\5xVIP\5xFile\5xFile.ph"
+#include @"pfc\fileSystem\fileSystem.ph"
+#include @"pfc\exception\exception.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"FileGenerator\ppToken.pro"
+#include @"FileGenerator\sliceToken.pro"
+#include @"FileGenerator\referenceFieldPairToken.pro"
+#include @"FileGenerator\referenceToken.pro"
+#include @"FileGenerator\indexFieldToken.pro"
+#include @"FileGenerator\indexToken.pro"
+#include @"FileGenerator\enumFieldToken.pro"
+#include @"FileGenerator\enumToken.pro"
+#include @"FileGenerator\systemToken.pro"
+#include @"FileGenerator\generator.pro"
+#include @"FileGenerator\commonToken.pro"
+#include @"FileGenerator\fieldToken.pro"
+#include @"FileGenerator\ObjectToken.pro"
+#include @"FileGenerator\groupToken.pro"
+#include @"FileGenerator\databaseToken.pro"
+#include @"FileGenerator\FileGenerator.pro"

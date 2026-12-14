@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema
+    targetNamespace="urn:oasis:names:tc:SAML:2.0:metadata"
+    xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"
+    xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+    xmlns:xenc="http://www.w3.org/2001/04/xmlenc#"
+    xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    elementFormDefault="unqualified"
+    attributeFormDefault="unqualified"
+    blockDefault="substitution"
+    version="2.0">
+    <import namespace="http://www.w3.org/2000/09/xmldsig#"
+        schemaLocation="./w3c/xmldsig-core-schema.xsd"/>
+    <import namespace="http://www.w3.org/2001/04/xmlenc#"
+        schemaLocation="./w3c/xenc-schema.xsd"/>
+    <import namespace="urn:oasis:names:tc:SAML:2.0:assertion"
+        schemaLocation="saml-schema-assertion-2.0.xsd"/>
+    <import namespace="http://www.w3.org/XML/1998/namespace"
+        schemaLocation="http://www.w3.org/2001/xml.xsd"/>
+    <annotation>
+        <documentation>
+            Document identifier: saml-schema-metadata-2.0
+            Location: http://docs.oasis-open.org/security/saml/v2.0/
+            Revision history:
+              V2.0 (March, 2005):
+                Schema for SAML metadata, first published in SAML 2.0.
+        </documentation>
+    </annotation>
+
+    <xs:simpleType name="entityIDType">
+        <restriction base="xs:anyURI">
+            <maxLength value="1024"/>
+        </restriction>
+    </xs:simpleType>
+    <xs:complexType name="localizedNameType">
+        <xs:simpleContent>
+            <extension base="xs:string">
+                <xs:attribute name="lang" type="xs:string" use="required"/>
+            </extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    <xs:complexType name="localizedURIType">
+        <xs:simpleContent>
+            <extension base="xs:anyURI">
+                <xs:attribute name="lang" type="xs:string" use="required"/>
+            </extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    
+    <element name="Extensions" type="md:ExtensionsType"/>
+    <xs:complexType final="#all" name="ExtensionsType">
+        <xs:sequence>
+            <any namespace="##other" processContents="lax" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="EndpointType">
+        <xs:sequence>
+            <any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="Binding" type="xs:anyURI" use="required"/>
+        <xs:attribute name="Location" type="xs:anyURI" use="required"/>
+        <xs:attribute name="ResponseLocation" type="xs:anyURI" use="optional"/>
+        <anyAttribute namespace="##other" processContents="lax"/>
+    </xs:complexType>
+    
+    <xs:complexType name="IndexedEndpointType">
+        <complexContent>
+            <extension base="md:EndpointType">
+                <xs:attribute name="index" type="xs:integer" use="required"/>
+                <xs:attribute name="isDefault" type="xs:boolean" use="optional"/>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+    
+    <element name="EntitiesDescriptor" type="md:EntitiesDescriptorType"/>
+    <xs:complexType name="EntitiesDescriptorType">
+        <xs:sequence>
+            <element ref="ds:Signature" minOccurs="0"/>
+            <element ref="md:Extensions" minOccurs="0"/>
+            <choice minOccurs="1" maxOccurs="unbounded">
+                <element ref="md:EntityDescriptor"/>
+                <element ref="md:EntitiesDescriptor"/>
+            </choice>
+        </xs:sequence>
+        <xs:attribute name="validUntil" type="xs:dateTime" use="optional"/>
+        <xs:attribute name="cacheDuration" type="xs:duration" use="optional"/>
+        <xs:attribute name="ID" type="xs:ID" use="optional"/>
+        <xs:attribute name="Name" type="xs:string" use="optional"/>
+    </xs:complexType>
+
+    <element name="EntityDescriptor" type="md:EntityDescriptorType"/>
+    <xs:complexType name="EntityDescriptorType">
+        <xs:sequence>
+            <element ref="ds:Signature" minOccurs="0"/>
+            <element ref="md:Extensions" minOccurs="0"/>
+                <choice maxOccurs="unbounded">
+                    <element ref="md:RoleDescriptor"/>
+                    <element ref="md:IDPSSODescriptor"/>
+                    <element ref="md:SPSSODescriptor"/>
+                    <element ref="md:AuthnAuthorityDescriptor"/>
+                    <element ref="md:AttributeAuthorityDescriptor"/>
+                    <element ref="md:PDPDescriptor"/>
+                    <element ref="md:AffiliationDescriptor"/>
+                </choice>
+            <element ref="md:Organization" minOccurs="0"/>
+            <element ref="md:ContactPerson" minOccurs="0" maxOccurs="unbounded"/>
+            <element ref="md:AdditionalMetadataLocation" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="entityID" type="md:entityIDType" use="required"/>
+        <xs:attribute name="validUntil" type="xs:dateTime" use="optional"/>
+        <xs:attribute name="cacheDuration" type="xs:duration" use="optional"/>
+        <xs:attribute name="ID" type="xs:ID" use="optional"/>
+        <anyAttribute namespace="##other" processContents="lax"/>
+    </xs:complexType>
+    
+    <element name="Organization" type="md:OrganizationType"/>
+    <xs:complexType name="OrganizationType">
+        <xs:sequence>
+            <element ref="md:Extensions" minOccurs="0"/>
+            <element ref="md:OrganizationName" maxOccurs="unbounded"/>
+            <element ref="md:OrganizationDisplayName" maxOccurs="unbounded"/>
+            <element ref="md:OrganizationURL" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <anyAttribute namespace="##other" processContents="lax"/>
+    </xs:complexType>
+    <element name="OrganizationName" type="md:localizedNameType"/>
+    <element name="OrganizationDisplayName" type="md:localizedNameType"/>
+    <element name="OrganizationURL" type="md:localizedURIType"/>
+    <element name="ContactPerson" type="md:ContactType"/>
+    <xs:complexType name="ContactType">
+        <xs:sequence>
+            <element ref="md:Extensions" minOccurs="0"/>
+            <element ref="md:Company" minOccurs="0"/>
+            <element ref="md:GivenName" minOccurs="0"/>
+            <element ref="md:SurName" minOccurs="0"/>
+            <element ref="md:EmailAddress" minOccurs="0" maxOccurs="unbounded"/>
+            <element ref="md:TelephoneNumber" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="contactType" type="md:ContactTypeType" use="required"/>
+        <anyAttribute namespace="##other" processContents="lax"/>
+    </xs:complexType>
+    <element name="Company" type="xs:string"/>
+    <element name="GivenName" type="xs:string"/>
+    <element name="SurName" type="xs:string"/>
+    <element name="EmailAddress" type="xs:anyURI"/>
+    <element name="TelephoneNumber" type="xs:string"/>
+    <xs:simpleType name="ContactTypeType">
+        <restriction base="xs:string">
+            <enumeration value="technical"/>
+            <enumeration value="support"/>
+            <enumeration value="administrative"/>
+            <enumeration value="billing"/>
+            <enumeration value="other"/>
+        </restriction>
+    </xs:simpleType>
+
+    <element name="AdditionalMetadataLocation" type="md:AdditionalMetadataLocationType"/>
+    <xs:complexType name="AdditionalMetadataLocationType">
+        <xs:simpleContent>
+            <extension base="xs:anyURI">
+                <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
+            </extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <element name="RoleDescriptor" type="md:RoleDescriptorType"/>
+    <xs:complexType name="RoleDescriptorType" abstract="true">
+        <xs:sequence>
+            <element ref="ds:Signature" minOccurs="0"/>
+            <element ref="md:Extensions" minOccurs="0"/>
+            <element ref="md:KeyDescriptor" minOccurs="0" maxOccurs="unbounded"/>
+            <element ref="md:Organization" minOccurs="0"/>
+            <element ref="md:ContactPerson" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="ID" type="xs:ID" use="optional"/>
+        <xs:attribute name="validUntil" type="xs:dateTime" use="optional"/>
+        <xs:attribute name="cacheDuration" type="xs:duration" use="optional"/>
+        <xs:attribute name="protocolSupportEnumeration" type="md:anyURIListType" use="required"/>
+        <xs:attribute name="errorURL" type="xs:anyURI" use="optional"/>
+        <anyAttribute namespace="##other" processContents="lax"/>
+    </xs:complexType>
+    <xs:simpleType name="anyURIListType">
+        <list itemType="xs:anyURI"/>
+    </xs:simpleType>
+
+    <element name="KeyDescriptor" type="md:KeyDescriptorType"/>
+    <xs:complexType name="KeyDescriptorType">
+        <xs:sequence>
+            <element ref="ds:KeyInfo"/>
+            <element ref="md:EncryptionMethod" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="use" type="md:KeyTypes" use="optional"/>
+    </xs:complexType>
+    <xs:simpleType name="KeyTypes">
+        <restriction base="xs:string">
+            <enumeration value="encryption"/>
+            <enumeration value="signing"/>
+        </restriction>
+    </xs:simpleType>
+    <element name="EncryptionMethod" type="xenc:EncryptionMethodType"/>
+    
+    <xs:complexType name="SSODescriptorType" abstract="true">
+        <complexContent>
+            <extension base="md:RoleDescriptorType">
+                <xs:sequence>
+                    <element ref="md:ArtifactResolutionService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:SingleLogoutService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:ManageNameIDService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:NameIDFormat" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+    <element name="ArtifactResolutionService" type="md:IndexedEndpointType"/>
+    <element name="SingleLogoutService" type="md:EndpointType"/>
+    <element name="ManageNameIDService" type="md:EndpointType"/>
+    <element name="NameIDFormat" type="xs:anyURI"/>
+
+    <element name="IDPSSODescriptor" type="md:IDPSSODescriptorType"/>
+    <xs:complexType name="IDPSSODescriptorType">
+        <complexContent>
+            <extension base="md:SSODescriptorType">
+                <xs:sequence>
+                    <element ref="md:SingleSignOnService" maxOccurs="unbounded"/>
+                    <element ref="md:NameIDMappingService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:AssertionIDRequestService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:AttributeProfile" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="saml:Attribute" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+                <xs:attribute name="WantAuthnRequestsSigned" type="xs:boolean" use="optional"/>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+    <element name="SingleSignOnService" type="md:EndpointType"/>
+    <element name="NameIDMappingService" type="md:EndpointType"/>
+    <element name="AssertionIDRequestService" type="md:EndpointType"/>
+    <element name="AttributeProfile" type="xs:anyURI"/>
+    
+    <element name="SPSSODescriptor" type="md:SPSSODescriptorType"/>
+    <xs:complexType name="SPSSODescriptorType">
+        <complexContent>
+            <extension base="md:SSODescriptorType">
+                <xs:sequence>
+                    <element ref="md:AssertionConsumerService" maxOccurs="unbounded"/>
+                    <element ref="md:AttributeConsumingService" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+                <xs:attribute name="AuthnRequestsSigned" type="xs:boolean" use="optional"/>
+                <xs:attribute name="WantAssertionsSigned" type="xs:boolean" use="optional"/>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+    <element name="AssertionConsumerService" type="md:IndexedEndpointType"/>
+    <element name="AttributeConsumingService" type="md:AttributeConsumingServiceType"/>
+    <xs:complexType name="AttributeConsumingServiceType">
+        <xs:sequence>
+            <element ref="md:ServiceName" maxOccurs="unbounded"/>
+            <element ref="md:ServiceDescription" minOccurs="0" maxOccurs="unbounded"/>
+            <element ref="md:RequestedAttribute" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="index" type="xs:integer" use="required"/>
+        <xs:attribute name="isDefault" type="xs:boolean" use="optional"/>
+    </xs:complexType>
+    <element name="ServiceName" type="md:localizedNameType"/>
+    <element name="ServiceDescription" type="md:localizedNameType"/>
+    <element name="RequestedAttribute" type="md:RequestedAttributeType"/>
+    <xs:complexType name="RequestedAttributeType">
+        <complexContent>
+            <extension base="saml:AttributeType">
+                <xs:attribute name="isRequired" type="xs:boolean" use="optional"/>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+  
+    <element name="AuthnAuthorityDescriptor" type="md:AuthnAuthorityDescriptorType"/>
+    <xs:complexType name="AuthnAuthorityDescriptorType">
+        <complexContent>
+            <extension base="md:RoleDescriptorType">
+                <xs:sequence>
+                    <element ref="md:AuthnQueryService" maxOccurs="unbounded"/>
+                    <element ref="md:AssertionIDRequestService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:NameIDFormat" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+    <element name="AuthnQueryService" type="md:EndpointType"/>
+
+    <element name="PDPDescriptor" type="md:PDPDescriptorType"/>
+    <xs:complexType name="PDPDescriptorType">
+        <complexContent>
+            <extension base="md:RoleDescriptorType">
+                <xs:sequence>
+                    <element ref="md:AuthzService" maxOccurs="unbounded"/>
+                    <element ref="md:AssertionIDRequestService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:NameIDFormat" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+    <element name="AuthzService" type="md:EndpointType"/>
+
+    <element name="AttributeAuthorityDescriptor" type="md:AttributeAuthorityDescriptorType"/>
+    <xs:complexType name="AttributeAuthorityDescriptorType">
+        <complexContent>
+            <extension base="md:RoleDescriptorType">
+                <xs:sequence>
+                    <element ref="md:AttributeService" maxOccurs="unbounded"/>
+                    <element ref="md:AssertionIDRequestService" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:NameIDFormat" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="md:AttributeProfile" minOccurs="0" maxOccurs="unbounded"/>
+                    <element ref="saml:Attribute" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </extension>
+        </complexContent>
+    </xs:complexType>
+    <element name="AttributeService" type="md:EndpointType"/>
+   
+    <element name="AffiliationDescriptor" type="md:AffiliationDescriptorType"/>
+    <xs:complexType name="AffiliationDescriptorType">
+        <xs:sequence>
+            <element ref="ds:Signature" minOccurs="0"/>
+            <element ref="md:Extensions" minOccurs="0"/>
+            <element ref="md:AffiliateMember" maxOccurs="unbounded"/>
+            <element ref="md:KeyDescriptor" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="affiliationOwnerID" type="md:entityIDType" use="required"/>
+        <xs:attribute name="validUntil" type="xs:dateTime" use="optional"/>
+        <xs:attribute name="cacheDuration" type="xs:duration" use="optional"/>
+        <xs:attribute name="ID" type="xs:ID" use="optional"/>
+        <anyAttribute namespace="##other" processContents="lax"/>
+    </xs:complexType>
+    <element name="AffiliateMember" type="md:entityIDType"/>
+</schema>

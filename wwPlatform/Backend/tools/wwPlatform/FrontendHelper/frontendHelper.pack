@@ -1,0 +1,15 @@
+﻿% own pack
+#include @"tools\wwPlatform\FrontendHelper\frontendHelper.ph"
+
+% privately used packages
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\AttrQueryLanguage\Expressions\exprcompiler\exprcompiler.ph"
+#include @"tools\wwPlatform\common\common.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\FrontendHelper\frontendHelper.pro"
+

@@ -1,0 +1,36 @@
+﻿% own pack
+#include @"tools\wwPlatform\requestHandler_stream\requestHandler_stream.ph"
+
+% privately used packages
+#include @"pfc\web\http\httpServerApi\requestHandler\requestHandler.ph"
+#include @"pfc\regEx\regEx.ph"
+#include @"pfc\application\useExe\useExe.ph"
+#include @"pfc\binary\binary.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\core.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\fileSystem\fileSystem.ph"
+#include @"pfc\guid\guid.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\multiThread\threadpool\threadpool.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\web\http\httpServerApi\httpserverapi.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\windowsApi\httpServer_api\httpServer_api.ph"
+#include @"pfc\windowsApi\multiThread_api\multiThread_api.ph"
+#include @"pfc\windowsApi\windowsAPI.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\Diagnostics\diagnostics.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"tools\wwPlatform\webUtility\webUtility.ph"
+
+% private interfaces
+#include @"tools\wwPlatform\Security\userStore\user.i"
+#include @"tools\wwPlatform\Security\userStore\userStore.i"
+
+% private classes
+% implementations
+#include @"tools\wwPlatform\requestHandler_stream\requestHandler_stream.pro"

@@ -1,0 +1,38 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\saml20\Config\federationConfig.ph"
+
+% privately used packages
+#include @"pfc\collection\M\varM\varm.ph"
+#include @"pfc\core.ph"
+#include @"pfc\std\std.ph"
+#include @"pfc\web\xmlSupport2\xmlSupport.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Security\saml20\Config\attribute.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\audienceUris.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\cDCElement.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\certificate.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\certificateValidationElement.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\certificateValidationElements.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\commonDomainElement.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\configMetadata.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\extraSettings.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\Federation.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\federationConfig_fromXmlDom.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\federationConfig_toXmlDom.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\httpBasicAuthElement.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\iDPEndPoint.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\iDPEndPointElement.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\iDPEndPointList.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\keyValue.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\persistentPseudonymMapper.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\repository.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\requestedAttribute.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\Saml20Federation.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\saml20ServiceEndpoint.pro"
+#include @"tools\wwPlatform\Security\saml20\Config\serviceProviderElement.pro"
+

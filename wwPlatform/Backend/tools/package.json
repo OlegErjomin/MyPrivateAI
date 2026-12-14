@@ -1,0 +1,9 @@
+{
+	"name": "@pdc_vip/wwplatform",
+	"version": "1.0.5",
+	"description": "wwPlatform tools",
+	"author": "PDC",
+	"dependencies": {
+		"@pdc_vip/pdctools": "12.5.1-1"
+	}
+}

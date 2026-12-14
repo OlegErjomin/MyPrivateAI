@@ -1,0 +1,21 @@
+﻿#include @"tools\wwPlatform\notification\notification.ph"
+
+% privately used packages
+#include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\std\std.ph"
+#include @"tools\wwPlatform\appSettings\appSettings.ph"
+#include @"pfc\web\sendMail_smtp\sendMail_smtp.ph"
+#include @"tools\wwPlatform\mustache\mustache.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\multiThread\criticalSection\criticalSection.ph"
+#include @"pfc\math\math.ph"
+#include @"tools\wwPlatform\AttrQueryLanguage\AttrQueryService.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"pfc\multiThread\thread\thread.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\odbc\Odbc.ph"
+
+% implementations
+#include @"tools\wwPlatform\notification\notification.pro"

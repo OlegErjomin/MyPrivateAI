@@ -1,0 +1,34 @@
+﻿% own pack
+#include @"tools\wwPlatform\AppPermissions\apppermissions.ph"
+
+% privately used packages
+#include @"pfc\collection\M\setM_redBlack\setM_redBlack.ph"
+#include @"pfc\multiThread\criticalSection\criticalSection.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack\mapM_redBlack.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"pfc\core.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\math\math.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+
+% private interfaces
+#include @"tools\wwPlatform\Security\userStore\user.i"
+#include @"tools\wwPlatform\Security\userStore\userStore.i"
+
+% private classes
+#include @"tools\wwPlatform\db_definition\Prog\ww_dataModelConstants.cl"
+
+% implementations
+#include @"tools\wwPlatform\AppPermissions\AppPermissions.pro"
+#include @"tools\wwPlatform\AppPermissions\appPermissionsDefinition.pro"
+#include @"tools\wwPlatform\AppPermissions\AppPermissionsWebService.pro"
+

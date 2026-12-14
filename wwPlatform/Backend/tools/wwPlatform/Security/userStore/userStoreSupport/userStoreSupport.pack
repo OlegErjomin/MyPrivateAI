@@ -1,0 +1,27 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\userStore\userStoreSupport\userstoresupport.ph"
+
+% privately used packages
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"pfc\binary\binary.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\core.ph"
+#include @"pfc\cryptography\cryptography.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\windowsApi\crypt_api\crypt_api.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+
+% private interfaces
+#include @"tools\wwPlatform\Security\userStore\user.i"
+#include @"tools\wwPlatform\Security\userStore\userStore.i"
+
+% private classes
+#include @"tools\wwPlatform\db_definition\Prog\ww_dataModelConstants.cl"
+#include @"tools\wwPlatform\Security\userStore\user.cl"
+
+% implementations
+#include @"tools\wwPlatform\Security\userStore\userStoreSupport\userStoreSupport.pro"

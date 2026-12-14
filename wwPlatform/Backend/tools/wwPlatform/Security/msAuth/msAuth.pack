@@ -1,0 +1,39 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\msAuth\msauth.ph"
+
+% privately used packages
+#include @"pfc\binary\binary.ph"
+#include @"pfc\boolean\boolean.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\com\comSupport\comSupport.ph"
+#include @"pfc\com\exceptionHandling\exceptionHandling.ph"
+#include @"pfc\core.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\windowsApi\com_api\basicInterfaces\basicInterfaces.ph"
+#include @"pfc\windowsApi\com_api\comDomains\comDomains.ph"
+#include @"pfc\windowsApi\com_api\safeArray_api\safearray_api.ph"
+#include @"pfc\windowsApi\com_api\standardInterfaces\IEnumXXXX\iEnumXXXX.ph"
+#include @"pfc\windowsApi\memory_api\memory_api.ph"
+#include @"tools\wwPlatform\Security\ActiveDS\activeds.ph"
+#include @"tools\wwPlatform\Security\ActiveDS\import\activeds_import.ph"
+#include @"tools\wwPlatform\Security\ActiveDS\native\ActiveDS_native.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+
+% private interfaces
+#include @"tools\wwPlatform\Security\msAuth\msAuth.i"
+#include @"tools\wwPlatform\Security\userStore\user.i"
+#include @"tools\wwPlatform\Security\userStore\userStore.i"
+
+% private classes
+#include @"tools\wwPlatform\Security\msAuth\adAuth.cl"
+#include @"tools\wwPlatform\Security\msAuth\ntAuth.cl"
+#include @"tools\wwPlatform\Security\userStore\user.cl"
+
+% implementations
+#include @"tools\wwPlatform\Security\msAuth\adAuth.pro"
+#include @"tools\wwPlatform\Security\msAuth\ntAuth.pro"

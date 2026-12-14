@@ -1,0 +1,30 @@
+﻿#requires @"tools\wwPlatform\webWorkspace\webWorkspace.pack"
+
+% publicly used packages
+#include @"pfc\collection\collection.ph"
+#include @"pfc\core.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\objxrefmap\ObjXRefMap.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+
+% exported interfaces
+% exported classes
+#include @"tools\wwPlatform\webWorkspace\common.cl"
+#include @"tools\wwPlatform\webWorkspace\DirManager.cl"
+#include @"tools\wwPlatform\webWorkspace\DirManagerWebService.cl"
+#include @"tools\wwPlatform\webWorkspace\dirPermissions.cl"
+#include @"tools\wwPlatform\webWorkspace\ImportExport.cl"
+#include @"tools\wwPlatform\webWorkspace\ImportExportService.cl"
+#include @"tools\wwPlatform\webWorkspace\statestorage.cl"
+#include @"tools\wwPlatform\webWorkspace\statestoragewebservice.cl"
+#include @"tools\wwPlatform\webWorkspace\ThemeManager.cl"
+#include @"tools\wwPlatform\webWorkspace\ThemeManagerService.cl"
+#include @"tools\wwPlatform\webWorkspace\wsFavorities.cl"
+#include @"tools\wwPlatform\webWorkspace\wsHomeDir.cl"
+#include @"tools\wwPlatform\webWorkspace\WSManager.cl"
+#include @"tools\wwPlatform\webWorkspace\wsManagerWebService.cl"
+#include @"tools\wwPlatform\webWorkspace\wsRecent.cl"
+#include @"tools\wwPlatform\webWorkspace\wtmanager.cl"
+#include @"tools\wwPlatform\webWorkspace\wtManagerWebService.cl"

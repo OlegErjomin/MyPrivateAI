@@ -1,0 +1,1572 @@
+tz(1,"Africa/Abidjan").
+tz(2,"Africa/Accra").
+tz(3,"Africa/Addis_Ababa").
+tz(4,"Africa/Algiers").
+tz(5,"Africa/Asmara").
+tz(6,"Africa/Asmera").
+tz(7,"Africa/Bamako").
+tz(8,"Africa/Bangui").
+tz(9,"Africa/Banjul").
+tz(10,"Africa/Bissau").
+tz(11,"Africa/Blantyre").
+tz(12,"Africa/Brazzaville").
+tz(13,"Africa/Bujumbura").
+tz(14,"Africa/Cairo").
+tz(15,"Africa/Casablanca").
+tz(16,"Africa/Ceuta").
+tz(17,"Africa/Conakry").
+tz(18,"Africa/Dakar").
+tz(19,"Africa/Dar_es_Salaam").
+tz(20,"Africa/Djibouti").
+tz(21,"Africa/Douala").
+tz(22,"Africa/El_Aaiun").
+tz(23,"Africa/Freetown").
+tz(24,"Africa/Gaborone").
+tz(25,"Africa/Harare").
+tz(26,"Africa/Johannesburg").
+tz(27,"Africa/Juba").
+tz(28,"Africa/Kampala").
+tz(29,"Africa/Khartoum").
+tz(30,"Africa/Kigali").
+tz(31,"Africa/Kinshasa").
+tz(32,"Africa/Lagos").
+tz(33,"Africa/Libreville").
+tz(34,"Africa/Lome").
+tz(35,"Africa/Luanda").
+tz(36,"Africa/Lubumbashi").
+tz(37,"Africa/Lusaka").
+tz(38,"Africa/Malabo").
+tz(39,"Africa/Maputo").
+tz(40,"Africa/Maseru").
+tz(41,"Africa/Mbabane").
+tz(42,"Africa/Mogadishu").
+tz(43,"Africa/Monrovia").
+tz(44,"Africa/Nairobi").
+tz(45,"Africa/Ndjamena").
+tz(46,"Africa/Niamey").
+tz(47,"Africa/Nouakchott").
+tz(48,"Africa/Ouagadougou").
+tz(49,"Africa/Porto-Novo").
+tz(50,"Africa/Sao_Tome").
+tz(51,"Africa/Timbuktu").
+tz(52,"Africa/Tripoli").
+tz(53,"Africa/Tunis").
+tz(54,"Africa/Windhoek").
+tz(55,"America/Adak").
+tz(56,"America/Anchorage").
+tz(57,"America/Anguilla").
+tz(58,"America/Antigua").
+tz(59,"America/Araguaina").
+tz(60,"America/Argentina/Buenos_Aires").
+tz(61,"America/Argentina/Catamarca").
+tz(62,"America/Argentina/ComodRivadavia").
+tz(63,"America/Argentina/Cordoba").
+tz(64,"America/Argentina/Jujuy").
+tz(65,"America/Argentina/La_Rioja").
+tz(66,"America/Argentina/Mendoza").
+tz(67,"America/Argentina/Rio_Gallegos").
+tz(68,"America/Argentina/Salta").
+tz(69,"America/Argentina/San_Juan").
+tz(70,"America/Argentina/San_Luis").
+tz(71,"America/Argentina/Tucuman").
+tz(72,"America/Argentina/Ushuaia").
+tz(73,"America/Aruba").
+tz(74,"America/Asuncion").
+tz(75,"America/Atikokan").
+tz(76,"America/Atka").
+tz(77,"America/Bahia").
+tz(78,"America/Bahia_Banderas").
+tz(79,"America/Barbados").
+tz(80,"America/Belem").
+tz(81,"America/Belize").
+tz(82,"America/Blanc-Sablon").
+tz(83,"America/Boa_Vista").
+tz(84,"America/Bogota").
+tz(85,"America/Boise").
+tz(86,"America/Buenos_Aires").
+tz(87,"America/Cambridge_Bay").
+tz(88,"America/Campo_Grande").
+tz(89,"America/Cancun").
+tz(90,"America/Caracas").
+tz(91,"America/Catamarca").
+tz(92,"America/Cayenne").
+tz(93,"America/Cayman").
+tz(94,"America/Chicago").
+tz(95,"America/Chihuahua").
+tz(96,"America/Ciudad_Juarez").
+tz(97,"America/Coral_Harbour").
+tz(98,"America/Cordoba").
+tz(99,"America/Costa_Rica").
+tz(100,"America/Creston").
+tz(101,"America/Cuiaba").
+tz(102,"America/Curacao").
+tz(103,"America/Danmarkshavn").
+tz(104,"America/Dawson").
+tz(105,"America/Dawson_Creek").
+tz(106,"America/Denver").
+tz(107,"America/Detroit").
+tz(108,"America/Dominica").
+tz(109,"America/Edmonton").
+tz(110,"America/Eirunepe").
+tz(111,"America/El_Salvador").
+tz(112,"America/Ensenada").
+tz(113,"America/Fort_Nelson").
+tz(114,"America/Fort_Wayne").
+tz(115,"America/Fortaleza").
+tz(116,"America/Glace_Bay").
+tz(117,"America/Godthab").
+tz(118,"America/Goose_Bay").
+tz(119,"America/Grand_Turk").
+tz(120,"America/Grenada").
+tz(121,"America/Guadeloupe").
+tz(122,"America/Guatemala").
+tz(123,"America/Guayaquil").
+tz(124,"America/Guyana").
+tz(125,"America/Halifax").
+tz(126,"America/Havana").
+tz(127,"America/Hermosillo").
+tz(128,"America/Indiana/Indianapolis").
+tz(129,"America/Indiana/Knox").
+tz(130,"America/Indiana/Marengo").
+tz(131,"America/Indiana/Petersburg").
+tz(132,"America/Indiana/Tell_City").
+tz(133,"America/Indiana/Vevay").
+tz(134,"America/Indiana/Vincennes").
+tz(135,"America/Indiana/Winamac").
+tz(136,"America/Indianapolis").
+tz(137,"America/Inuvik").
+tz(138,"America/Iqaluit").
+tz(139,"America/Jamaica").
+tz(140,"America/Jujuy").
+tz(141,"America/Juneau").
+tz(142,"America/Kentucky/Louisville").
+tz(143,"America/Kentucky/Monticello").
+tz(144,"America/Knox_IN").
+tz(145,"America/Kralendijk").
+tz(146,"America/La_Paz").
+tz(147,"America/Lima").
+tz(148,"America/Los_Angeles").
+tz(149,"America/Louisville").
+tz(150,"America/Lower_Princes").
+tz(151,"America/Maceio").
+tz(152,"America/Managua").
+tz(153,"America/Manaus").
+tz(154,"America/Marigot").
+tz(155,"America/Martinique").
+tz(156,"America/Matamoros").
+tz(157,"America/Mazatlan").
+tz(158,"America/Mendoza").
+tz(159,"America/Menominee").
+tz(160,"America/Merida").
+tz(161,"America/Metlakatla").
+tz(162,"America/Mexico_City").
+tz(163,"America/Miquelon").
+tz(164,"America/Moncton").
+tz(165,"America/Monterrey").
+tz(166,"America/Montevideo").
+tz(167,"America/Montreal").
+tz(168,"America/Montserrat").
+tz(169,"America/Nassau").
+tz(170,"America/New_York").
+tz(171,"America/Nipigon").
+tz(172,"America/Nome").
+tz(173,"America/Noronha").
+tz(174,"America/North_Dakota/Beulah").
+tz(175,"America/North_Dakota/Center").
+tz(176,"America/North_Dakota/New_Salem").
+tz(177,"America/Nuuk").
+tz(178,"America/Ojinaga").
+tz(179,"America/Panama").
+tz(180,"America/Pangnirtung").
+tz(181,"America/Paramaribo").
+tz(182,"America/Phoenix").
+tz(183,"America/Port-au-Prince").
+tz(184,"America/Port_of_Spain").
+tz(185,"America/Porto_Acre").
+tz(186,"America/Porto_Velho").
+tz(187,"America/Puerto_Rico").
+tz(188,"America/Punta_Arenas").
+tz(189,"America/Rainy_River").
+tz(190,"America/Rankin_Inlet").
+tz(191,"America/Recife").
+tz(192,"America/Regina").
+tz(193,"America/Resolute").
+tz(194,"America/Rio_Branco").
+tz(195,"America/Rosario").
+tz(196,"America/Santa_Isabel").
+tz(197,"America/Santarem").
+tz(198,"America/Santiago").
+tz(199,"America/Santo_Domingo").
+tz(200,"America/Sao_Paulo").
+tz(201,"America/Scoresbysund").
+tz(202,"America/Shiprock").
+tz(203,"America/Sitka").
+tz(204,"America/St_Barthelemy").
+tz(205,"America/St_Johns").
+tz(206,"America/St_Kitts").
+tz(207,"America/St_Lucia").
+tz(208,"America/St_Thomas").
+tz(209,"America/St_Vincent").
+tz(210,"America/Swift_Current").
+tz(211,"America/Tegucigalpa").
+tz(212,"America/Thule").
+tz(213,"America/Thunder_Bay").
+tz(214,"America/Tijuana").
+tz(215,"America/Toronto").
+tz(216,"America/Tortola").
+tz(217,"America/Vancouver").
+tz(218,"America/Virgin").
+tz(219,"America/Whitehorse").
+tz(220,"America/Winnipeg").
+tz(221,"America/Yakutat").
+tz(222,"America/Yellowknife").
+tz(223,"Antarctica/Casey").
+tz(224,"Antarctica/Davis").
+tz(225,"Antarctica/DumontDUrville").
+tz(226,"Antarctica/Macquarie").
+tz(227,"Antarctica/Mawson").
+tz(228,"Antarctica/McMurdo").
+tz(229,"Antarctica/Palmer").
+tz(230,"Antarctica/Rothera").
+tz(231,"Antarctica/South_Pole").
+tz(232,"Antarctica/Syowa").
+tz(233,"Antarctica/Troll").
+tz(234,"Antarctica/Vostok").
+tz(235,"Arctic/Longyearbyen").
+tz(236,"Asia/Aden").
+tz(237,"Asia/Almaty").
+tz(238,"Asia/Amman").
+tz(239,"Asia/Anadyr").
+tz(240,"Asia/Aqtau").
+tz(241,"Asia/Aqtobe").
+tz(242,"Asia/Ashgabat").
+tz(243,"Asia/Ashkhabad").
+tz(244,"Asia/Atyrau").
+tz(245,"Asia/Baghdad").
+tz(246,"Asia/Bahrain").
+tz(247,"Asia/Baku").
+tz(248,"Asia/Bangkok").
+tz(249,"Asia/Barnaul").
+tz(250,"Asia/Beirut").
+tz(251,"Asia/Bishkek").
+tz(252,"Asia/Brunei").
+tz(253,"Asia/Calcutta").
+tz(254,"Asia/Chita").
+tz(255,"Asia/Choibalsan").
+tz(256,"Asia/Chongqing").
+tz(257,"Asia/Chungking").
+tz(258,"Asia/Colombo").
+tz(259,"Asia/Dacca").
+tz(260,"Asia/Damascus").
+tz(261,"Asia/Dhaka").
+tz(262,"Asia/Dili").
+tz(263,"Asia/Dubai").
+tz(264,"Asia/Dushanbe").
+tz(265,"Asia/Famagusta").
+tz(266,"Asia/Gaza").
+tz(267,"Asia/Harbin").
+tz(268,"Asia/Hebron").
+tz(269,"Asia/Ho_Chi_Minh").
+tz(270,"Asia/Hong_Kong").
+tz(271,"Asia/Hovd").
+tz(272,"Asia/Irkutsk").
+tz(273,"Asia/Istanbul").
+tz(274,"Asia/Jakarta").
+tz(275,"Asia/Jayapura").
+tz(276,"Asia/Jerusalem").
+tz(277,"Asia/Kabul").
+tz(278,"Asia/Kamchatka").
+tz(279,"Asia/Karachi").
+tz(280,"Asia/Kashgar").
+tz(281,"Asia/Kathmandu").
+tz(282,"Asia/Katmandu").
+tz(283,"Asia/Khandyga").
+tz(284,"Asia/Kolkata").
+tz(285,"Asia/Krasnoyarsk").
+tz(286,"Asia/Kuala_Lumpur").
+tz(287,"Asia/Kuching").
+tz(288,"Asia/Kuwait").
+tz(289,"Asia/Macao").
+tz(290,"Asia/Macau").
+tz(291,"Asia/Magadan").
+tz(292,"Asia/Makassar").
+tz(293,"Asia/Manila").
+tz(294,"Asia/Muscat").
+tz(295,"Asia/Nicosia").
+tz(296,"Asia/Novokuznetsk").
+tz(297,"Asia/Novosibirsk").
+tz(298,"Asia/Omsk").
+tz(299,"Asia/Oral").
+tz(300,"Asia/Phnom_Penh").
+tz(301,"Asia/Pontianak").
+tz(302,"Asia/Pyongyang").
+tz(303,"Asia/Qatar").
+tz(304,"Asia/Qostanay").
+tz(305,"Asia/Qyzylorda").
+tz(306,"Asia/Rangoon").
+tz(307,"Asia/Riyadh").
+tz(308,"Asia/Saigon").
+tz(309,"Asia/Sakhalin").
+tz(310,"Asia/Samarkand").
+tz(311,"Asia/Seoul").
+tz(312,"Asia/Shanghai").
+tz(313,"Asia/Singapore").
+tz(314,"Asia/Srednekolymsk").
+tz(315,"Asia/Taipei").
+tz(316,"Asia/Tashkent").
+tz(317,"Asia/Tbilisi").
+tz(318,"Asia/Tehran").
+tz(319,"Asia/Tel_Aviv").
+tz(320,"Asia/Thimbu").
+tz(321,"Asia/Thimphu").
+tz(322,"Asia/Tokyo").
+tz(323,"Asia/Tomsk").
+tz(324,"Asia/Ujung_Pandang").
+tz(325,"Asia/Ulaanbaatar").
+tz(326,"Asia/Ulan_Bator").
+tz(327,"Asia/Urumqi").
+tz(328,"Asia/Ust-Nera").
+tz(329,"Asia/Vientiane").
+tz(330,"Asia/Vladivostok").
+tz(331,"Asia/Yakutsk").
+tz(332,"Asia/Yangon").
+tz(333,"Asia/Yekaterinburg").
+tz(334,"Asia/Yerevan").
+tz(335,"Atlantic/Azores").
+tz(336,"Atlantic/Bermuda").
+tz(337,"Atlantic/Canary").
+tz(338,"Atlantic/Cape_Verde").
+tz(339,"Atlantic/Faeroe").
+tz(340,"Atlantic/Faroe").
+tz(341,"Atlantic/Jan_Mayen").
+tz(342,"Atlantic/Madeira").
+tz(343,"Atlantic/Reykjavik").
+tz(344,"Atlantic/South_Georgia").
+tz(345,"Atlantic/St_Helena").
+tz(346,"Atlantic/Stanley").
+tz(347,"Australia/ACT").
+tz(348,"Australia/Adelaide").
+tz(349,"Australia/Brisbane").
+tz(350,"Australia/Broken_Hill").
+tz(351,"Australia/Canberra").
+tz(352,"Australia/Currie").
+tz(353,"Australia/Darwin").
+tz(354,"Australia/Eucla").
+tz(355,"Australia/Hobart").
+tz(356,"Australia/LHI").
+tz(357,"Australia/Lindeman").
+tz(358,"Australia/Lord_Howe").
+tz(359,"Australia/Melbourne").
+tz(360,"Australia/NSW").
+tz(361,"Australia/North").
+tz(362,"Australia/Perth").
+tz(363,"Australia/Queensland").
+tz(364,"Australia/South").
+tz(365,"Australia/Sydney").
+tz(366,"Australia/Tasmania").
+tz(367,"Australia/Victoria").
+tz(368,"Australia/West").
+tz(369,"Australia/Yancowinna").
+tz(370,"Brazil/Acre").
+tz(371,"Brazil/DeNoronha").
+tz(372,"Brazil/East").
+tz(373,"Brazil/West").
+tz(374,"CET").
+tz(375,"CST6CDT").
+tz(376,"Canada/Atlantic").
+tz(377,"Canada/Central").
+tz(378,"Canada/Eastern").
+tz(379,"Canada/Mountain").
+tz(380,"Canada/Newfoundland").
+tz(381,"Canada/Pacific").
+tz(382,"Canada/Saskatchewan").
+tz(383,"Canada/Yukon").
+tz(384,"Chile/Continental").
+tz(385,"Chile/EasterIsland").
+tz(386,"Cuba").
+tz(387,"EET").
+tz(388,"EST").
+tz(389,"EST5EDT").
+tz(390,"Egypt").
+tz(391,"Eire").
+tz(392,"Etc/GMT").
+tz(393,"Etc/GMT+0").
+tz(394,"Etc/GMT+1").
+tz(395,"Etc/GMT+10").
+tz(396,"Etc/GMT+11").
+tz(397,"Etc/GMT+12").
+tz(398,"Etc/GMT+2").
+tz(399,"Etc/GMT+3").
+tz(400,"Etc/GMT+4").
+tz(401,"Etc/GMT+5").
+tz(402,"Etc/GMT+6").
+tz(403,"Etc/GMT+7").
+tz(404,"Etc/GMT+8").
+tz(405,"Etc/GMT+9").
+tz(406,"Etc/GMT-0").
+tz(407,"Etc/GMT-1").
+tz(408,"Etc/GMT-10").
+tz(409,"Etc/GMT-11").
+tz(410,"Etc/GMT-12").
+tz(411,"Etc/GMT-13").
+tz(412,"Etc/GMT-14").
+tz(413,"Etc/GMT-2").
+tz(414,"Etc/GMT-3").
+tz(415,"Etc/GMT-4").
+tz(416,"Etc/GMT-5").
+tz(417,"Etc/GMT-6").
+tz(418,"Etc/GMT-7").
+tz(419,"Etc/GMT-8").
+tz(420,"Etc/GMT-9").
+tz(421,"Etc/GMT0").
+tz(422,"Etc/Greenwich").
+tz(423,"Etc/UCT").
+tz(424,"Etc/UTC").
+tz(425,"Etc/Universal").
+tz(426,"Etc/Zulu").
+tz(427,"Europe/Amsterdam").
+tz(428,"Europe/Andorra").
+tz(429,"Europe/Astrakhan").
+tz(430,"Europe/Athens").
+tz(431,"Europe/Belfast").
+tz(432,"Europe/Belgrade").
+tz(433,"Europe/Berlin").
+tz(434,"Europe/Bratislava").
+tz(435,"Europe/Brussels").
+tz(436,"Europe/Bucharest").
+tz(437,"Europe/Budapest").
+tz(438,"Europe/Busingen").
+tz(439,"Europe/Chisinau").
+tz(440,"Europe/Copenhagen").
+tz(441,"Europe/Dublin").
+tz(442,"Europe/Gibraltar").
+tz(443,"Europe/Guernsey").
+tz(444,"Europe/Helsinki").
+tz(445,"Europe/Isle_of_Man").
+tz(446,"Europe/Istanbul").
+tz(447,"Europe/Jersey").
+tz(448,"Europe/Kaliningrad").
+tz(449,"Europe/Kiev").
+tz(450,"Europe/Kirov").
+tz(451,"Europe/Kyiv").
+tz(452,"Europe/Lisbon").
+tz(453,"Europe/Ljubljana").
+tz(454,"Europe/London").
+tz(455,"Europe/Luxembourg").
+tz(456,"Europe/Madrid").
+tz(457,"Europe/Malta").
+tz(458,"Europe/Mariehamn").
+tz(459,"Europe/Minsk").
+tz(460,"Europe/Monaco").
+tz(461,"Europe/Moscow").
+tz(462,"Europe/Nicosia").
+tz(463,"Europe/Oslo").
+tz(464,"Europe/Paris").
+tz(465,"Europe/Podgorica").
+tz(466,"Europe/Prague").
+tz(467,"Europe/Riga").
+tz(468,"Europe/Rome").
+tz(469,"Europe/Samara").
+tz(470,"Europe/San_Marino").
+tz(471,"Europe/Sarajevo").
+tz(472,"Europe/Saratov").
+tz(473,"Europe/Simferopol").
+tz(474,"Europe/Skopje").
+tz(475,"Europe/Sofia").
+tz(476,"Europe/Stockholm").
+tz(477,"Europe/Tallinn").
+tz(478,"Europe/Tirane").
+tz(479,"Europe/Tiraspol").
+tz(480,"Europe/Ulyanovsk").
+tz(481,"Europe/Uzhgorod").
+tz(482,"Europe/Vaduz").
+tz(483,"Europe/Vatican").
+tz(484,"Europe/Vienna").
+tz(485,"Europe/Vilnius").
+tz(486,"Europe/Volgograd").
+tz(487,"Europe/Warsaw").
+tz(488,"Europe/Zagreb").
+tz(489,"Europe/Zaporozhye").
+tz(490,"Europe/Zurich").
+tz(491,"GB").
+tz(492,"GB-Eire").
+tz(493,"GMT").
+tz(494,"GMT+0").
+tz(495,"GMT-0").
+tz(496,"GMT0").
+tz(497,"Greenwich").
+tz(498,"HST").
+tz(499,"Hongkong").
+tz(500,"Iceland").
+tz(501,"Indian/Antananarivo").
+tz(502,"Indian/Chagos").
+tz(503,"Indian/Christmas").
+tz(504,"Indian/Cocos").
+tz(505,"Indian/Comoro").
+tz(506,"Indian/Kerguelen").
+tz(507,"Indian/Mahe").
+tz(508,"Indian/Maldives").
+tz(509,"Indian/Mauritius").
+tz(510,"Indian/Mayotte").
+tz(511,"Indian/Reunion").
+tz(512,"Iran").
+tz(513,"Israel").
+tz(514,"Jamaica").
+tz(515,"Japan").
+tz(516,"Kwajalein").
+tz(517,"Libya").
+tz(518,"MET").
+tz(519,"MST").
+tz(520,"MST7MDT").
+tz(521,"Mexico/BajaNorte").
+tz(522,"Mexico/BajaSur").
+tz(523,"Mexico/General").
+tz(524,"NZ").
+tz(525,"NZ-CHAT").
+tz(526,"Navajo").
+tz(527,"PRC").
+tz(528,"PST8PDT").
+tz(529,"Pacific/Apia").
+tz(530,"Pacific/Auckland").
+tz(531,"Pacific/Bougainville").
+tz(532,"Pacific/Chatham").
+tz(533,"Pacific/Chuuk").
+tz(534,"Pacific/Easter").
+tz(535,"Pacific/Efate").
+tz(536,"Pacific/Enderbury").
+tz(537,"Pacific/Fakaofo").
+tz(538,"Pacific/Fiji").
+tz(539,"Pacific/Funafuti").
+tz(540,"Pacific/Galapagos").
+tz(541,"Pacific/Gambier").
+tz(542,"Pacific/Guadalcanal").
+tz(543,"Pacific/Guam").
+tz(544,"Pacific/Honolulu").
+tz(545,"Pacific/Johnston").
+tz(546,"Pacific/Kanton").
+tz(547,"Pacific/Kiritimati").
+tz(548,"Pacific/Kosrae").
+tz(549,"Pacific/Kwajalein").
+tz(550,"Pacific/Majuro").
+tz(551,"Pacific/Marquesas").
+tz(552,"Pacific/Midway").
+tz(553,"Pacific/Nauru").
+tz(554,"Pacific/Niue").
+tz(555,"Pacific/Norfolk").
+tz(556,"Pacific/Noumea").
+tz(557,"Pacific/Pago_Pago").
+tz(558,"Pacific/Palau").
+tz(559,"Pacific/Pitcairn").
+tz(560,"Pacific/Pohnpei").
+tz(561,"Pacific/Ponape").
+tz(562,"Pacific/Port_Moresby").
+tz(563,"Pacific/Rarotonga").
+tz(564,"Pacific/Saipan").
+tz(565,"Pacific/Samoa").
+tz(566,"Pacific/Tahiti").
+tz(567,"Pacific/Tarawa").
+tz(568,"Pacific/Tongatapu").
+tz(569,"Pacific/Truk").
+tz(570,"Pacific/Wake").
+tz(571,"Pacific/Wallis").
+tz(572,"Pacific/Yap").
+tz(573,"Poland").
+tz(574,"Portugal").
+tz(575,"ROC").
+tz(576,"ROK").
+tz(577,"Singapore").
+tz(578,"Turkey").
+tz(579,"UCT").
+tz(580,"US/Alaska").
+tz(581,"US/Aleutian").
+tz(582,"US/Arizona").
+tz(583,"US/Central").
+tz(584,"US/East-Indiana").
+tz(585,"US/Eastern").
+tz(586,"US/Hawaii").
+tz(587,"US/Indiana-Starke").
+tz(588,"US/Michigan").
+tz(589,"US/Mountain").
+tz(590,"US/Pacific").
+tz(591,"US/Samoa").
+tz(592,"UTC").
+tz(593,"Universal").
+tz(594,"W-SU").
+tz(595,"WET").
+tz(596,"Zulu").
+tzRef(1,500).
+tzRef(2,1).
+tzRef(3,44).
+tzRef(5,44).
+tzRef(6,44).
+tzRef(7,1).
+tzRef(8,32).
+tzRef(9,1).
+tzRef(11,39).
+tzRef(12,32).
+tzRef(13,39).
+tzRef(14,390).
+tzRef(17,1).
+tzRef(18,1).
+tzRef(19,44).
+tzRef(20,44).
+tzRef(21,32).
+tzRef(23,1).
+tzRef(24,39).
+tzRef(25,39).
+tzRef(26,41).
+tzRef(28,44).
+tzRef(30,39).
+tzRef(31,32).
+tzRef(32,49).
+tzRef(33,32).
+tzRef(34,1).
+tzRef(35,32).
+tzRef(36,39).
+tzRef(38,32).
+tzRef(39,37).
+tzRef(40,26).
+tzRef(42,44).
+tzRef(44,510).
+tzRef(46,32).
+tzRef(47,1).
+tzRef(48,1).
+tzRef(51,1).
+tzRef(52,517).
+tzRef(55,581).
+tzRef(56,580).
+tzRef(57,187).
+tzRef(58,187).
+tzRef(60,86).
+tzRef(61,91).
+tzRef(62,61).
+tzRef(63,195).
+tzRef(64,140).
+tzRef(66,158).
+tzRef(73,187).
+tzRef(75,179).
+tzRef(76,55).
+tzRef(82,187).
+tzRef(93,179).
+tzRef(94,583).
+tzRef(98,63).
+tzRef(100,182).
+tzRef(102,187).
+tzRef(106,589).
+tzRef(107,588).
+tzRef(108,187).
+tzRef(109,379).
+tzRef(112,214).
+tzRef(114,584).
+tzRef(117,177).
+tzRef(120,187).
+tzRef(121,187).
+tzRef(125,376).
+tzRef(126,386).
+tzRef(128,114).
+tzRef(129,587).
+tzRef(136,114).
+tzRef(138,180).
+tzRef(139,514).
+tzRef(142,149).
+tzRef(144,129).
+tzRef(145,187).
+tzRef(148,590).
+tzRef(150,187).
+tzRef(153,373).
+tzRef(154,187).
+tzRef(157,522).
+tzRef(162,523).
+tzRef(167,215).
+tzRef(168,187).
+tzRef(169,215).
+tzRef(170,585).
+tzRef(171,215).
+tzRef(173,371).
+tzRef(179,97).
+tzRef(182,582).
+tzRef(184,187).
+tzRef(185,194).
+tzRef(187,218).
+tzRef(189,220).
+tzRef(192,382).
+tzRef(194,370).
+tzRef(196,214).
+tzRef(198,384).
+tzRef(200,372).
+tzRef(202,106).
+tzRef(204,187).
+tzRef(205,380).
+tzRef(206,187).
+tzRef(207,187).
+tzRef(208,187).
+tzRef(209,187).
+tzRef(213,215).
+tzRef(214,521).
+tzRef(215,378).
+tzRef(216,187).
+tzRef(217,381).
+tzRef(219,383).
+tzRef(220,377).
+tzRef(222,109).
+tzRef(225,562).
+tzRef(228,530).
+tzRef(231,530).
+tzRef(232,307).
+tzRef(234,327).
+tzRef(235,433).
+tzRef(236,307).
+tzRef(242,243).
+tzRef(248,503).
+tzRef(252,287).
+tzRef(256,312).
+tzRef(257,312).
+tzRef(261,259).
+tzRef(263,511).
+tzRef(267,312).
+tzRef(269,308).
+tzRef(270,499).
+tzRef(273,446).
+tzRef(276,513).
+tzRef(281,282).
+tzRef(284,253).
+tzRef(286,577).
+tzRef(290,289).
+tzRef(292,324).
+tzRef(294,263).
+tzRef(295,462).
+tzRef(300,248).
+tzRef(303,246).
+tzRef(306,504).
+tzRef(307,288).
+tzRef(311,576).
+tzRef(312,527).
+tzRef(313,286).
+tzRef(315,575).
+tzRef(318,512).
+tzRef(319,276).
+tzRef(321,320).
+tzRef(322,515).
+tzRef(325,326).
+tzRef(327,280).
+tzRef(329,248).
+tzRef(332,306).
+tzRef(340,339).
+tzRef(341,433).
+tzRef(343,1).
+tzRef(345,1).
+tzRef(347,365).
+tzRef(348,364).
+tzRef(349,363).
+tzRef(350,369).
+tzRef(351,365).
+tzRef(352,355).
+tzRef(353,361).
+tzRef(355,366).
+tzRef(358,356).
+tzRef(359,367).
+tzRef(362,368).
+tzRef(365,360).
+tzRef(392,406).
+tzRef(393,406).
+tzRef(406,497).
+tzRef(421,406).
+tzRef(422,406).
+tzRef(423,424).
+tzRef(424,596).
+tzRef(425,424).
+tzRef(426,424).
+tzRef(427,435).
+tzRef(431,454).
+tzRef(432,488).
+tzRef(433,476).
+tzRef(435,455).
+tzRef(438,490).
+tzRef(439,479).
+tzRef(440,433).
+tzRef(441,391).
+tzRef(443,454).
+tzRef(444,458).
+tzRef(445,454).
+tzRef(446,578).
+tzRef(447,454).
+tzRef(449,489).
+tzRef(451,449).
+tzRef(452,574).
+tzRef(453,432).
+tzRef(454,492).
+tzRef(461,594).
+tzRef(463,433).
+tzRef(464,460).
+tzRef(465,432).
+tzRef(466,434).
+tzRef(468,483).
+tzRef(470,468).
+tzRef(471,432).
+tzRef(474,432).
+tzRef(481,449).
+tzRef(487,573).
+tzRef(490,482).
+tzRef(491,454).
+tzRef(493,406).
+tzRef(494,406).
+tzRef(495,406).
+tzRef(496,406).
+tzRef(501,44).
+tzRef(505,44).
+tzRef(507,263).
+tzRef(508,506).
+tzRef(526,106).
+tzRef(530,524).
+tzRef(532,525).
+tzRef(533,562).
+tzRef(534,385).
+tzRef(536,546).
+tzRef(539,567).
+tzRef(542,561).
+tzRef(543,564).
+tzRef(544,586).
+tzRef(545,544).
+tzRef(549,516).
+tzRef(550,567).
+tzRef(552,557).
+tzRef(557,591).
+tzRef(560,542).
+tzRef(562,572).
+tzRef(565,557).
+tzRef(567,571).
+tzRef(569,562).
+tzRef(570,567).
+tzRef(579,424).
+tzRef(592,424).
+tzRef(593,424).
+tzRef(497, 596).
+map_IannaTZ_MSTZ("Etc/GMT+12", "Dateline Standard Time", 1).
+map_IannaTZ_MSTZ("Etc/GMT+12", "Dateline Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+11", "UTC-11", 1).
+map_IannaTZ_MSTZ("Pacific/Pago_Pago", "UTC-11", 0).
+map_IannaTZ_MSTZ("Pacific/Niue", "UTC-11", 0).
+map_IannaTZ_MSTZ("Pacific/Midway", "UTC-11", 0).
+map_IannaTZ_MSTZ("Etc/GMT+11", "UTC-11", 0).
+map_IannaTZ_MSTZ("America/Adak", "Aleutian Standard Time", 1).
+map_IannaTZ_MSTZ("America/Adak", "Aleutian Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Honolulu", "Hawaiian Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Rarotonga", "Hawaiian Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Tahiti", "Hawaiian Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Johnston", "Hawaiian Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Honolulu", "Hawaiian Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+10", "Hawaiian Standard Time", 0).
+map_IannaTZ_MSTZ("HST", "Hawaiian Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Marquesas", "Marquesas Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Marquesas", "Marquesas Standard Time", 0).
+map_IannaTZ_MSTZ("America/Anchorage", "Alaskan Standard Time", 1).
+map_IannaTZ_MSTZ("America/Anchorage", "Alaskan Standard Time", 0).
+map_IannaTZ_MSTZ("America/Juneau", "Alaskan Standard Time", 0).
+map_IannaTZ_MSTZ("America/Metlakatla", "Alaskan Standard Time", 0).
+map_IannaTZ_MSTZ("America/Nome", "Alaskan Standard Time", 0).
+map_IannaTZ_MSTZ("America/Sitka", "Alaskan Standard Time", 0).
+map_IannaTZ_MSTZ("America/Yakutat", "Alaskan Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+9", "UTC-09", 1).
+map_IannaTZ_MSTZ("Pacific/Gambier", "UTC-09", 0).
+map_IannaTZ_MSTZ("Etc/GMT+9", "UTC-09", 0).
+map_IannaTZ_MSTZ("America/Tijuana", "Pacific Standard Time (Mexico)", 1).
+map_IannaTZ_MSTZ("America/Tijuana", "Pacific Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Santa_Isabel", "Pacific Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("Etc/GMT+8", "UTC-08", 1).
+map_IannaTZ_MSTZ("Pacific/Pitcairn", "UTC-08", 0).
+map_IannaTZ_MSTZ("Etc/GMT+8", "UTC-08", 0).
+map_IannaTZ_MSTZ("America/Los_Angeles", "Pacific Standard Time", 1).
+map_IannaTZ_MSTZ("America/Vancouver", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Dawson", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Whitehorse", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Los_Angeles", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("PST8PDT", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Phoenix", "US Mountain Standard Time", 1).
+map_IannaTZ_MSTZ("America/Dawson_Creek", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Creston", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Fort_Nelson", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Hermosillo", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Phoenix", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+7", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("MST", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Chihuahua", "Mountain Standard Time (Mexico)", 1).
+map_IannaTZ_MSTZ("America/Chihuahua", "Mountain Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Mazatlan", "Mountain Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Denver", "Mountain Standard Time", 1).
+map_IannaTZ_MSTZ("America/Edmonton", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Cambridge_Bay", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Inuvik", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Yellowknife", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Ojinaga", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Denver", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Boise", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("MST7MDT", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Guatemala", "Central America Standard Time", 1).
+map_IannaTZ_MSTZ("America/Belize", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("America/Costa_Rica", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Galapagos", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("America/Guatemala", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("America/Tegucigalpa", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("America/Managua", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("America/El_Salvador", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+6", "Central America Standard Time", 0).
+map_IannaTZ_MSTZ("America/Chicago", "Central Standard Time", 1).
+map_IannaTZ_MSTZ("America/Winnipeg", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Rainy_River", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Rankin_Inlet", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Resolute", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Matamoros", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Chicago", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indiana/Knox", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indiana/Tell_City", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Menominee", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/North_Dakota/Beulah", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/North_Dakota/Center", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/North_Dakota/New_Salem", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("CST6CDT", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Easter", "Easter Island Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Easter", "Easter Island Standard Time", 0).
+map_IannaTZ_MSTZ("America/Mexico_City", "Central Standard Time (Mexico)", 1).
+map_IannaTZ_MSTZ("America/Mexico_City", "Central Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Bahia_Banderas", "Central Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Merida", "Central Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Monterrey", "Central Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Regina", "Canada Central Standard Time", 1).
+map_IannaTZ_MSTZ("America/Regina", "Canada Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Swift_Current", "Canada Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Bogota", "SA Pacific Standard Time", 1).
+map_IannaTZ_MSTZ("America/Rio_Branco", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Eirunepe", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Coral_Harbour", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Bogota", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Guayaquil", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Jamaica", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Cayman", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Panama", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Lima", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+5", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("EST", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Cancun", "Eastern Standard Time (Mexico)", 1).
+map_IannaTZ_MSTZ("America/Cancun", "Eastern Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/New_York", "Eastern Standard Time", 1).
+map_IannaTZ_MSTZ("America/Nassau", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Toronto", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Iqaluit", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Montreal", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Nipigon", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Pangnirtung", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Thunder_Bay", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/New_York", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Detroit", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indiana/Petersburg", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indiana/Vincennes", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indiana/Winamac", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Kentucky/Monticello", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Louisville", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("EST5EDT", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Port-au-Prince", "Haiti Standard Time", 1).
+map_IannaTZ_MSTZ("America/Port-au-Prince", "Haiti Standard Time", 0).
+map_IannaTZ_MSTZ("America/Havana", "Cuba Standard Time", 1).
+map_IannaTZ_MSTZ("America/Havana", "Cuba Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indianapolis", "US Eastern Standard Time", 1).
+map_IannaTZ_MSTZ("America/Indianapolis", "US Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indiana/Marengo", "US Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Indiana/Vevay", "US Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Asuncion", "Paraguay Standard Time", 1).
+map_IannaTZ_MSTZ("America/Asuncion", "Paraguay Standard Time", 0).
+map_IannaTZ_MSTZ("America/Halifax", "Atlantic Standard Time", 1).
+map_IannaTZ_MSTZ("Atlantic/Bermuda", "Atlantic Standard Time", 0).
+map_IannaTZ_MSTZ("America/Halifax", "Atlantic Standard Time", 0).
+map_IannaTZ_MSTZ("America/Glace_Bay", "Atlantic Standard Time", 0).
+map_IannaTZ_MSTZ("America/Goose_Bay", "Atlantic Standard Time", 0).
+map_IannaTZ_MSTZ("America/Moncton", "Atlantic Standard Time", 0).
+map_IannaTZ_MSTZ("America/Thule", "Atlantic Standard Time", 0).
+map_IannaTZ_MSTZ("America/Caracas", "Venezuela Standard Time", 1).
+map_IannaTZ_MSTZ("America/Caracas", "Venezuela Standard Time", 0).
+map_IannaTZ_MSTZ("America/Cuiaba", "Central Brazilian Standard Time", 1).
+map_IannaTZ_MSTZ("America/Cuiaba", "Central Brazilian Standard Time", 0).
+map_IannaTZ_MSTZ("America/Campo_Grande", "Central Brazilian Standard Time", 0).
+map_IannaTZ_MSTZ("America/La_Paz", "SA Western Standard Time", 1).
+map_IannaTZ_MSTZ("America/Antigua", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Anguilla", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Aruba", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Barbados", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/St_Barthelemy", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/La_Paz", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Kralendijk", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Manaus", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Boa_Vista", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Porto_Velho", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Blanc-Sablon", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Curacao", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Dominica", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Santo_Domingo", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Grenada", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Guadeloupe", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Guyana", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/St_Kitts", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/St_Lucia", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Marigot", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Martinique", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Montserrat", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Puerto_Rico", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Lower_Princes", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Port_of_Spain", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/St_Vincent", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Tortola", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/St_Thomas", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+4", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("America/Santiago", "Pacific SA Standard Time", 1).
+map_IannaTZ_MSTZ("America/Santiago", "Pacific SA Standard Time", 0).
+map_IannaTZ_MSTZ("America/Grand_Turk", "Turks And Caicos Standard Time", 1).
+map_IannaTZ_MSTZ("America/Grand_Turk", "Turks And Caicos Standard Time", 0).
+map_IannaTZ_MSTZ("America/St_Johns", "Newfoundland Standard Time", 1).
+map_IannaTZ_MSTZ("America/St_Johns", "Newfoundland Standard Time", 0).
+map_IannaTZ_MSTZ("America/Araguaina", "Tocantins Standard Time", 1).
+map_IannaTZ_MSTZ("America/Araguaina", "Tocantins Standard Time", 0).
+map_IannaTZ_MSTZ("America/Sao_Paulo", "E. South America Standard Time", 1).
+map_IannaTZ_MSTZ("America/Sao_Paulo", "E. South America Standard Time", 0).
+map_IannaTZ_MSTZ("America/Cayenne", "SA Eastern Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Rothera", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Fortaleza", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Belem", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Maceio", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Recife", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Santarem", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Stanley", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Cayenne", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Paramaribo", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+3", "SA Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Buenos_Aires", "Argentina Standard Time", 1).
+map_IannaTZ_MSTZ("America/Buenos_Aires", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/La_Rioja", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Rio_Gallegos", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Salta", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/San_Juan", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/San_Luis", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Tucuman", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Ushuaia", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Catamarca", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Cordoba", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Jujuy", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Mendoza", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Godthab", "Greenland Standard Time", 1).
+map_IannaTZ_MSTZ("America/Godthab", "Greenland Standard Time", 0).
+map_IannaTZ_MSTZ("America/Montevideo", "Montevideo Standard Time", 1).
+map_IannaTZ_MSTZ("America/Montevideo", "Montevideo Standard Time", 0).
+map_IannaTZ_MSTZ("America/Punta_Arenas", "Magallanes Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Palmer", "Magallanes Standard Time", 0).
+map_IannaTZ_MSTZ("America/Punta_Arenas", "Magallanes Standard Time", 0).
+map_IannaTZ_MSTZ("America/Miquelon", "Saint Pierre Standard Time", 1).
+map_IannaTZ_MSTZ("America/Miquelon", "Saint Pierre Standard Time", 0).
+map_IannaTZ_MSTZ("America/Bahia", "Bahia Standard Time", 1).
+map_IannaTZ_MSTZ("America/Bahia", "Bahia Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+2", "UTC-02", 1).
+map_IannaTZ_MSTZ("America/Noronha", "UTC-02", 0).
+map_IannaTZ_MSTZ("Atlantic/South_Georgia", "UTC-02", 0).
+map_IannaTZ_MSTZ("Etc/GMT+2", "UTC-02", 0).
+map_IannaTZ_MSTZ("Atlantic/Azores", "Azores Standard Time", 1).
+map_IannaTZ_MSTZ("America/Scoresbysund", "Azores Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Azores", "Azores Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Cape_Verde", "Cape Verde Standard Time", 1).
+map_IannaTZ_MSTZ("Atlantic/Cape_Verde", "Cape Verde Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+1", "Cape Verde Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT", "UTC", 1).
+map_IannaTZ_MSTZ("America/Danmarkshavn", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/GMT", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/UTC", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/UCT", "UTC", 0).
+map_IannaTZ_MSTZ("UCT", "UTC", 0).
+map_IannaTZ_MSTZ("Africa/Casablanca", "Morocco Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/El_Aaiun", "Morocco Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Casablanca", "Morocco Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/London", "GMT Standard Time", 1).
+map_IannaTZ_MSTZ("Atlantic/Canary", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Faeroe", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/London", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Guernsey", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Dublin", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Isle_of_Man", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Jersey", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Lisbon", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Madeira", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Reykjavik", "Greenwich Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/Ouagadougou", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Abidjan", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Accra", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Banjul", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Conakry", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Bissau", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Reykjavik", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Monrovia", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Bamako", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Nouakchott", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/St_Helena", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Freetown", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Dakar", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Lome", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Berlin", "W. Europe Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Andorra", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Vienna", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Zurich", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Berlin", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Busingen", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Gibraltar", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Rome", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Vaduz", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Luxembourg", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Monaco", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Malta", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Amsterdam", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Oslo", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Stockholm", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Arctic/Longyearbyen", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/San_Marino", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Vatican", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("MET", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Budapest", "Central Europe Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Tirane", "Central Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Prague", "Central Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Budapest", "Central Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Podgorica", "Central Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Belgrade", "Central Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Ljubljana", "Central Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Bratislava", "Central Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Paris", "Romance Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Brussels", "Romance Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Copenhagen", "Romance Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Madrid", "Romance Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Ceuta", "Romance Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Paris", "Romance Standard Time", 0).
+map_IannaTZ_MSTZ("CET", "Romance Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Warsaw", "Central European Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Sarajevo", "Central European Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Zagreb", "Central European Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Skopje", "Central European Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Warsaw", "Central European Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Lagos", "W. Central Africa Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/Luanda", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Porto-Novo", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Kinshasa", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Bangui", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Brazzaville", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Douala", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Algiers", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Libreville", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Malabo", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Niamey", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Lagos", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Sao_Tome", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Ndjamena", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Tunis", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-1", "W. Central Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Amman", "Jordan Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Amman", "Jordan Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Bucharest", "GTB Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Famagusta", "GTB Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Nicosia", "GTB Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Athens", "GTB Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Bucharest", "GTB Standard Time", 0).
+map_IannaTZ_MSTZ("EET", "GTB Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Beirut", "Middle East Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Beirut", "Middle East Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Cairo", "Egypt Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/Cairo", "Egypt Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Chisinau", "E. Europe Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Chisinau", "E. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Damascus", "Syria Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Damascus", "Syria Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Hebron", "West Bank Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Hebron", "West Bank Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Gaza", "West Bank Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Johannesburg", "South Africa Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/Bujumbura", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Gaborone", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Lubumbashi", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Maseru", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Blantyre", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Maputo", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Kigali", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Mbabane", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Johannesburg", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Lusaka", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Harare", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-2", "South Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Kiev", "FLE Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Kyiv", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Mariehamn", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Sofia", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Tallinn", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Helsinki", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Vilnius", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Riga", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Kiev", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Uzhgorod", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Zaporozhye", "FLE Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Jerusalem", "Israel Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Jerusalem", "Israel Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Kaliningrad", "Kaliningrad Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Kaliningrad", "Kaliningrad Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Khartoum", "Sudan Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/Khartoum", "Sudan Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Tripoli", "Libya Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/Tripoli", "Libya Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Windhoek", "Namibia Standard Time", 1).
+map_IannaTZ_MSTZ("Africa/Windhoek", "Namibia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Baghdad", "Arabic Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Baghdad", "Arabic Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Istanbul", "Turkey Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Istanbul", "Turkey Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Riyadh", "Arab Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Bahrain", "Arab Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kuwait", "Arab Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Qatar", "Arab Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Riyadh", "Arab Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Aden", "Arab Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Minsk", "Belarus Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Minsk", "Belarus Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Moscow", "Russian Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Moscow", "Russian Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Kirov", "Russian Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Volgograd", "Russian Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Simferopol", "Russian Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Nairobi", "E. Africa Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Syowa", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Djibouti", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Asmera", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Addis_Ababa", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Nairobi", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Comoro", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Antananarivo", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Mogadishu", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Juba", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Dar_es_Salaam", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Kampala", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Mayotte", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-3", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tehran", "Iran Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Tehran", "Iran Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Dubai", "Arabian Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Dubai", "Arabian Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Muscat", "Arabian Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-4", "Arabian Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Astrakhan", "Astrakhan Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Astrakhan", "Astrakhan Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Ulyanovsk", "Astrakhan Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Baku", "Azerbaijan Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Baku", "Azerbaijan Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Samara", "Russia Time Zone 3", 1).
+map_IannaTZ_MSTZ("Europe/Samara", "Russia Time Zone 3", 0).
+map_IannaTZ_MSTZ("Indian/Mauritius", "Mauritius Standard Time", 1).
+map_IannaTZ_MSTZ("Indian/Mauritius", "Mauritius Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Reunion", "Mauritius Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Mahe", "Mauritius Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Saratov", "Saratov Standard Time", 1).
+map_IannaTZ_MSTZ("Europe/Saratov", "Saratov Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tbilisi", "Georgian Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Tbilisi", "Georgian Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Yerevan", "Caucasus Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Yerevan", "Caucasus Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kabul", "Afghanistan Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Kabul", "Afghanistan Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tashkent", "West Asia Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Mawson", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Oral", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Aqtau", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Aqtobe", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Atyrau", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Maldives", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Kerguelen", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Dushanbe", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Ashgabat", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tashkent", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Samarkand", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-5", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Yekaterinburg", "Ekaterinburg Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Yekaterinburg", "Ekaterinburg Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Karachi", "Pakistan Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Karachi", "Pakistan Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Calcutta", "India Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Calcutta", "India Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Colombo", "Sri Lanka Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Colombo", "Sri Lanka Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Katmandu", "Nepal Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Katmandu", "Nepal Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Almaty", "Central Asia Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Vostok", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Urumqi", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Chagos", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Bishkek", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Almaty", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Qyzylorda", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Qostanay", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-6", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Dhaka", "Bangladesh Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Dhaka", "Bangladesh Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Thimphu", "Bangladesh Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Omsk", "Omsk Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Omsk", "Omsk Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Rangoon", "Myanmar Standard Time", 1).
+map_IannaTZ_MSTZ("Indian/Cocos", "Myanmar Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Rangoon", "Myanmar Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Bangkok", "SE Asia Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Davis", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Indian/Christmas", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Jakarta", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Pontianak", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Phnom_Penh", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Vientiane", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Bangkok", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Saigon", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-7", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Barnaul", "Altai Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Barnaul", "Altai Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Hovd", "W. Mongolia Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Hovd", "W. Mongolia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Krasnoyarsk", "North Asia Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Krasnoyarsk", "North Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Novokuznetsk", "North Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Novosibirsk", "N. Central Asia Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Novosibirsk", "N. Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tomsk", "Tomsk Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Tomsk", "Tomsk Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Shanghai", "China Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Shanghai", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Hong_Kong", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Macau", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Irkutsk", "North Asia East Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Irkutsk", "North Asia East Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Singapore", "Singapore Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Brunei", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Makassar", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kuala_Lumpur", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kuching", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Manila", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Singapore", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-8", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Perth", "W. Australia Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Casey", "W. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Perth", "W. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Taipei", "Taipei Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Taipei", "Taipei Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Ulaanbaatar", "Ulaanbaatar Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Ulaanbaatar", "Ulaanbaatar Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Choibalsan", "Ulaanbaatar Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Eucla", "Aus Central W. Standard Time", 1).
+map_IannaTZ_MSTZ("Australia/Eucla", "Aus Central W. Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Chita", "Transbaikal Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Chita", "Transbaikal Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tokyo", "Tokyo Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Jayapura", "Tokyo Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tokyo", "Tokyo Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Palau", "Tokyo Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Dili", "Tokyo Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-9", "Tokyo Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Pyongyang", "North Korea Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Pyongyang", "North Korea Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Seoul", "Korea Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Seoul", "Korea Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Yakutsk", "Yakutsk Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Yakutsk", "Yakutsk Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Khandyga", "Yakutsk Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Adelaide", "Cen. Australia Standard Time", 1).
+map_IannaTZ_MSTZ("Australia/Adelaide", "Cen. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Broken_Hill", "Cen. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Darwin", "AUS Central Standard Time", 1).
+map_IannaTZ_MSTZ("Australia/Darwin", "AUS Central Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Brisbane", "E. Australia Standard Time", 1).
+map_IannaTZ_MSTZ("Australia/Brisbane", "E. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Lindeman", "E. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Sydney", "AUS Eastern Standard Time", 1).
+map_IannaTZ_MSTZ("Australia/Sydney", "AUS Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Melbourne", "AUS Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Port_Moresby", "West Pacific Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/DumontDUrville", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Truk", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Guam", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Saipan", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Port_Moresby", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-10", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Hobart", "Tasmania Standard Time", 1).
+map_IannaTZ_MSTZ("Australia/Hobart", "Tasmania Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Currie", "Tasmania Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Vladivostok", "Vladivostok Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Vladivostok", "Vladivostok Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Ust-Nera", "Vladivostok Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Lord_Howe", "Lord Howe Standard Time", 1).
+map_IannaTZ_MSTZ("Australia/Lord_Howe", "Lord Howe Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Bougainville", "Bougainville Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Bougainville", "Bougainville Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Srednekolymsk", "Russia Time Zone 10", 1).
+map_IannaTZ_MSTZ("Asia/Srednekolymsk", "Russia Time Zone 10", 0).
+map_IannaTZ_MSTZ("Asia/Magadan", "Magadan Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Magadan", "Magadan Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Norfolk", "Norfolk Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Norfolk", "Norfolk Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Sakhalin", "Sakhalin Standard Time", 1).
+map_IannaTZ_MSTZ("Asia/Sakhalin", "Sakhalin Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Guadalcanal", "Central Pacific Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/Macquarie", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Ponape", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Kosrae", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Noumea", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Guadalcanal", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Efate", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-11", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kamchatka", "Russia Time Zone 11", 1).
+map_IannaTZ_MSTZ("Asia/Kamchatka", "Russia Time Zone 11", 0).
+map_IannaTZ_MSTZ("Asia/Anadyr", "Russia Time Zone 11", 0).
+map_IannaTZ_MSTZ("Pacific/Auckland", "New Zealand Standard Time", 1).
+map_IannaTZ_MSTZ("Antarctica/McMurdo", "New Zealand Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Auckland", "New Zealand Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-12", "UTC+12", 1).
+map_IannaTZ_MSTZ("Pacific/Tarawa", "UTC+12", 0).
+map_IannaTZ_MSTZ("Pacific/Majuro", "UTC+12", 0).
+map_IannaTZ_MSTZ("Pacific/Kwajalein", "UTC+12", 0).
+map_IannaTZ_MSTZ("Pacific/Nauru", "UTC+12", 0).
+map_IannaTZ_MSTZ("Pacific/Funafuti", "UTC+12", 0).
+map_IannaTZ_MSTZ("Pacific/Wake", "UTC+12", 0).
+map_IannaTZ_MSTZ("Pacific/Wallis", "UTC+12", 0).
+map_IannaTZ_MSTZ("Etc/GMT-12", "UTC+12", 0).
+map_IannaTZ_MSTZ("Pacific/Fiji", "Fiji Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Fiji", "Fiji Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Chatham", "Chatham Islands Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Chatham", "Chatham Islands Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-13", "UTC+13", 1).
+map_IannaTZ_MSTZ("Pacific/Enderbury", "UTC+13", 0).
+map_IannaTZ_MSTZ("Pacific/Fakaofo", "UTC+13", 0).
+map_IannaTZ_MSTZ("Etc/GMT-13", "UTC+13", 0).
+map_IannaTZ_MSTZ("Pacific/Tongatapu", "Tonga Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Tongatapu", "Tonga Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Apia", "Samoa Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Apia", "Samoa Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Kiritimati", "Line Islands Standard Time", 1).
+map_IannaTZ_MSTZ("Pacific/Kiritimati", "Line Islands Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT-14", "Line Islands Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Asmara", "E. Africa Standard Time", 0).
+map_IannaTZ_MSTZ("Africa/Timbuktu", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Buenos_Aires", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Catamarca", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/ComodRivadavia", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Cordoba", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Jujuy", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Argentina/Mendoza", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Atikokan", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Atka", "Aleutian Standard Time", 0).
+map_IannaTZ_MSTZ("America/Ensenada", "Pacific Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("America/Indiana/Indianapolis", "US Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Kentucky/Louisville", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("America/Knox_IN", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("America/Porto_Acre", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("America/Rosario", "Argentina Standard Time", 0).
+map_IannaTZ_MSTZ("America/Shiprock", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Ciudad_Juarez", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("America/Virgin", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("Antarctica/South_Pole", "New Zealand Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Ashkhabad", "West Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Chongqing", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Chungking", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Dacca", "Bangladesh Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Harbin", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Ho_Chi_Minh", "SE Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Istanbul", "Turkey Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kashgar", "Central Asia Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kathmandu", "Nepal Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Kolkata", "India Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Macao", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Tel_Aviv", "Israel Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Thimbu", "Bangladesh Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Ujung_Pandang", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Ulan_Bator", "Ulaanbaatar Standard Time", 0).
+map_IannaTZ_MSTZ("Asia/Yangon", "Myanmar Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Faroe", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Atlantic/Jan_Mayen", "W. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/ACT", "AUS Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Canberra", "AUS Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/LHI", "Lord Howe Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/NSW", "AUS Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/North", "AUS Central Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Queensland", "E. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/South", "Cen. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Tasmania", "Tasmania Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Victoria", "AUS Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/West", "W. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Australia/Yancowinna", "Cen. Australia Standard Time", 0).
+map_IannaTZ_MSTZ("Brazil/Acre", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Brazil/DeNoronha", "UTC-02", 0).
+map_IannaTZ_MSTZ("Brazil/East", "E. South America Standard Time", 0).
+map_IannaTZ_MSTZ("Brazil/West", "SA Western Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Atlantic", "Atlantic Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Central", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/East-Saskatchewan", "Canada Central Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Eastern", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Mountain", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Newfoundland", "Newfoundland Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Pacific", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Saskatchewan", "Canada Central Standard Time", 0).
+map_IannaTZ_MSTZ("Canada/Yukon", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Chile/Continental", "Pacific SA Standard Time", 0).
+map_IannaTZ_MSTZ("Chile/EasterIsland", "Easter Island Standard Time", 0).
+map_IannaTZ_MSTZ("Cuba", "Cuba Standard Time", 0).
+map_IannaTZ_MSTZ("Egypt", "Egypt Standard Time", 0).
+map_IannaTZ_MSTZ("Eire", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Etc/GMT+0", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/GMT-0", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/GMT0", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/Greenwich", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/Universal", "UTC", 0).
+map_IannaTZ_MSTZ("Etc/Zulu", "UTC", 0).
+map_IannaTZ_MSTZ("Europe/Belfast", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Nicosia", "GTB Standard Time", 0).
+map_IannaTZ_MSTZ("Europe/Tiraspol", "E. Europe Standard Time", 0).
+map_IannaTZ_MSTZ("GB", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("GB-Eire", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("GMT", "UTC", 0).
+map_IannaTZ_MSTZ("GMT+0", "UTC", 0).
+map_IannaTZ_MSTZ("GMT-0", "UTC", 0).
+map_IannaTZ_MSTZ("GMT0", "UTC", 0).
+map_IannaTZ_MSTZ("Greenwich", "UTC", 0).
+map_IannaTZ_MSTZ("Hongkong", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Iceland", "Greenwich Standard Time", 0).
+map_IannaTZ_MSTZ("Iran", "Iran Standard Time", 0).
+map_IannaTZ_MSTZ("Israel", "Israel Standard Time", 0).
+map_IannaTZ_MSTZ("Jamaica", "SA Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Japan", "Tokyo Standard Time", 0).
+map_IannaTZ_MSTZ("Kwajalein", "UTC+12", 0).
+map_IannaTZ_MSTZ("Libya", "Libya Standard Time", 0).
+map_IannaTZ_MSTZ("Mexico/BajaNorte", "Pacific Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("Mexico/BajaSur", "Mountain Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("Mexico/General", "Central Standard Time (Mexico)", 0).
+map_IannaTZ_MSTZ("NZ", "New Zealand Standard Time", 0).
+map_IannaTZ_MSTZ("NZ-CHAT", "Chatham Islands Standard Time", 0).
+map_IannaTZ_MSTZ("Navajo", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("PRC", "China Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Chuuk", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Pohnpei", "Central Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Pacific/Samoa", "UTC-11", 0).
+map_IannaTZ_MSTZ("Pacific/Yap", "West Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("Poland", "Central European Standard Time", 0).
+map_IannaTZ_MSTZ("Portugal", "GMT Standard Time", 0).
+map_IannaTZ_MSTZ("ROC", "Taipei Standard Time", 0).
+map_IannaTZ_MSTZ("ROK", "Korea Standard Time", 0).
+map_IannaTZ_MSTZ("Singapore", "Singapore Standard Time", 0).
+map_IannaTZ_MSTZ("Turkey", "Turkey Standard Time", 0).
+map_IannaTZ_MSTZ("US/Alaska", "Alaskan Standard Time", 0).
+map_IannaTZ_MSTZ("US/Aleutian", "Aleutian Standard Time", 0).
+map_IannaTZ_MSTZ("US/Arizona", "US Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("US/Central", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("US/East-Indiana", "US Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("US/Eastern", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("US/Hawaii", "Hawaiian Standard Time", 0).
+map_IannaTZ_MSTZ("US/Indiana-Starke", "Central Standard Time", 0).
+map_IannaTZ_MSTZ("US/Michigan", "Eastern Standard Time", 0).
+map_IannaTZ_MSTZ("US/Mountain", "Mountain Standard Time", 0).
+map_IannaTZ_MSTZ("US/Pacific", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("US/Pacific-New", "Pacific Standard Time", 0).
+map_IannaTZ_MSTZ("US/Samoa", "UTC-11", 0).
+map_IannaTZ_MSTZ("UTC", "UTC", 0).
+map_IannaTZ_MSTZ("Universal", "UTC", 0).
+map_IannaTZ_MSTZ("W-SU", "Russian Standard Time", 0).
+map_IannaTZ_MSTZ("WET", "UTC", 0).
+map_IannaTZ_MSTZ("Zulu", "UTC", 0).
+

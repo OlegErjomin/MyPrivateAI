@@ -1,0 +1,23 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\UserLastAccess\userlastaccess.ph"
+
+% privately used packages
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\setM_redBlack_cas\setM_redBlack_cas.ph"
+#include @"pfc\core.ph"
+#include @"pfc\guid\guid.ph"
+#include @"pfc\multiThread\multiThread.ph"
+#include @"pfc\time\time.ph"
+#include @"pfc\windowsApi\exe_api\exe_api.ph"
+#include @"pfc\windowsApi\multiThread_api\multiThread_api.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\Security\userTokenStore\userTokenStore.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Security\UserLastAccess\userLastAccess.pro"
+

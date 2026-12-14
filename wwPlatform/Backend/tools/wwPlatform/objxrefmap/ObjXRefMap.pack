@@ -1,0 +1,30 @@
+﻿% own pack
+#include @"tools\wwPlatform\objxrefmap\ObjXRefMap.ph"
+
+% privately used packages
+#include @"pfc\multiThread\thread\thread.ph"
+#include @"pfc\multiThread\criticalSection\criticalSection.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"pfc\collection\M\varM\varm.ph"
+#include @"pfc\core.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\math\math.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\windowsApi\exe_api\exe_api.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+#include @"tools\wwPlatform\webWorkspace\webworkspace.ph"
+
+% private interfaces
+
+% private classes
+#include @"tools\wwPlatform\db_definition\Prog\ww_dataModelConstants.cl"
+
+% implementations
+#include @"tools\wwPlatform\objxrefmap\ObjXRefMap.pro"
+#include @"tools\wwPlatform\objxrefmap\ObjXRefMapWebService.pro"
+

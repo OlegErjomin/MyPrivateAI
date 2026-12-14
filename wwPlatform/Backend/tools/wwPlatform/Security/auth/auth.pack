@@ -1,0 +1,31 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\auth\auth.ph"
+
+% privately used packages
+#include @"pfc\async\async.ph"
+#include @"tools\wwPlatform\tableDispatcher\tableDispatcher.ph"
+#include @"tools\wwPlatform\HttpUtility\HttpUtility.ph"
+#include @"pfc\list\list.ph"
+#include @"tools\wwPlatform\webUtility\webUtility.ph"
+#include @"pfc\fileSystem\fileSystem.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\core.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\odbc\Odbc.ph"
+#include @"pfc\web\http\http.ph"
+#include @"pfc\web\json\json.ph"
+#include @"tools\wwPlatform\appsettings\appsettings.ph"
+#include @"tools\wwPlatform\common\common.ph"
+#include @"tools\wwPlatform\Security\userStore\userStore.ph"
+#include @"tools\wwPlatform\Security\sessionStore\sessionStore.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"tools\wwPlatform\webWorkspace\webworkspace.ph"
+
+% private interfaces
+#include @"tools\wwPlatform\Security\userStore\user.i"
+#include @"tools\wwPlatform\Security\userStore\userStore.i"
+
+% private classes
+% implementations
+#include @"tools\wwPlatform\Security\auth\authTokenProperties.pro"
+#include @"tools\wwPlatform\Security\auth\authWebService.pro"

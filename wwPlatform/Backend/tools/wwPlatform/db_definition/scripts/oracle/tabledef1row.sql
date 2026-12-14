@@ -1,0 +1,41 @@
+﻿-- unknown version
+insert into wwAppPermissions values (0,0);
+insert into wwAppSettings values ('x','x','x');
+insert into wwDBTableCounters values ('x',0);
+insert into wwDataPermissions values (0,'x',0);
+insert into wwDataPermissionsDef values (0,0,'x','x',0,'x',0);
+insert into wwDataSources values (0,'x','x','x',0,0);
+insert into wwDirPermissions values (0,0,0,0);
+insert into wwDirPermissionsDef values (0,'x');
+insert into wwDirTree values (0,'x',0,0);
+insert into wwEntityModel values (0,'x',sysdate,0);
+insert into wwEntityModelDiagram values (0,'x','x');
+insert into wwExport values (0,'x','x',sysdate);
+insert into wwImages values (0,'x','x','x','F0');
+insert into wwNewDevices values (0,0,'x',sysdate,'x','x',0);
+insert into wwResource values ('x',0,'x',sysdate,'x','F0','F0');
+insert into wwRoles values (0,'x',0);
+insert into wwSQLTests values (0,0,'x','x');
+insert into wwSQLTestsParmValues values (0,0,'x');
+insert into wwSessionStore values (0,0,0,'x','x','x','x','x','x',sysdate,sysdate,sysdate,sysdate,sysdate);
+insert into wwStatAQL values (0,'x','x');
+insert into wwStatErrors values (0,0,'x');
+insert into wwStatParams values (0,'x','x');
+insert into wwStatSQL values (0,'x','x');
+insert into wwStateStorage values (0,'x',sysdate);
+insert into wwStatistics values (0,0,0,0,0,0,0,0,sysdate,0,0);
+insert into wwTheme values (0,'x','x',sysdate,0);
+insert into wwUserGroupMembers values (0,0);
+insert into wwUserGroups values (0,0,'x','x');
+insert into wwUserTokenStore values ('x',sysdate,0);
+insert into wwUsers values (0,'x','x','x','x',0,0,sysdate,sysdate,sysdate,sysdate,0,sysdate,'x',sysdate,'x',0);
+insert into wwVersion values ('x',0);
+insert into wwWSUsage values (0,0,sysdate);
+insert into wwWidgetTemplates values (0,0,'x','x',0);
+insert into wwWorkSpaceFavorites values (0,0,'x');
+insert into wwWorkSpaceHomeDir values (0,0);
+insert into wwWorkSpaceRecent values (0,0,sysdate);
+insert into wwWorkspaces values (0,0,'x','x',0,sysdate,sysdate,0,'x');
+
+commit;
+exit

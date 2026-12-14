@@ -1,0 +1,8 @@
+﻿#include @"tools\wwPlatform\mustache\mustache.ph"
+
+% privately used packages
+#include @"pfc\log\Log.ph"
+#include @"tools\wwPlatform\serviceException\serviceException.ph"
+#include @"pfc\string\string.ph"
+% implementations
+#include @"tools\wwPlatform\mustache\mustache.pro"

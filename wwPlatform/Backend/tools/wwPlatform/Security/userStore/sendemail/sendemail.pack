@@ -1,0 +1,12 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\userStore\sendemail\sendemail.ph"
+
+% privately used packages
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Security\userStore\sendemail\sendemail.pro"
+

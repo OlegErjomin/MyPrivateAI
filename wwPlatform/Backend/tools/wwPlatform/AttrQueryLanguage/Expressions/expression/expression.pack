@@ -1,0 +1,18 @@
+﻿% own pack
+#include @"tools\wwPlatform\Expressions\expression\expression.ph"
+
+% privately used packages
+#include @"pfc\list\list.ph"
+#include @"pfc\collection\M\varM\varM.ph"
+#include @"pfc\core.ph"
+#include @"pfc\presenter\presenter.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\syntax\ppStream\ppStream.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Expressions\expression\expression.pro"
+

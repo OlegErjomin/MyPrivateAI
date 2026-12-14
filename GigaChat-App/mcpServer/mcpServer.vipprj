@@ -57,6 +57,7 @@
     <item-map filename="$(ProDir)pfc\console\console.pack" />
     <item-map filename="$(ProDir)pfc\core.pack" />
     <item-map filename="$(ProDir)pfc\cryptography\cryptography.pack" />
+    <item-map filename="$(ProDir)pfc\environment\environment.pack" />
     <item-map filename="$(ProDir)pfc\event\event.pack" />
     <item-map filename="$(ProDir)pfc\event\eventSupport\eventSupport.pack" />
     <item-map filename="$(ProDir)pfc\exception\exception.pack" />
@@ -117,6 +118,7 @@
     <item-map filename="$(ProDir)pfc\windowsApi\com_api\standardInterfaces\standardInterfaces.pack" />
     <item-map filename="$(ProDir)pfc\windowsApi\console_api\console_api.pack" />
     <item-map filename="$(ProDir)pfc\windowsApi\crypt_api\crypt_api.pack" />
+    <item-map filename="$(ProDir)pfc\windowsApi\environment_api\environment_api.pack" />
     <item-map filename="$(ProDir)pfc\windowsApi\exe_api\exe_api.pack" />
     <item-map filename="$(ProDir)pfc\windowsApi\fileSystem_api\fileSystem_api.pack" />
     <item-map filename="$(ProDir)pfc\windowsApi\gui_api\gui_api.pack" />

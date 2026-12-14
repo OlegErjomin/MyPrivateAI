@@ -1,0 +1,22 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\oAuth\oAuth.ph"
+
+% privately used packages
+#include @"pfc\core.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\web\json\json.ph"
+#include @"pfc\windowsApi\com_api\comDomains\comDomains.ph"
+#include @"pfc\windowsApi\msXML_api\msXML_HTTP_api\msxml_HTTP_api.ph"
+
+% private interfaces
+
+% private classes
+
+% implementations
+#include @"tools\wwPlatform\Security\oAuth\authFacebook.pro"
+#include @"tools\wwPlatform\Security\oAuth\authGoogle.pro"
+#include @"tools\wwPlatform\Security\oAuth\authOpenID.pro"
+#include @"tools\wwPlatform\Security\oAuth\oAuth.pro"
+#include @"tools\wwPlatform\Security\oAuth\userProfile.pro"
+

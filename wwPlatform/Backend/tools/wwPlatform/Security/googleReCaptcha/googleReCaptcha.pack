@@ -1,0 +1,8 @@
+﻿#include @"tools\wwPlatform\Security\googleReCaptcha\googleReCaptcha.ph"
+
+% privately used packages
+#include @"pfc\web\json\json.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\windowsApi\msXML_api\msXML_HTTP_api\msxml_HTTP_api.ph"
+% implementations
+#include @"tools\wwPlatform\Security\googleReCaptcha\googleReCaptcha.pro"

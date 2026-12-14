@@ -1,0 +1,24 @@
+﻿% own pack
+#include @"tools\wwPlatform\Security\samlAuth\samlAuth.ph"
+
+% privately used packages
+#include @"tools\wwPlatform\webUtility\webUtility.ph"
+#include @"pfc\collection\M\mapM_redBlack_cas\mapM_redBlack_cas.ph"
+#include @"pfc\collection\collection.ph"
+#include @"pfc\collection\M\mapM_redBlack\mapM_redBlack.ph"
+#include @"pfc\core.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\log\Log.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\time\time.ph"
+#include @"pfc\web\http\http.ph"
+#include @"tools\wwPlatform\appsettings\appsettings.ph"
+#include @"tools\wwPlatform\dbmanagement\dbmanagement.ph"
+#include @"tools\wwPlatform\Security\auth\auth.ph"
+#include @"tools\wwPlatform\Security\sessionStore\sessionStore.ph"
+
+% private interfaces
+% private classes
+% implementations
+#include @"tools\wwPlatform\Security\samlAuth\samlAuth.pro"
