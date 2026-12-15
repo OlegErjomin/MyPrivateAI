@@ -123,17 +123,25 @@ clauses
             Text = string::format("MCP tool error (%): %",
                 Err:get_integer("code"), Err:get_string("message")),
             IsError = true
+        elseif a(Content) = Resp:get("content"), "" <> string::concatWithDelimiter(textParts(Content), "\n") then
+            % Priority 2: content with text parts, also when the tool reports isError:
+            % its text says what went wrong, so the model can react on it
+            Text = string::concatWithDelimiter(textParts(Content), "\n"),
+            if some(t()) = Resp:get_optional("isError") then
+                IsError = true
+            else
+                IsError = false
+            end if
         elseif some(t()) = Resp:get_optional("isError") then
-            % Priority 2: isError flag
+            % Priority 3: isError flag without a text to show
             Text = "Tool returned isError flag without content",
             IsError = true
-        elseif a(Content) = Resp:get("content") then
-            % Priority 3: content with text parts
-            Text = string::concatWithDelimiter(textParts(Content), "\n"),
-            % If no text fields in content, report data issue
-            if 0 = string::length(Text) then IsError = true else IsError = false end if
+        elseif a(_) = Resp:get("content") then
+            % Priority 4: content without text fields, report data issue
+            Text = "",
+            IsError = true
         else
-            % Priority 4: empty result (tool returned successfully but no data)
+            % Priority 5: empty result (tool returned successfully but no data)
             Text = "Tool called successfully but returned empty result",
             IsError = false
         end if.

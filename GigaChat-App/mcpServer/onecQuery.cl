@@ -11,6 +11,11 @@ domains
 
 predicates
     execute : (string QueryText, jsonObject Parameters, integer MaxRows) -> outcome Outcome.
-    % connects through V83.COMConnector, runs the query and converts the result to JSON
+    % runs the query over the cached connection (see onecConnection::connect) and converts the result to JSON
+
+predicates
+    callMethod : (comDispInterface Object, string Method, comDomains::variant* Args) -> comDomains::variant Result.
+    objectOf : (comDomains::variant Value) -> comDispInterface Object.
+    % COM helpers, also used by onecConnection
 
 end class onecQuery

@@ -26,9 +26,12 @@ clauses
             % mcpGetClient starts the server and performs the MCP handshake (initialize) itself
             MCP = GigaChat:mcpGetClient(),
             try
+                % optional "onec" section of the configuration: the connection lives as long as the MCP server process
+                connectOnec(MCP, Config),
                 Agent =
                     gigaChatAgent::new(GigaChat, MCP,
                         "Ты квалифицированный пользователь 1С. Используй MCP сервер для выполнения запросов к информационной базе, и другие инструменты когда это нужно."),
+                Agent:diagnostic := diagnosticEnabled(Config),
                 conversationLoop(Agent)
             finally
                 % always stop the MCP server process, even if the loop ends with an exception
@@ -47,6 +50,50 @@ clauses
             console::writef("Can't read configuration file %", config),
             ConfigObj = json::n
         end try.
+
+class predicates
+    diagnosticEnabled : (jsonValue Config) -> boolean Enabled.
+clauses
+    diagnosticEnabled(Config) = Enabled :-
+        if o(ConfigObj) = Config, some(true) = ConfigObj:get_boolean_optional("diagnostic") then
+            Enabled = true
+        else
+            Enabled = false
+        end if.
+
+% Connects the MCP server to the 1C infobase when the configuration has an "onec" section
+% with a connection string and a user. The server keeps the connection until it is stopped below.
+% A failure is reported and the session goes on: onec_query then answers with an error.
+class predicates
+    connectOnec : (mcpClient Mcp, jsonValue Config).
+    onecArguments : (jsonObject Onec) -> optional{jsonObject} Arguments.
+clauses
+    connectOnec(Mcp, Config) :-
+        if o(ConfigObj) = Config, some(o(Onec)) = ConfigObj:get_optional("onec"), some(Arguments) = onecArguments(Onec) then
+            try
+                % said before the call: a 1C server that does not answer holds this line for a long time
+                console::writef("1C: connecting to the infobase as user %...\n", Arguments:get_string("usr")),
+                Text = Mcp:callTool("onec_connect", Arguments, _IsError),
+                console::writef("1C: %\n", Text)
+            catch TraceId do
+                % callTool raises when the server rejects the call itself (e.g. the tool is unknown)
+                console::writef("1C: %\n", exceptionDump::dumpToString(TraceId))
+            end try
+        end if.
+
+clauses
+    onecArguments(Onec) = Arguments :-
+        ConnectionString = Onec:get_string_default("connectionString"),
+        Usr = Onec:get_string_default("usr"),
+        if "" = ConnectionString orelse "" = Usr then
+            Arguments = none % the section is there, but there is nothing to connect with
+        else
+            Args = jsonObject::new(),
+            Args:set_string("connection_string", ConnectionString),
+            Args:set_string("usr", Usr),
+            Args:set_string("pwd", Onec:get_string_default("pwd")),
+            Arguments = some(Args)
+        end if.
 
 class predicates
     conversationLoop : (gigaChatAgent Agent).

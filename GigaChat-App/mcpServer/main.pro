@@ -20,7 +20,12 @@ clauses
             % place your own code here
             _Result = exe_native::coInitializeEx(null, 0),
             initApi(),
-            runStdio(),
+            try
+                runStdio()
+            finally
+                % stdin is closed, the client is gone: release the 1C connection and stop its thread
+                onecConnection::shutdown()
+            end try,
             exe_native::coUninitialize()
         end if.
 

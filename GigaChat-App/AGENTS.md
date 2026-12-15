@@ -14,8 +14,9 @@ C:\Git\wwPlatform\Backend\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.e
 cd ..\mcpServer
 C:\Git\wwPlatform\Backend\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.exe mcpServer.vipprj /build
 ```
-- Output goes to `<project>\exe` (Win32) or `<project>\exe64` (x64). Without `/platform` vipBuilder uses the platform recorded in the project's `.env` (`<setting-map platform="...">`): `gigaAgent` is Win32 → `exe\gigaAgent.exe`, `mcpServer` is x64 → `exe64\mcpServer.exe`. Pass `/platform x64` or `/platform Win32` to build the other one on purpose. `gigaAgent\exe64\gigaAgent.exe` is an older x64 build.
+- Output goes to `<project>\exe` (Win32) or `<project>\exe64` (x64). `vipBuilder /build` without `/platform` builds both targets, Win32 first and then x64, and creates or updates the project's `.env`. `gigaAgent` is used as Win32 → `exe\gigaAgent.exe`, `mcpServer` as x64 → `exe64\mcpServer.exe`; pass `/platform x64` or `/platform Win32` to build one of them only. In Git Bash set `MSYS_NO_PATHCONV=1`, otherwise `/build` is rewritten into a path.
 - `gigaAgent.exe` reads `config.json` from the working directory (`-config <path>` overrides). A copy therefore sits in `gigaAgent\exe\`; editing `GigaChat-App\config.json` does not reach it. `gigaChat.mcpServer` is the server's full command line; the server inherits the agent's working directory.
+- `config.json` also has two top-level keys: `diagnostic` (`true`: the agent logs every tool call and result to stderr, passwords masked) and the optional `onec` object `connectionString`/`usr`/`pwd` (the agent calls `onec_connect` with it at session start when `connectionString` and `usr` are not empty). The tracked `GigaChat-App\config.json` carries them as an empty template.
 - `mcp.json` is not read by any code here; it is a server definition for external MCP clients. `init.json` is a sample `initialize` request for manual tests.
 - No test suite. Verify by building plus the smoke test below.
 
@@ -30,25 +31,28 @@ C:\Git\wwPlatform\Backend\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.e
 - stdout is the protocol channel. Diagnostics go through `mcpSession::log` (stderr) only.
 - Requests run serially: the loop blocks on `Future:getResult()`. Every request must produce exactly one response line; on an unhandled failure `main.pro` only logs to stderr and the client waits until its timeout.
 - Handlers are registered in `main.pro` (`initialize`, `server/discover`) and `mcpTools.pro` (`ping`, `tools/list`, `tools/call`; the two notifications are logged and ignored). Protocol version strings are hard-coded (`2024-11-05`).
-- Tools: `echo`, `get_time`, `onec_query`. A new tool needs a descriptor in `onToolsList` and a clause in `callTool`.
+- Tools: `echo`, `get_time`, `onec_connect`, `onec_query`. A new tool needs a descriptor in `onToolsList` and a clause in `callTool`.
 - Error levels: a tool-level failure (bad arguments, 1C error) is a normal result with `isError: true`, so the model sees it; an unknown tool raises a JSON-RPC error through `jsonRpcApiMap{mcpSession}::raise_callError`.
 - Smoke test from `GigaChat-App\` (the server exits on EOF):
 ```bash
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | mcpServer/exe64/mcpServer.exe
 ```
 
-## onec_query and COM
-- `onecQuery.pro` reads `onec.connection` from the process working directory: one UTF-8 line such as `Srvr="server";Ref="erp";Usr="mcp_reader";Pwd="secret";` or `File="C:\Bases\ERP";Usr=...;Pwd=...;`. Because the server inherits the agent's directory, the file goes where `gigaAgent.exe` is launched, normally `gigaAgent\exe\`.
-- It holds a 1C password and `.gitignore` does not cover it by name; it is ignored only inside the build directories (`exe*`, `obj*`). Do not create it in `GigaChat-App\` or `mcpServer\`, and never commit it.
-- The server is x64 and creates `V83.COMConnector` by CLSID; a 32-bit-only 1C install gives `REGDB_E_CLASSNOTREG`.
-- Create and use COM objects within one request; never keep them in class facts. Requests may run on different `async::submit` pool threads, which are initialized as COM STA, so `onec_query` opens a new connection per call. `console::runUtf8` already initializes COM as STA; the `coInitializeEx` in `main.pro` is redundant.
-- The result JSON is `{columns, rows, rowCount, totalRows, truncated}`, also returned as `structuredContent`. Rows: default 100, hard cap 1000. `&Name` parameters take string, number, boolean or array, or `{type, value}` for typed values; references come back as `{type, value, presentation}` so the model can pass them on.
-- `onecQuery::failed(Message, Details)`: `Message` is safe to show the model, `Details` (may name the server and user) goes to the log only.
+## onec tools and COM
+- `onec_connect` (`onecConnection.cl/.pro`) connects through `V83.COMConnector` and keeps the connection for the life of the server process. Arguments: `connection_string` (e.g. `Srvr="server";Ref="erp";` or `File="C:\Bases\ERP"`), `usr`, `pwd`. Each may be omitted or empty, which reuses the value from the previous `onec_connect` call of the same process. A successful call replaces the cached connection; a failed one leaves none cached.
+- `gigaAgent\main.pro` sends the `onec` section of `config.json` as one `onec_connect` call right after the handshake, so the credentials never pass through the model; `onec_query` answers "Not connected" until then. The connection ends with the session: the agent's `finally` calls `MCP:close()`, the server reads EOF and its `main.pro` calls `onecConnection::shutdown()` in a `finally`.
+- COM objects belong to the thread that created them, and requests run on different `async::submit` pool threads (COM STA). So `onecConnection` owns one dedicated STA thread (`thread::start(..., exe_api::ole)`): it creates the connection, runs every job of `onec_connect` and `onec_query` on it, and releases it. A request thread hands a closure over through a `waitableQueue` and waits on an `event`; `onecConnection::run(Job)` passes the cached `comDispInterface` to `Job`. Never touch a COM object on a request thread.
+- There is no timeout around 1C calls: a `Connect` that never returns blocks that request for good (the waiting thread only checks that the connection thread is still alive).
+- The server is x64 and creates `V83.COMConnector` by CLSID; a 32-bit-only 1C install gives `REGDB_E_CLASSNOTREG`. `console::runUtf8` already initializes COM as STA; the `coInitializeEx` in `main.pro` is redundant.
+- The result JSON of `onec_query` is `{columns, rows, rowCount, totalRows, truncated}`, also returned as `structuredContent`. Rows: default 100, hard cap 1000. `&Name` parameters take string, number, boolean or array, or `{type, value}` for typed values; references come back as `{type, value, presentation}` so the model can pass them on.
+- `onecQuery::failed(Message, Details)`: `Message` is safe to show the model, `Details` (may name the server and user) goes to the log only. `mcpClient::callTool` delivers `Message` to the model with `IsError` set; it used to replace the text of every `isError` result by a generic sentence.
 
 ## gigaAgent (Win32 client)
 - GigaChat is called with the legacy `functions` / `function_call` API, not `tools`. The MCP `inputSchema` is passed through as `parameters`.
 - A tool result goes back as a `role: "function"` message whose `content` is the JSON string `{"result": ...}`. The assistant message that carried `function_call` is re-sent verbatim (it may contain `functions_state_id`).
 - Tool errors are fed to the model as text (`Tool error: ...`) and never abort the run. Tool round-trips are capped at `maxSteps` = 8.
+- `gigaChatAgent::diagnostic` (default `false`, set by `main.pro` from `"diagnostic"` in `config.json`) switches the `tool call: ...` / `tool result: ...` lines on stderr; arguments named `pwd` or `password` are logged as `***`. The server's own log lines are not affected by the flag.
+- `main.pro` calls `onec_connect` at session start when the config has an `onec` section (see "onec tools and COM"), printing `1C: ...` with the outcome; a failed connection does not stop the session.
 - Conversation `history` persists across `run/1` calls; `reset()` clears it and has no caller.
 - The access token is cached for 25 minutes. An HTTP 401 triggers one re-authentication and retry (`chat` and `chatStream`); any other non-2xx status raises a user exception, which `main.pro` reports per question and then keeps the session alive.
 - `mcpClient:listTools` does not follow `nextCursor` pagination.
@@ -56,6 +60,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | mcp
 
 ## Secrets and git
 - `config.json` and `gigaAgent\test.ps1` are tracked and contain the OAuth `clientSecret` / `authorizationKey`. Do not print, copy or commit new credentials; these need rotation. Further copies of `config.json` sit in the git-ignored `gigaAgent\exe\` and `gigaAgent\exe64\`.
+- The 1C password belongs in `onec.pwd` of the git-ignored `gigaAgent\exe\config.json` only; the tracked `GigaChat-App\config.json` keeps the empty template.
 - `.gitignore` lives only here: `*.exe`, `*.obj`, `*.dll`, `*.scope`, `*.map`, `*.prjgrd`, `obj*`, `deb*`, `exe*`.
 
 ## Code conventions
@@ -63,4 +68,4 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | mcp
 - Network and pipe data is read as raw bytes (`string8`) and decoded once at the end (`string8::fromUtf8(utils::joinAll(...))`), so a multibyte UTF-8 character is never split. HTTP bodies must be `string8` bytes, not a UTF-16 `string`.
 
 ## Docs
-- `GIGACODE.md` (English overview): the output table is reversed and the tool list lacks `onec_query`. `ProjectReview.md` (Russian review): its "`MCP:close()` is skipped on exception" finding is fixed, `main.pro` uses `try ... finally`. Prefer the source, and update both when you touch the area.
+- `GIGACODE.md` (English overview) and `ProjectReview.md` (Russian review) were brought in line with the connection and diagnostic changes; the review's code snippets are simplified and its findings list is historical (for example "`MCP:close()` is skipped on exception" is fixed, `main.pro` uses `try ... finally`). Prefer the source, and update both when you touch the area.

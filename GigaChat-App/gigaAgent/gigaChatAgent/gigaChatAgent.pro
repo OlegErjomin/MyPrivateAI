@@ -9,6 +9,7 @@ facts
     systemPrompt : string := "".
     history : jsonValue* := []. % user/assistant text turns of earlier runs
     maxSteps : unsigned := 8.
+    diagnostic : boolean := false.
 
 clauses
     new(Giga, Mcp, SystemPrompt) :-
@@ -55,7 +56,7 @@ clauses
         if some(FC) = Msg:get_object_optional("function_call") then
             Name = FC:get_string("name"),
             Args = argumentsOf(FC),
-            log(string::format("tool call: % %", Name, json::asString(o(Args)))),
+            log(string::format("tool call: % %", Name, json::asString(o(loggedArgs(Args))))),
             ToolText = runTool(Name, Args),
             log(string::format("tool result: %", ToolText)),
             % the assistant message is sent back verbatim (it may carry functions_state_id)
@@ -232,11 +233,31 @@ clauses
         !.
     streamedArgs() = jsonObject::new().
 
-class predicates
+% Diagnostic output of the MCP communication, only when `diagnostic` is true.
+predicates
     log : (string Text).
 clauses
     log(Text) :-
-        stdio::errorStream:write(Text),
-        stdio::errorStream:nl().
+        if true = diagnostic then
+            stdio::errorStream:write(Text),
+            stdio::errorStream:nl()
+        end if.
+
+class predicates
+    loggedArgs : (jsonObject Args) -> jsonObject LoggedArgs.
+    % a copy of `Args` for the log: the tool itself must keep receiving the real values
+clauses
+    loggedArgs(Args) = LoggedArgs :-
+        LoggedArgs = Args:clone(false),
+        maskSecret(LoggedArgs, "pwd"),
+        maskSecret(LoggedArgs, "password").
+
+class predicates
+    maskSecret : (jsonObject Args, string Key).
+clauses
+    maskSecret(Args, Key) :-
+        if some(_) = Args:get_string_optional(Key) then
+            Args:set_string(Key, "***")
+        end if.
 
 end implement gigaChatAgent
