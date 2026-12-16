@@ -207,9 +207,10 @@ clauses
             Json:set_object("structuredContent", Data)
         end if.
     onecResult(Session, Tool, _TextOf, onecQuery::failed(Message, Details)) = textResult(Message, true) :-
-        % a wrong argument has no details; the details of a 1C failure may name the server and user: log only
+        % a wrong argument has no details and gets no log line; the details of a 1C failure
+        % may name the server and user: log file only
         if "" <> Details then
-            Session:log(string::format("% failed: %", Tool, Details))
+            Session:logDetails(string::format("% failed: %", Tool, Message), Details)
         end if.
 
 class predicates

@@ -14,6 +14,7 @@
     <item-map filename="$(ProDir)pfc\async\executionContext\executionContext.pack" />
     <item-map filename="$(ProDir)pfc\async\executionContext\executionContext_pool\executionContext_pool.pack" />
     <item-map filename="$(ProDir)pfc\async\future\future.pack" />
+    <item-map filename="$(ProDir)pfc\async\queueAsync\queueAsync.pack" />
     <item-map filename="$(ProDir)pfc\async\support\resumable\resumable.pack" />
     <item-map filename="$(ProDir)pfc\async\support\suspendingCore\suspendingCore.pack" />
     <item-map filename="$(ProDir)pfc\async\support\tp\tp.pack" />
@@ -65,6 +66,12 @@
     <item-map filename="$(ProDir)pfc\fileSystem\fileSystem.pack" />
     <item-map filename="$(ProDir)pfc\guid\guid.pack" />
     <item-map filename="$(ProDir)pfc\list\list.pack" />
+    <item-map filename="$(ProDir)pfc\log\appender\fileAppender\fileAppender.pack" />
+    <item-map filename="$(ProDir)pfc\log\appender\logAppenderSupport\logAppenderSupport.pack" />
+    <item-map filename="$(ProDir)pfc\log\log.pack" />
+    <item-map filename="$(ProDir)pfc\log\support\asynchLog\asynchLog.pack" />
+    <item-map filename="$(ProDir)pfc\log\support\filter\filter.pack" />
+    <item-map filename="$(ProDir)pfc\log\support\formatter\formatter.pack" />
     <item-map filename="$(ProDir)pfc\math\math.pack" />
     <item-map filename="$(ProDir)pfc\math\random\random.pack" />
     <item-map filename="$(ProDir)pfc\memory\memory.pack" />
@@ -81,6 +88,7 @@
     <item-map filename="$(ProDir)pfc\multiThread\criticalRegion\criticalRegionSupport\criticalRegionSupport.pack" />
     <item-map filename="$(ProDir)pfc\multiThread\criticalSection\criticalSection.pack" />
     <item-map filename="$(ProDir)pfc\multiThread\event\event.pack" />
+    <item-map filename="$(ProDir)pfc\multiThread\mutex\mutex.pack" />
     <item-map filename="$(ProDir)pfc\multiThread\semaphore\semaphore.pack" />
     <item-map filename="$(ProDir)pfc\multiThread\srwLock\srwLock.pack" />
     <item-map filename="$(ProDir)pfc\multiThread\syncObject\syncObject.pack" />

@@ -10,10 +10,10 @@
 Run from each project directory; the target comes from the project.
 ```cmd
 cd GigaChat-App\gigaAgent
-C:\Git\wwPlatform\Backend\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.exe gigaAgent.vipprj /build
+C:\VIP-12-7\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.exe gigaAgent.vipprj /build
 
 cd ..\mcpServer
-C:\Git\wwPlatform\Backend\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.exe mcpServer.vipprj /build
+C:\VIP-12-7\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.exe mcpServer.vipprj /build
 ```
 - `vipBuilder /build` without `/platform` builds both targets of a project, Win32 first and then x64. `gigaAgent` is used as Win32 → `gigaAgent\exe\gigaAgent.exe`; `mcpServer` is x64 → `mcpServer\exe64\mcpServer.exe`.
 - `GIGACODE.md` is an overview that lags behind in details; trust the `.vipprj`, `.env`, `main.pack`, and source.
@@ -27,7 +27,7 @@ C:\Git\wwPlatform\Backend\node_modules\@pdc_vip\visual-prolog\bin64\vipBuilder.e
 
 ## MCP server
 - stdio framing is newline-delimited JSON, one message per line — not LSP `Content-Length` headers. Responses must stay on one line.
-- Requests are processed serially: the loop blocks on `Future:getResult()`. Every request should produce exactly one response line; on an unhandled failure `main.pro` currently logs to stderr and sends nothing, so the client waits until timeout.
+- Requests are processed serially: the loop blocks on `Future:getResult()`. Every request produces exactly one response line; an exception raised while handling one is written with its full dump to `mcpServer.log` and answered with a JSON-RPC `Internal error` (see "Log files and errors" in `GigaChat-App\AGENTS.md`).
 - Smoke test:
 ```powershell
 '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' |

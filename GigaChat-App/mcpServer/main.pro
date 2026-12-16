@@ -3,6 +3,9 @@
 implement main
     open core, json, async\async
 
+constants
+    internalError : string = "Internal error, see mcpServer.log".
+
 class facts
     api : jsonRpcApiMap{mcpSession} := erroneous.
     session : mcpSession := erroneous.
@@ -20,11 +23,13 @@ clauses
             % place your own code here
             _Result = exe_native::coInitializeEx(null, 0),
             initApi(),
+            mcpSession::initLog(),
             try
-                runStdio()
+                serve()
             finally
-                % stdin is closed, the client is gone: release the 1C connection and stop its thread
-                onecConnection::shutdown()
+                % stdin is closed, the client is gone or the server failed: release the 1C connection and stop its thread
+                onecConnection::shutdown(),
+                mcpSession::closeLog()
             end try,
             exe_native::coUninitialize()
         end if.
@@ -42,6 +47,19 @@ clauses
 % Framing: MCP stdio uses newline-delimited JSON, one message per line, UTF-8.
 % It does not use Content-Length headers like LSP does.
 % Messages must not contain raw newlines, so serialize compactly.
+
+class predicates
+    serve : ().
+clauses
+    serve() :-
+        % processRequest catches the exception of a single request. What escapes from there ends the
+        % server; it goes to the log file instead of the default dump on stderr.
+        try
+            runStdio()
+        catch TraceId do
+            session:logException("Fatal error, the server stops", TraceId),
+            programControl::setApplicationExitCode(1)
+        end try.
 
 class predicates
     runStdio : ().
@@ -91,18 +109,18 @@ clauses
             if async\futureDomains::success_(Response) = Result then
                 writeResponse(Response)
             else
-                writeRequestError(Request, -32603, "Internal error")
+                writeRequestError(Request, -32603, internalError)
             end if
         catch TraceId do
-            session:log(string::format("Error processing line: %", exceptionDump::dumpToString(TraceId))),
-            writeRequestError(Request, -32603, "Internal error")
+            session:logException("Error processing request", TraceId),
+            writeRequestError(Request, -32603, internalError)
         end try.
 
     parseRequest(Line) = Request :-
         try
             Request = json::fromString(Line)
         catch TraceId do
-            session:log(string::format("Error parsing request: %", exceptionDump::dumpToString(TraceId))),
+            session:logException("Error parsing request", TraceId),
             Request = n
         end try.
 

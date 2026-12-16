@@ -13,6 +13,7 @@
 		"mcpServer": "c:\\GITHUB\\MyPrivateAI\\GigaChat-App\\mcpServer\\exe64\\mcpServer.exe"
 	},
 	"diagnostic": false,
+	"logFile": "gigaAgent.log",
 	"onec": {
 		"connectionString": "",
 		"usr": "",

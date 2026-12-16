@@ -4,6 +4,8 @@
 % privately used packages
 #include @"pfc\application\exe\exe.ph"
 #include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\log\log.ph"
+#include @"pfc\log\appender\fileAppender\fileAppender.ph"
 #include @"pfc\string\string.ph"
 #include @"pfc\async\async.ph"
 #include @"pfc\string8\string8.ph"

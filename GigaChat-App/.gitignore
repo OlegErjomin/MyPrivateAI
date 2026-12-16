@@ -4,6 +4,7 @@
 **/*.deb
 **/*.dll
 **/*.map
+**/*.log
 **/obj*
 **/deb*
 **/exe*

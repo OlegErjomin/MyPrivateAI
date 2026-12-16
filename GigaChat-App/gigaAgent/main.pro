@@ -20,24 +20,47 @@ clauses
             % place your own code here
             console::initUtf8(),
             Config = getConfig(),
-            GigaChat = gigaChatApi::new(),
-            GigaChat:init(Config),
-            _Token = GigaChat:auth(),
-            % mcpGetClient starts the server and performs the MCP handshake (initialize) itself
-            MCP = GigaChat:mcpGetClient(),
+            agentLog::init(logFileOf(Config)),
             try
-                % optional "onec" section of the configuration: the connection lives as long as the MCP server process
-                connectOnec(MCP, Config),
-                Agent =
-                    gigaChatAgent::new(GigaChat, MCP,
-                        "Ты квалифицированный пользователь 1С. Используй MCP сервер для выполнения запросов к информационной базе, и другие инструменты когда это нужно."),
-                Agent:diagnostic := diagnosticEnabled(Config),
-                conversationLoop(Agent)
+                runSession(Config)
             finally
-                % always stop the MCP server process, even if the loop ends with an exception
-                MCP:close()
+                agentLog::close()
             end try
         end if.
+
+class predicates
+    logFileOf : (jsonValue Config) -> string LogFile.
+    % the "logFile" value of the configuration; the default when it is missing, empty or not a string
+clauses
+    logFileOf(Config) = LogFile :-
+        if o(ConfigObj) = Config, some(s(Configured)) = ConfigObj:get_optional("logFile"), "" <> Configured then
+            LogFile = Configured
+        else
+            LogFile = agentLog::defaultLogFile
+        end if.
+
+% One session with the GigaChat service and the MCP server. The log file lives as long as the session.
+class predicates
+    runSession : (jsonValue Config).
+clauses
+    runSession(Config) :-
+        GigaChat = gigaChatApi::new(),
+        GigaChat:init(Config),
+        _Token = GigaChat:auth(),
+        % mcpGetClient starts the server and performs the MCP handshake (initialize) itself
+        MCP = GigaChat:mcpGetClient(),
+        try
+            % optional "onec" section of the configuration: the connection lives as long as the MCP server process
+            connectOnec(MCP, Config),
+            Agent =
+                gigaChatAgent::new(GigaChat, MCP,
+                    "Ты квалифицированный пользователь 1С. Используй MCP сервер для выполнения запросов к информационной базе, и другие инструменты когда это нужно."),
+            Agent:diagnostic := diagnosticEnabled(Config),
+            conversationLoop(Agent)
+        finally
+            % always stop the MCP server process, even if the loop ends with an exception
+            MCP:close()
+        end try.
 
 class predicates
     getConfig : () -> jsonValue.
@@ -77,7 +100,7 @@ clauses
                 console::writef("1C: %\n", Text)
             catch TraceId do
                 % callTool raises when the server rejects the call itself (e.g. the tool is unknown)
-                console::writef("1C: %\n", exceptionDump::dumpToString(TraceId))
+                console::writef("1C: %\n", agentLog::report("Can't connect", TraceId))
             end try
         end if.
 
@@ -115,10 +138,11 @@ clauses
         try
             Answer = Agent:run(Question),
             if false = Agent:streaming then
-                console::write(Answer, "\n")
+                % in streaming mode the timestamp comes with the first token (gigaChatAgent::writeToken)
+                console::writef("[%] %\n", utils::timeStamp(), Answer)
             end if
         catch TraceId do
-            console::write("\nError: ", exceptionDump::dumpToString(TraceId), "\n")
+            console::write("\n", agentLog::report("Error", TraceId), "\n")
         end try.
 
 end implement main

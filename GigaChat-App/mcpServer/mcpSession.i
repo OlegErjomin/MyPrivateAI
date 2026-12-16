@@ -13,6 +13,11 @@ properties
 %predicates
 %    sendNotification : (string Method, json::jsonValue Params). % server -> client, writes to stdout
 predicates
-    log : (string Text). % writes to stderr, never stdout
+    log : (string Text).
+    % a diagnostic line: to the log file and to stderr (the agent's console), never stdout
+    logDetails : (string Summary, string Details).
+    % a failed tool call: `Summary` like log/1, `Details` (may name the server and user) only to the log file
+    logException : (string Context, exception::traceId TraceId).
+    % an exception: `Context` and the message of the exception to stderr, the full dump only to the log file
 
 end interface mcpSession

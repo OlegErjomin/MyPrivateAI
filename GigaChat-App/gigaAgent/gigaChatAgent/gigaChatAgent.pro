@@ -13,6 +13,7 @@ facts
 
 clauses
     new(Giga, Mcp, SystemPrompt) :-
+        tokenHandler := writeToken,
         giga := Giga,
         mcp := Mcp,
         if some(true) = giga:stream then
@@ -24,8 +25,9 @@ clauses
     reset() :-
         history := [].
 
-clauses
+    clauses
     run(UserPrompt) = Answer :-
+        answerOpen := false,
         Functions = toGigaFunctions(mcp:listTools()),
         UserMsg = message("user", UserPrompt),
         Start = list::append(systemMessages(), list::append(history, [UserMsg])),
@@ -77,7 +79,9 @@ clauses
             Text0 = mcp:callTool(Name, Args, IsError),
             Text = if true = IsError then string::concat("Tool error: ", Text0) else Text0 end if
         catch TraceId do
-            Text = string::format("Tool call failed: %", exceptionDump::dumpToString(TraceId))
+            % the call stack goes to the log file; the model only gets the message of the exception
+            agentLog::dump(string::format("Tool call failed: %", Name), TraceId),
+            Text = string::format("Tool call failed: %", agentLog::messageOf(TraceId))
         end try.
 
 % ---------------------------------------------------------------- JSON helpers
@@ -140,7 +144,8 @@ clauses
 ******************************************************************************************/
 facts
     streaming : boolean := false.
-    tokenHandler : tokenCallback := writeToken.
+    tokenHandler : tokenCallback := erroneous. % new installs the default
+    answerOpen : boolean := false. % true once the timestamp of the current answer is on the console
 
 facts
     accContent : string := "".
@@ -150,10 +155,16 @@ facts
     accStateId : optional{string} := none.
     hasFc : boolean := false.
 
-class predicates
+predicates
     writeToken : tokenCallback.
+    % the default tokenHandler: the console, with one timestamp per answer
 clauses
     writeToken(Token) :-
+        if false = answerOpen then
+            % one timestamp per answer, in front of its first token
+            answerOpen := true,
+            console::writef("[%] ", utils::timeStamp())
+        end if,
         console::write(Token).
 
 predicates

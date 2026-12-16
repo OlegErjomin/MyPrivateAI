@@ -43,11 +43,11 @@ GigaChat-App/
 |   |   +-- mcpProcessTransport.cl/pro  # Child process + named pipes (stdin/stdout)
 |   |   +-- mcpPipe_native.cl  # Win32 API: CreatePipe, ReadFile, WriteFile
 |   +-- HttpUtility/         # URL encoding and URI parsing
-|   +-- utils/               # Utilities (joinAll - pairwise merge O(n log n))
+|   +-- utils/               # Utilities (joinAll, timeStamp for answer timestamps, agentLog for exception dumps)
 |
 +-- mcpServer/               # MCP Server (64-bit)
     +-- main.pro             # Entry point: STDIO JSON-RPC loop, releases the 1C connection on exit
-    +-- mcpSession.cl/i/pro  # Session state (initialized, clientInfo, log)
+    +-- mcpSession.cl/i/pro  # Session state (initialized, clientInfo) and logging to mcpServer.log
     +-- mcpTools.cl/pro      # Tool registration and descriptors: ping, echo, get_time, onec_connect, onec_query
     +-- onecConnection.cl/pro # Cached 1C connection and the thread that owns it (onec_connect)
     +-- onecQuery.cl/pro     # 1C query language execution and JSON conversion (onec_query)
@@ -58,7 +58,7 @@ GigaChat-App/
 1. **Launch** - `main.pro` reads `config.json`, acquires OAuth token via NGW.
 2. **MCP handshake** - launches `mcpServer.exe`, performs JSON-RPC `initialize`.
 3. **1C connection** (optional) - when `config.json` has an `onec` section, the agent calls `onec_connect` once with its values; the server keeps the connection until the agent stops it at the end of the session.
-4. **Dialog loop** - waits for user input (`>>` prompt), sends request to GigaChat.
+4. **Dialog loop** - waits for user input (`>>` prompt), sends request to GigaChat. Each answer is printed with a timestamp in front of it (`[yyyy/MM/dd HH:mm:ss]`, `utils.timeStamp`).
 5. **function_call handling** - if the model requests a tool call, the agent:
    - Parses `function_call` from response (supports streaming).
    - Calls the appropriate MCP tool via `mcpClient.callTool`.
@@ -99,6 +99,7 @@ Every tool call and its result is printed to stderr only when `"diagnostic": tru
 | Key | Meaning |
 |-----|---------|
 | `diagnostic` | `true` prints every tool call and result of the MCP communication to stderr (arguments named `pwd`/`password` masked as `***`). Any other value or a missing key keeps the console quiet. |
+| `logFile` | Name of the agent's log file, relative to the working directory (`gigaAgent.log` when the key is missing). The folder must exist; otherwise the agent reports that it cannot write the file. |
 | `onec.connectionString` | 1C connection string without user and password: `Srvr="server";Ref="erp";` for a server infobase or `File="C:\Bases\ERP"` for a file one. |
 | `onec.usr`, `onec.pwd` | 1C user and password. The agent calls `onec_connect` at startup when `connectionString` and `usr` are not empty. |
 
@@ -162,7 +163,7 @@ A failing tool returns `isError: true` with a text the agent passes on to the mo
 - **Threading:** `multiThread_native`, `windowsAPI`
 - **Build system:** vipBuilder CLI (no CMake/Makefile)
 - **Testing:** `test.ps1` - PowerShell script for OAuth authentication testing
-- **Logging:** `mcpSession.log` writes to stderr; the agent's `tool call` / `tool result` lines appear only with `"diagnostic": true`
+- **Logging:** `pfc\log` file appenders: the server writes `mcpServer.log` (`mcpSession`), the agent writes to the file named by `logFile` in `config.json`, `gigaAgent.log` by default (`agentLog`). Diagnostics also go to stderr. An exception is written to the log file with its full dump, while the console and the model get only its message. The agent's `tool call` / `tool result` lines appear only with `"diagnostic": true`
 
 ## Key Files
 

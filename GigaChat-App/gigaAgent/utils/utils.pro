@@ -16,4 +16,10 @@ clauses
         !.
     pairUp(Parts) = Parts.
 
+% The separators are quoted: Windows would replace them by the ones of the locale.
+clauses
+    timeStamp() = Stamp :-
+        Now = time::now(),
+        Stamp = string::format("% %", Now:formatDate("yyyy'/'MM'/'dd"), Now:formatTime("HH':'mm':'ss")).
+
 end implement utils

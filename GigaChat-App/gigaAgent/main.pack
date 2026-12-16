@@ -5,6 +5,7 @@
 #include @"pfc\async\async.ph"
 #include @"gigaChatApi\gigaChatApi.ph"
 #include @"gigaChatAgent\gigaChatAgent.ph"
+#include @"utils\utils.ph"
 #include @"pfc\fileSystem\fileSystem.ph"
 #include @"pfc\web\json\json.ph"
 #include @"pfc\commandLineParser\commandLineParser.ph"
