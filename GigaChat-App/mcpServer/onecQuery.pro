@@ -4,102 +4,49 @@ implement onecQuery
     open core, json
 
 constants
-    %connectionFile : string = "onec.connection".
-    % One line in the current directory, UTF-8, for example
-    %   Srvr="server";Ref="erp";Usr="mcp_reader";Pwd="secret";
-    %   File="C:\Bases\ERP";Usr="mcp_reader";Pwd="secret";
-    %coinitMultithreaded : unsigned = 0.
     maxMessageLength : charCount = 1500.
+    % the field of a failed COM call in the dump; the 1C error description follows it
+    comDescription : string = "COM Description = ".
 
 clauses
     execute(QueryText, Parameters, MaxRows) = Outcome :-
+        % the query runs on the thread that owns the cached connection
+        Outcome = onecConnection::run({ (Ib) = runQuerySafely(Ib, QueryText, Parameters, MaxRows) }).
+
+class predicates
+    runQuerySafely : (comDispInterface Ib, string QueryText, jsonObject Parameters, integer MaxRows) -> outcome Outcome.
+    % connection thread
+clauses
+    runQuerySafely(Ib, QueryText, Parameters, MaxRows) = Outcome :-
         try
-            Infobase = connect(),
-            try
-                Outcome = ok(runQuery(Infobase, QueryText, Parameters, MaxRows))
-            catch QueryTrace do
-                Dump = exceptionDump::dumpToString(QueryTrace),
-                Outcome = failed(errorText(Dump), Dump)
-            finally
-                % close the 1C connection deterministically instead of waiting for GC
-                Infobase:release()
-            end try
-        catch ConnectTrace do
-            % the details may describe the server and user: log only
-            Outcome = failed("Cannot connect to the 1C infobase, see the server log", exceptionDump::dumpToString(ConnectTrace))
+            Outcome = ok(runQuery(Ib, QueryText, Parameters, MaxRows))
+        catch QueryTrace do
+            Dump = exceptionDump::dumpToString(QueryTrace),
+            Outcome = failed(errorText(Dump), Dump)
         end try.
 
 class predicates
     errorText : (string Dump) -> string Text.
-    % the part of the dump with the 1C error description, so the model can fix its query
+    % the 1C error description from the dump, so the model can fix its query
 clauses
-    errorText(Dump) = Text :-
-        if Start = string::search(Dump, "ErrorDescription") then
-            Tail = string::subString(Dump, Start, string::length(Dump) - Start),
-            if End = string::search(Tail, "Native Error Code") then
-                Description = string::subString(Tail, 0, End)
-            else
-                Description = Tail
-            end if,
+    errorText(Dump0) = Text :-
+        Dump = string::replaceAll(Dump0, "\r", ""),
+        if Start = string::search(Dump, comDescription) then
+            % the description is the 1C message and the fragment of the query it names, up to the empty line
+            Rest = string::fromPosition(Dump, Start + string::length(comDescription)),
+            Description = if End = string::search(Rest, "\n\n") then string::subString(Rest, 0, End) else Rest end if,
             if string::length(Description) > maxMessageLength then
                 Text = string::subString(Description, 0, maxMessageLength)
             else
                 Text = Description
             end if
         else
-            % without the marker the dump may contain the server and user: log it only
+            % without a description the dump may contain the server and user: log it only
             Text = "The 1C query failed. See the server log for details."
         end if.
 
 % ---------------------------------------------------------------------------
-% 1C connection and query
-%
-% A new connection is opened for every call, so that all COM objects are used
-% on the thread that created them.
-class predicates
-    connect : () -> comDispInterface Infobase.
-clauses
-    connect() = Infobase :-
-        %ConnectionString = string::trim(file::readString(connectionFile)),
-        AppDataDir = environment::getVariable("APPDATA"),
-        IBasesFile = filename::createPath(AppDataDir, @"1C\1CEStart\ibases.v8i"),
-        InputStream = inputStream_file::openFile(IBasesFile, stream::ansi(utf8)),
-        InputList = getInputList(InputStream),
-        InputStream:close(),
-        if [Line | _] = list::filter(InputList, { (S) :- string::hasPrefix(S, "Connect=") }) then
-            string::front(Line, 8, _, ValueWithSemicolon), % 8 is the length of "Connect="
-            ConnectionString = string::format("%sUsr=\"Ирина Михайловна\";Pwd=\"\";", trimQuotes(ValueWithSemicolon)),
-            %_ = coInitializeEx(null, coinitMultithreaded),
-            % CLSID of V83.COMConnector: {181E893D-73A4-4722-B61D-D604B3D67D47}
-            ClassId = core::nativeGuid(0x181E893D, 0x73A4, 0x4722, 0xB6, 0x1D, 0xD6, 0x04, 0xB3, 0xD6, 0x7D, 0x47),
-            Unknown = comCreation::createInstance(ClassId, iDispatch::iid),
-            Connector = comDispInterface::new(uncheckedConvert(iDispatch, Unknown)),
-            try
-                Infobase = objectOf(callMethod(Connector, "Connect", [comDomains::string(ConnectionString)]))
-            finally
-                Connector:release()
-            end try
-        else
-            exception::raise_user("No 1C connection string is specified", [])
-        end if.
-
-class predicates
-    getInputList : (inputStream) -> string*.
-    trimQuotes : (string) -> string.
-
-clauses
-    getInputList(InputStream) = [] :-
-        InputStream:endOfStream(),
-        !.
-    getInputList(InputStream) = [InputStream:readLine() | getInputList(InputStream)].
-
-% Helper: clean string (remove trailing semicolon and extra quotes)
-    trimQuotes(Str) = Result :-
-        % Remove trailing semicolon first
-        %NoSemi = string::replaceAll(Str, ";", ""),
-        % Remove possible leading/trailing whitespace
-        Result = string::trim(Str).
-
+% 1C query. Runs on the connection thread with the cached connection `Ib`.
 class predicates
     runQuery : (comDispInterface Ib, string QueryText, jsonObject Parameters, integer MaxRows) -> jsonObject Data.
 clauses
@@ -241,9 +188,7 @@ clauses
         Type = callMethod(Ib, "Type", [comDomains::string(TypeName)]).
 
 % ---------------------------------------------------------------------------
-% COM helpers
-class predicates
-    callMethod : (comDispInterface Object, string Method, comDomains::variant* Args) -> comDomains::variant Result.
+% COM helpers. callMethod and objectOf are declared in onecQuery.cl: onecConnection uses them too.
 clauses
     callMethod(Object, Method, Args) = list::nth(0, Outputs) :-
         Outputs = Object:invokeMethodWithOutput(Method, list::map(Args, { (A) = comDomains::in(A) })).
@@ -254,8 +199,6 @@ clauses
     runMethod(Object, Method, Args) :-
         _ = Object:invokeMethodWithOutput(Method, list::map(Args, { (A) = comDomains::in(A) })).
 
-class predicates
-    objectOf : (comDomains::variant Value) -> comDispInterface Object.
 clauses
     objectOf(Value) = comDispInterface::new(Dispatch) :-
         comDomains::iDispatch(Dispatch) = Value,

@@ -20,6 +20,11 @@ properties
     % @short Upper bound on model round trips per `run` (protects against tool-call loops). Default 8.
     % @end
 
+properties
+    diagnostic : boolean.
+    % @short true: log every tool call and its result (passwords masked) to stderr while talking to the MCP server. Default false.
+    % @end
+
 /******************************************************************
     Streaming support
 ******************************************************************/

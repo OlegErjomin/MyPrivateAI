@@ -7,6 +7,10 @@ constants
     defaultMaxRows : integer = 100.
     hardMaxRows : integer = 1000.
 
+domains
+    % what the model reads for a successful call
+    textOf = (jsonObject Data) -> string Text.
+
 clauses
     register(Api) :-
         Api:setProc_name("ping", onPing),
@@ -38,7 +42,7 @@ class predicates
 clauses
     onToolsList(_Session, _Args) = o(Result) :-
         Result = jsonObject::new(),
-        Result:set("tools", a([echoTool(), getTimeTool(), onecQueryTool()])).
+        Result:set("tools", a([echoTool(), getTimeTool(), onecConnectTool(), onecQueryTool()])).
 
 class predicates
     onToolsCall : mcpSession::mcpMethod.
@@ -80,6 +84,28 @@ clauses
         Tool:set_object("inputSchema", Schema).
 
 class predicates
+    onecConnectTool : () -> jsonValue Tool.
+clauses
+    onecConnectTool() = o(Tool) :-
+        Props = jsonObject::new(),
+        Props:set_object("connection_string",
+            schemaProperty("string",
+                "1C connection string without user and password, for example Srvr=\"server\";Ref=\"erp\";"
+                " for a server infobase or File=\"C:\\Bases\\ERP\" for a file infobase")),
+        Props:set_object("usr", schemaProperty("string", "Name of the 1C infobase user")),
+        Props:set_object("pwd", schemaProperty("string", "Password of the user, empty when it has none")),
+        Schema = jsonObject::new(),
+        Schema:set_string("type", "object"),
+        Schema:set_object("properties", Props),
+        Tool = jsonObject::new(),
+        Tool:set_string("name", "onec_connect"),
+        Tool:set_string("description",
+            "Connects to the 1C:ERP infobase and keeps the connection for the rest of the session,"
+            " so that onec_query reuses it instead of connecting on every call."
+            " An omitted or empty parameter reuses the value of the previous onec_connect call."),
+        Tool:set_object("inputSchema", Schema).
+
+class predicates
     onecQueryTool : () -> jsonValue Tool.
 clauses
     onecQueryTool() = o(Tool) :-
@@ -102,7 +128,8 @@ clauses
         Tool:set_string("description",
             "Runs a query in the 1C:ERP infobase using the 1C query language (read only)"
             " and returns columns and rows as JSON. Use SELECT TOP N to limit large selections."
-            " Parameters are referenced in the query text as &Name."),
+            " Parameters are referenced in the query text as &Name."
+            " Needs the connection established by onec_connect."),
         Tool:set_object("inputSchema", Schema).
 
 class predicates
@@ -130,13 +157,19 @@ clauses
         Now = time::now(),
         !.
 
+    callTool(Session, "onec_connect", Args) = Result :-
+        !,
+        Outcome = onecConnection::connect(Args:get_string_default("connection_string"), Args:get_string_default("usr"),
+            Args:get_string_default("pwd")),
+        Result = onecResult(Session, "onec_connect", connectedText, Outcome).
+
     callTool(Session, "onec_query", Args) = Result :-
         !,
         if some(QueryText) = Args:get_string_optional("query") then
             Parameters = if some(P) = Args:get_object_optional("parameters") then P else jsonObject::new() end if,
             if some(MaxRows) = maxRows(Args) then
                 Outcome = onecQuery::execute(QueryText, Parameters, MaxRows),
-                Result = onecResult(Session, Outcome)
+                Result = onecResult(Session, "onec_query", queryText, Outcome)
             else
                 Result = textResult("max_rows must be a positive integer (at most 1000)", true)
             end if
@@ -166,15 +199,29 @@ clauses
         end if.
 
 class predicates
-    onecResult : (mcpSession Session, onecQuery::outcome Outcome) -> jsonValue Result.
+    onecResult : (mcpSession Session, string Tool, textOf TextOf, onecQuery::outcome Outcome) -> jsonValue Result.
 clauses
-    onecResult(_, onecQuery::ok(Data)) = Result :-
-        Result = textResult(json::asString(o(Data)), false),
+    onecResult(_Session, _Tool, TextOf, onecQuery::ok(Data)) = Result :-
+        Result = textResult(TextOf(Data), false),
         if o(Json) = Result then
             Json:set_object("structuredContent", Data)
         end if.
-    onecResult(Session, onecQuery::failed(Message, Details)) = textResult(Message, true) :-
-        Session:log(string::format("onec_query failed: %", Details)).
+    onecResult(Session, Tool, _TextOf, onecQuery::failed(Message, Details)) = textResult(Message, true) :-
+        % a wrong argument has no details and gets no log line; the details of a 1C failure
+        % may name the server and user: log file only
+        if "" <> Details then
+            Session:logDetails(string::format("% failed: %", Tool, Message), Details)
+        end if.
+
+class predicates
+    queryText : (jsonObject Data) -> string Text.
+clauses
+    queryText(Data) = json::asString(o(Data)).
+
+class predicates
+    connectedText : (jsonObject Data) -> string Text.
+clauses
+    connectedText(Data) = string::format("Connected to the 1C infobase as user %", Data:get_string("user")).
 
 class predicates
     textResult : (string Text, boolean IsError) -> jsonValue Result.

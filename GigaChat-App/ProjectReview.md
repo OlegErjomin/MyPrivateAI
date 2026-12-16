@@ -22,7 +22,8 @@
 `
 main.pro
   ├── config.json → OAuth2 токен → gigaChatApi:auth()
-  ├── MCP handshake → mcpServer.exe → gigaChatApi:mcpHandShake()
+  ├── MCP handshake → mcpServer.exe → gigaChatApi:mcpGetClient()
+  ├── onec_connect (секция "onec" в config.json) → подключение к 1С на всю сессию
   └── Цикл диалога
         ├── Пользователь вводит текст
         ├── gigaChatAgent:run(prompt) → запрос к GigaChat
@@ -39,6 +40,8 @@ main.pro
 **Функциональность:**
 - CLI-парсер с опциями -config и -help
 - Загрузка config.json с fallback на json::n
+- Флаг `diagnostic` из config.json → свойство `gigaChatAgent:diagnostic`
+- Подключение 1С: секция `onec` (connectionString, usr, pwd) → один вызов инструмента `onec_connect`; соединение живёт, пока работает сервер MCP
 - Инициализация агента и запуск цикла диалога
 
 **Важные замечания:**
@@ -90,6 +93,10 @@ postOAuth(AuthKey, Rquid, Scope) = Response :-
 - **Поддержка функции** — моделирует conversation history как список сообщений
 - **Обработка tool calls** — рекурсивный вызов инструментов до получения текстового ответа
 - **Стриминг** — accumulation токенов через callback onChunk/1
+- **Диагностика** — строки `tool call:` / `tool result:` пишутся в stderr только при `diagnostic = true` (флаг `"diagnostic"` в config.json); значения аргументов `pwd` / `password` маскируются
+- **Отметка времени** — каждый ответ на консоли начинается с `[yyyy/MM/dd HH:mm:ss]` (`utils::timeStamp`): в режиме стриминга отметка ставится перед первым токеном ответа (`writeToken`), без стриминга — вместе с напечатанным ответом (`main.pro`)
+- **Ошибки** — при исключении полный дамп пишется в файл журнала, заданный параметром `logFile` в config.json (по умолчанию `gigaAgent.log`; реализация — `agentLog`, пакет `utils`); в консоль выводится одна строка с сообщением исключения, а модель получает только `Tool call failed: <сообщение>`, без стека вызовов
+- **Сбой инструмента** — каждый неудачный вызов инструмента выводится на консоль одной строкой вида `yyyy/MM/dd HH:mm:ss.qqq error: <инструмент> failed: <текст>` (`showFailure`), в любом режиме; полный дамп остаётся в `mcpServer.log`. Ответ, сформированный самим агентом (`Too many tool calls, giving up.`), в режиме стриминга тоже выводится на консоль. При ошибке запроса модель получает текст ошибки 1С из поля `COM Description` дампа (`onecQuery::errorText`)
 
 **Критическая логика step/3:**
 `prolog
@@ -106,7 +113,9 @@ step(Functions, Messages, Depth) = Answer :-
     if some(FC) = Msg:get_object_optional("function_call") then
         Name = FC:get_string("name"),
         Args = argumentsOf(FC),
+        log(string::format("tool call: % %", Name, json::asString(o(loggedArgs(Args))))),
         ToolText = runTool(Name, Args),
+        log(string::format("tool result: %", ToolText)),
         Next = list::append(Messages, [o(Msg), functionMessage(Name, ToolText)]),
         Answer = step(Functions, Next, Depth + 1)  % Рекурсия
     else
@@ -425,4 +434,4 @@ Question = console::readLine(),
 | Модулей | 6 |
 | API-вызовов WinHTTP | 3 (postOAuth, postApi, chatStream) |
 | MCP-методов | 4 (initialize, 	ools/list, 	ools/call, ping) |
-| Инструментов сервера | 2 (echo, get_time) |
+| Инструментов сервера | 4 (echo, get_time, onec_connect, onec_query) |

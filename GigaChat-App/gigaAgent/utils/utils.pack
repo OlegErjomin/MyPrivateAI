@@ -1,5 +1,12 @@
 ﻿#include @"utils\utils.ph"
 
 % privately used packages
+#include @"pfc\console\console.ph"
+#include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\log\log.ph"
+#include @"pfc\log\appender\fileAppender\fileAppender.ph"
+#include @"pfc\time\time.ph"
+
 % implementations
 #include @"utils\utils.pro"
+#include @"utils\agentLog.pro"

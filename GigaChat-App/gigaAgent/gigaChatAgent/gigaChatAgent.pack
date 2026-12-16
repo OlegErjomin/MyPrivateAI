@@ -6,6 +6,7 @@
 #include @"pfc\string\string.ph"
 #include @"pfc\exception\exceptionDump\exceptionDump.ph"
 #include @"pfc\web\json\json.ph"
+#include @"utils\utils.ph"
 
 #include @"gigaChatApi\gigaChatApi.ph"
 

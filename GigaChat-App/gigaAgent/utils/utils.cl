@@ -7,4 +7,12 @@ class utils
 predicates
     joinAll : (string8* Parts) -> string8 Result.
 
+predicates
+    timeStamp : () -> string Stamp.
+    % the local date and time as yyyy/MM/dd HH:mm:ss, the shape the log files use, whatever the locale
+
+predicates
+    logTimeStamp : () -> string Stamp.
+    % the same with milliseconds: the stamp of a record in the log files
+
 end class utils
