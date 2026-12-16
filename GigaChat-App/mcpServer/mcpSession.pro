@@ -23,9 +23,9 @@ clauses
 
 clauses
     logDetails(Summary, Details) :-
-        % the details may name the server and user or carry an exception dump: log file only
-        pfc\log\log::writef(pfc\log\log::error, "%\n%", Summary, Details),
-        stdio::errorStream:writef("% (details in %)\n", Summary, logFile).
+        % the details may name the server and user or carry an exception dump. Only the log file gets the
+        % record: the agent shows the summary on its console itself, with its own timestamp.
+        pfc\log\log::writef(pfc\log\log::error, "%\n%", Summary, Details).
 
 clauses
     logException(Context, TraceId) :-

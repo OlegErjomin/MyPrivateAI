@@ -28,6 +28,7 @@ clauses
     clauses
     run(UserPrompt) = Answer :-
         answerOpen := false,
+        lineOpen := false,
         Functions = toGigaFunctions(mcp:listTools()),
         UserMsg = message("user", UserPrompt),
         Start = list::append(systemMessages(), list::append(history, [UserMsg])),
@@ -40,7 +41,7 @@ clauses
 predicates
     step : (jsonValue* Functions, jsonValue* Messages, unsigned Depth) -> string Answer.
 clauses
-    step(_Functions, _Messages, Depth) = "Too many tool calls, giving up." :-
+    step(_Functions, _Messages, Depth) = shown("Too many tool calls, giving up.") :-
         Depth >= maxSteps,
         !.
 
@@ -68,21 +69,40 @@ clauses
             Answer = Msg:get_string("content")
         end if.
 
-    step(_Functions, _Messages, _Depth) = "Malformed response.".
+    step(_Functions, _Messages, _Depth) = shown("Malformed response.").
 
-% Runs the tool; failures are reported to the model as text instead of aborting the whole run.
+% Runs the tool; failures are reported to the model as text instead of aborting the whole run, and shown
+% on the console: the answer of the model does not have to mention them.
 predicates
     runTool : (string Name, jsonObject Args) -> string Text.
 clauses
     runTool(Name, Args) = Text :-
         try
             Text0 = mcp:callTool(Name, Args, IsError),
-            Text = if true = IsError then string::concat("Tool error: ", Text0) else Text0 end if
+            if true = IsError then
+                Text = string::concat("Tool error: ", Text0),
+                showFailure(Name, Text0)
+            else
+                Text = Text0
+            end if
         catch TraceId do
             % the call stack goes to the log file; the model only gets the message of the exception
+            Message = agentLog::messageOf(TraceId),
             agentLog::dump(string::format("Tool call failed: %", Name), TraceId),
-            Text = string::format("Tool call failed: %", agentLog::messageOf(TraceId))
+            Text = string::format("Tool call failed: %", Message),
+            showFailure(Name, Message)
         end try.
+
+predicates
+    showFailure : (string Name, string Text).
+    % one line on the console, shaped like the record the server writes to its log
+clauses
+    showFailure(Name, Text) :-
+        if true = lineOpen then
+            console::write("\n")
+        end if,
+        console::writef("% error: % failed: %\n", utils::logTimeStamp(), Name, Text),
+        lineOpen := false.
 
 % ---------------------------------------------------------------- JSON helpers
 class predicates
@@ -146,6 +166,7 @@ facts
     streaming : boolean := false.
     tokenHandler : tokenCallback := erroneous. % new installs the default
     answerOpen : boolean := false. % true once the timestamp of the current answer is on the console
+    lineOpen : boolean := false. % true while text was written to the console line and it is not ended
 
 facts
     accContent : string := "".
@@ -165,7 +186,17 @@ clauses
             answerOpen := true,
             console::writef("[%] ", utils::timeStamp())
         end if,
-        console::write(Token).
+        console::write(Token),
+        lineOpen := if string::hasSuffix(Token, "\n") then false else true end if.
+
+predicates
+    shown : (string Text) -> string Text.
+    % an answer that did not arrive as tokens is written like one, so that it is not lost in streaming mode
+clauses
+    shown(Text) = Text :-
+        if true = streaming then
+            writeToken(Text)
+        end if.
 
 predicates
     complete : (jsonObject Req) -> jsonObject Msg determ.

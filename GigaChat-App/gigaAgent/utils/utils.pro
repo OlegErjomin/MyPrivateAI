@@ -18,8 +18,19 @@ clauses
 
 % The separators are quoted: Windows would replace them by the ones of the locale.
 clauses
-    timeStamp() = Stamp :-
-        Now = time::now(),
-        Stamp = string::format("% %", Now:formatDate("yyyy'/'MM'/'dd"), Now:formatTime("HH':'mm':'ss")).
+    timeStamp() = string::format("% %", datePart(), timePart("HH':'mm':'ss")).
+
+clauses
+    logTimeStamp() = string::format("% %", datePart(), timePart("HH':'mm':'ss.qqq")).
+
+class predicates
+    datePart : () -> string Date.
+clauses
+    datePart() = time::now():formatDate("yyyy'/'MM'/'dd").
+
+class predicates
+    timePart : (string Format) -> string Time.
+clauses
+    timePart(Format) = time::now():formatTime(Format).
 
 end implement utils

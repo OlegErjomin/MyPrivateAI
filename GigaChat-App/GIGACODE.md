@@ -61,7 +61,7 @@ GigaChat-App/
 4. **Dialog loop** - waits for user input (`>>` prompt), sends request to GigaChat. Each answer is printed with a timestamp in front of it (`[yyyy/MM/dd HH:mm:ss]`, `utils.timeStamp`).
 5. **function_call handling** - if the model requests a tool call, the agent:
    - Parses `function_call` from response (supports streaming).
-   - Calls the appropriate MCP tool via `mcpClient.callTool`.
+   - Calls the appropriate MCP tool via `mcpClient.callTool`. A failed call is shown on the console as one line, `<yyyy/MM/dd HH:mm:ss.qqq> error: <tool> failed: <text>`, and its text goes back to the model.
    - Substitutes the result back into the GigaChat request.
    - Repeats up to `maxSteps` = 8 or until a final response is received.
 6. **Streaming** - in streaming mode, tokens are output as they arrive via `tokenHandler`.
@@ -163,7 +163,7 @@ A failing tool returns `isError: true` with a text the agent passes on to the mo
 - **Threading:** `multiThread_native`, `windowsAPI`
 - **Build system:** vipBuilder CLI (no CMake/Makefile)
 - **Testing:** `test.ps1` - PowerShell script for OAuth authentication testing
-- **Logging:** `pfc\log` file appenders: the server writes `mcpServer.log` (`mcpSession`), the agent writes to the file named by `logFile` in `config.json`, `gigaAgent.log` by default (`agentLog`). Diagnostics also go to stderr. An exception is written to the log file with its full dump, while the console and the model get only its message. The agent's `tool call` / `tool result` lines appear only with `"diagnostic": true`
+- **Logging:** `pfc\log` file appenders: the server writes `mcpServer.log` (`mcpSession`), the agent writes to the file named by `logFile` in `config.json`, `gigaAgent.log` by default (`agentLog`). Diagnostics also go to stderr. A failed tool call is not printed by the server: the agent writes one line with a timestamp on its console instead. An exception is written to the log file with its full dump, while the console and the model get only its message. The agent's `tool call` / `tool result` lines appear only with `"diagnostic": true`
 
 ## Key Files
 

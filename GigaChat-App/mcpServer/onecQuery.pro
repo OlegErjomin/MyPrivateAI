@@ -5,6 +5,8 @@ implement onecQuery
 
 constants
     maxMessageLength : charCount = 1500.
+    % the field of a failed COM call in the dump; the 1C error description follows it
+    comDescription : string = "COM Description = ".
 
 clauses
     execute(QueryText, Parameters, MaxRows) = Outcome :-
@@ -25,23 +27,21 @@ clauses
 
 class predicates
     errorText : (string Dump) -> string Text.
-    % the part of the dump with the 1C error description, so the model can fix its query
+    % the 1C error description from the dump, so the model can fix its query
 clauses
-    errorText(Dump) = Text :-
-        if Start = string::search(Dump, "ErrorDescription") then
-            Tail = string::subString(Dump, Start, string::length(Dump) - Start),
-            if End = string::search(Tail, "Native Error Code") then
-                Description = string::subString(Tail, 0, End)
-            else
-                Description = Tail
-            end if,
+    errorText(Dump0) = Text :-
+        Dump = string::replaceAll(Dump0, "\r", ""),
+        if Start = string::search(Dump, comDescription) then
+            % the description is the 1C message and the fragment of the query it names, up to the empty line
+            Rest = string::fromPosition(Dump, Start + string::length(comDescription)),
+            Description = if End = string::search(Rest, "\n\n") then string::subString(Rest, 0, End) else Rest end if,
             if string::length(Description) > maxMessageLength then
                 Text = string::subString(Description, 0, maxMessageLength)
             else
                 Text = Description
             end if
         else
-            % without the marker the dump may contain the server and user: log it only
+            % without a description the dump may contain the server and user: log it only
             Text = "The 1C query failed. See the server log for details."
         end if.
 
