@@ -29,4 +29,5 @@
 #include @"main.pro"
 #include @"onecConnection.pro"
 #include @"onecQuery.pro"
+#include @"onecExec.pro"
 #include @"mcpTools.pro"

@@ -15,4 +15,5 @@
 #include @"main.cl"
 #include @"onecQuery.cl"
 #include @"onecConnection.cl"
+#include @"onecExec.cl"
 #include @"mcpTools.cl"

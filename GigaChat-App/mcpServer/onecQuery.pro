@@ -11,25 +11,23 @@ constants
 clauses
     execute(QueryText, Parameters, MaxRows) = Outcome :-
         % the query runs on the thread that owns the cached connection
-        Outcome = onecConnection::run({ (Ib) = runQuerySafely(Ib, QueryText, Parameters, MaxRows) }).
+        Outcome = onecConnection::run({ (Ib) = safely({ () = runQuery(Ib, QueryText, Parameters, MaxRows) }) }).
 
-class predicates
-    runQuerySafely : (comDispInterface Ib, string QueryText, jsonObject Parameters, integer MaxRows) -> outcome Outcome.
-    % connection thread
 clauses
-    runQuerySafely(Ib, QueryText, Parameters, MaxRows) = Outcome :-
+    safely(Work) = Outcome :-
         try
-            Outcome = ok(runQuery(Ib, QueryText, Parameters, MaxRows))
-        catch QueryTrace do
-            Dump = exceptionDump::dumpToString(QueryTrace),
-            Outcome = failed(errorText(Dump), Dump)
+            Outcome = ok(Work())
+        catch Trace do
+            Dump = exceptionDump::dumpToString(Trace),
+            Outcome = failed(errorText(Trace, Dump), Dump)
         end try.
 
 class predicates
-    errorText : (string Dump) -> string Text.
-    % the 1C error description from the dump, so the model can fix its query
+    errorText : (exception::traceId Trace, string Dump) -> string Text.
+    % what the model may read: the 1C error description from the dump, or the message
+    % of an exception raised by this server itself
 clauses
-    errorText(Dump0) = Text :-
+    errorText(Trace, Dump0) = Text :-
         Dump = string::replaceAll(Dump0, "\r", ""),
         if Start = string::search(Dump, comDescription) then
             % the description is the 1C message and the fragment of the query it names, up to the empty line
@@ -40,10 +38,19 @@ clauses
             else
                 Text = Description
             end if
+        elseif Line = firstLine(exceptionDump::tryGetUserMessage(Trace)), "" <> Line then
+            % no 1C description: what this server or COM says about the call
+            Text = Line
         else
-            % without a description the dump may contain the server and user: log it only
-            Text = "The 1C query failed. See the server log for details."
+            % without either the dump may contain the server and user: log it only
+            Text = "The 1C call failed. See the server log for details."
         end if.
+
+class predicates
+    firstLine : (string Text) -> string Line.
+clauses
+    % the message of a COM failure is followed by the descriptors of the call: the model needs the message only
+    firstLine(Text) = string::trim(list::nth(0, string::split(Text, "\n"))).
 
 % ---------------------------------------------------------------------------
 % 1C query. Runs on the connection thread with the cached connection `Ib`.
@@ -188,7 +195,7 @@ clauses
         Type = callMethod(Ib, "Type", [comDomains::string(TypeName)]).
 
 % ---------------------------------------------------------------------------
-% COM helpers. callMethod and objectOf are declared in onecQuery.cl: onecConnection uses them too.
+% COM helpers. callMethod, objectOf and textOf are declared in onecQuery.cl: onecConnection and onecExec use them too.
 clauses
     callMethod(Object, Method, Args) = list::nth(0, Outputs) :-
         Outputs = Object:invokeMethodWithOutput(Method, list::map(Args, { (A) = comDomains::in(A) })).
@@ -206,8 +213,6 @@ clauses
     objectOf(_) = _ :-
         exception::raise_user("1C returned a value where an object was expected", []).
 
-class predicates
-    textOf : (comDomains::variant Value) -> string Text.
 clauses
     textOf(Value) = Text :-
         comDomains::string(Text) = Value,

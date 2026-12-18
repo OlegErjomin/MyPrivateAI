@@ -23,6 +23,10 @@ predicates
     % the message of the exception, without the call stack; a message template gets its values filled in
 
 predicates
+    warn : (string Message).
+    % writes one record of the level warn to the log file
+
+predicates
     report : (string Context, exception::traceId TraceId) -> string Line.
     % dump/2; `Line` is what to show: `Context`, the message of the exception and where the dump is
 

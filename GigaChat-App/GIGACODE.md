@@ -9,7 +9,7 @@ The project consists of two separate Visual Prolog projects:
 | Component | Architecture | Purpose |
 |-----------|-------------|---------|
 | `gigaAgent/` | 32-bit (Win32) | Client agent: OAuth2 authentication, GigaChat API interaction, JSON-RPC MCP client |
-| `mcpServer/` | 64-bit (x64) | MCP server: STDIO JSON-RPC server implementing tools (`echo`, `get_time`, `onec_connect`, `onec_query`) |
+| `mcpServer/` | 64-bit (x64) | MCP server: STDIO JSON-RPC server implementing tools (`echo`, `get_time`, `onec_connect`, `onec_query`, `onec_exec`) |
 
 ## Technologies
 
@@ -48,20 +48,23 @@ GigaChat-App/
 +-- mcpServer/               # MCP Server (64-bit)
     +-- main.pro             # Entry point: STDIO JSON-RPC loop, releases the 1C connection on exit
     +-- mcpSession.cl/i/pro  # Session state (initialized, clientInfo) and logging to mcpServer.log
-    +-- mcpTools.cl/pro      # Tool registration and descriptors: ping, echo, get_time, onec_connect, onec_query
+    +-- mcpTools.cl/pro      # Tool registration and descriptors: ping, echo, get_time, onec_connect, onec_query, onec_exec
     +-- onecConnection.cl/pro # Cached 1C connection and the thread that owns it (onec_connect)
     +-- onecQuery.cl/pro     # 1C query language execution and JSON conversion (onec_query)
+    +-- onecExec.cl/pro      # 1C built-in language execution through the executor module of the infobase (onec_exec)
+
++-- onecExecutor/           # Executor for onec_exec: the common module of a configuration extension (Module.bsl) and README.md with its installation
 ```
 
 ## Agent Architecture
 
 1. **Launch** - `main.pro` reads `config.json`, acquires OAuth token via NGW.
 2. **MCP handshake** - launches `mcpServer.exe`, performs JSON-RPC `initialize`.
-3. **1C connection** (optional) - when `config.json` has an `onec` section, the agent calls `onec_connect` once with its values; the server keeps the connection until the agent stops it at the end of the session.
+3. **1C connection** (optional) - when `config.json` has an `onec` section, the agent calls `onec_connect` once with its values; the server keeps the connection until the agent stops it at the end of the session. The model does not see this call, so its outcome goes into the system prompt: with a connection the model is told to call `onec_query` and `onec_exec` directly and not to ask for connection parameters; after a failed connection, to report it; without an `onec` section, to ask the user for the parameters and call `onec_connect`.
 4. **Dialog loop** - waits for user input (`>>` prompt), sends request to GigaChat. Each answer is printed with a timestamp in front of it (`[yyyy/MM/dd HH:mm:ss]`, `utils.timeStamp`).
 5. **function_call handling** - if the model requests a tool call, the agent:
    - Parses `function_call` from response (supports streaming).
-   - Calls the appropriate MCP tool via `mcpClient.callTool`. A failed call is shown on the console as one line, `<yyyy/MM/dd HH:mm:ss.qqq> error: <tool> failed: <text>`, and its text goes back to the model.
+   - Calls the appropriate MCP tool via `mcpClient.callTool`. A failed call is noted on the console as one short line, `<yyyy/MM/dd HH:mm:ss.qqq> warn: <tool>: запрос неудачен, попробую по-другому`, and its text goes back to the model. When the run is over, the reasons are printed for every tool that did not succeed once in it (`error: <tool>: все попытки неудачны (N), причины:` and the `error: <tool> failed: <text>` lines); every failure is also written to `gigaAgent.log`.
    - Substitutes the result back into the GigaChat request.
    - Repeats up to `maxSteps` = 8 or until a final response is received.
 6. **Streaming** - in streaming mode, tokens are output as they arrive via `tokenHandler`.
@@ -151,10 +154,13 @@ The agent will launch the MCP server via `CreateProcess`, perform handshake, con
 |------|-----------|-------------|
 | `echo` | `text: string` | Returns the provided text unchanged |
 | `get_time` | none | Returns the current local date and time of the machine |
-| `onec_connect` | `connection_string`, `usr`, `pwd` (all optional) | Connects to the 1C:ERP infobase and keeps the connection for the rest of the session. An omitted or empty argument reuses the value of the previous `onec_connect` call |
+| `onec_connect` | `connection_string`, `usr`, `pwd` (all optional) | Connects to the 1C:ERP infobase and keeps the connection for the rest of the session. Call it only when `onec_query` or `onec_exec` answer that there is no connection. An omitted or empty argument reuses the value of the previous `onec_connect` call |
 | `onec_query` | `query: string`, `parameters`, `max_rows` | Runs a read-only query in the 1C query language over the cached connection and returns `{columns, rows, rowCount, totalRows, truncated}` as JSON |
+| `onec_exec` | `code: string` | Runs a code fragment in the 1C built-in language and returns `{result}` as JSON: to return a value the code assigns it to the variable `Результат`. The code runs with the rights of the connected 1C user and can change data. A result over 50000 characters is not returned |
 
 A failing tool returns `isError: true` with a text the agent passes on to the model.
+
+`onec_exec` needs the configuration extension from `onecExecutor/` (the common module `onecExecutor` with the flags Server and External connection): the external connection itself has no method that executes code. Without the extension the tool answers that the infobase has no such module.
 
 ## Development Conventions
 
