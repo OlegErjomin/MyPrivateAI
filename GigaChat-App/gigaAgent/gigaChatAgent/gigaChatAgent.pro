@@ -1,7 +1,11 @@
-% Copyright (c) 2026 BestProlog
+﻿% Copyright (c) 2026 BestProlog
 
 implement gigaChatAgent
     open core, json
+
+domains
+    failedCall = failedCall(string Stamp, string Tool, string Text).
+    % a tool call of the current run that failed: when, which tool, the reason
 
 facts
     giga : gigaChatApi := erroneous.
@@ -10,6 +14,8 @@ facts
     history : jsonValue* := []. % user/assistant text turns of earlier runs
     maxSteps : unsigned := 8.
     diagnostic : boolean := false.
+    failedCalls : failedCall* := []. % of the current run, oldest first
+    succeededTools : string* := []. % the tools of the current run that returned a result
 
 clauses
     new(Giga, Mcp, SystemPrompt) :-
@@ -29,10 +35,17 @@ clauses
     run(UserPrompt) = Answer :-
         answerOpen := false,
         lineOpen := false,
+        failedCalls := [],
+        succeededTools := [],
         Functions = toGigaFunctions(mcp:listTools()),
         UserMsg = message("user", UserPrompt),
         Start = list::append(systemMessages(), list::append(history, [UserMsg])),
-        Answer = step(Functions, Start, 0),
+        try
+            Answer = step(Functions, Start, 0)
+        finally
+            % also when the run ends with an exception: the reasons are complete at this point only
+            showUnrecovered()
+        end try,
         history := list::append(history, [UserMsg, message("assistant", Answer)]).
 
 % One model round trip. If the model asks for a function, run it and recurse with the result appended.
@@ -71,7 +84,7 @@ clauses
 
     step(_Functions, _Messages, _Depth) = shown("Malformed response.").
 
-% Runs the tool; failures are reported to the model as text instead of aborting the whole run, and shown
+% Runs the tool; failures are reported to the model as text instead of aborting the whole run, and noted
 % on the console: the answer of the model does not have to mention them.
 predicates
     runTool : (string Name, jsonObject Args) -> string Text.
@@ -81,27 +94,92 @@ clauses
             Text0 = mcp:callTool(Name, Args, IsError),
             if true = IsError then
                 Text = string::concat("Tool error: ", Text0),
-                showFailure(Name, Text0)
+                noteFailure(Name, Text0)
             else
-                Text = Text0
+                Text = Text0,
+                noteSuccess(Name)
             end if
         catch TraceId do
             % the call stack goes to the log file; the model only gets the message of the exception
             Message = agentLog::messageOf(TraceId),
             agentLog::dump(string::format("Tool call failed: %", Name), TraceId),
             Text = string::format("Tool call failed: %", Message),
-            showFailure(Name, Message)
+            noteFailure(Name, Message)
         end try.
 
+% A failed call gets one short line at once. A model that corrects its query after an error is the
+% normal case, and the reasons would then only distract from the answer. They are kept for
+% showUnrecovered, which shows them after the run for every tool that did not return a result once.
 predicates
-    showFailure : (string Name, string Text).
-    % one line on the console, shaped like the record the server writes to its log
+    noteFailure : (string Tool, string Text).
 clauses
-    showFailure(Name, Text) :-
+    noteFailure(Tool, Text) :-
+        failedCalls := list::append(failedCalls, [failedCall(utils::logTimeStamp(), Tool, Text)]),
+        % the reason is always in the log file, also when the console does without it
+        agentLog::warn(string::format("% failed: %", Tool, Text)),
+        showLine(string::format("warn: %: запрос неудачен, попробую по-другому", Tool)).
+
+predicates
+    noteSuccess : (string Tool).
+clauses
+    noteSuccess(Tool) :-
+        if not(list::isMember(Tool, succeededTools)) then
+            succeededTools := [Tool | succeededTools]
+        end if.
+
+predicates
+    showUnrecovered : ().
+    % after the run: the reasons of the failed calls of every tool without a single result
+clauses
+    showUnrecovered() :-
+        foreach Tool = list::getMember_nd(failedTools(failedCalls)) do
+            showUnrecovered(Tool)
+        end foreach.
+
+class predicates
+    failedTools : (failedCall* Calls) -> string* Tools.
+    % the tools of the failed calls, in the order of their first failure
+clauses
+    failedTools([]) = [].
+    failedTools([failedCall(_Stamp, Tool, _Text) | Rest]) = Tools :-
+        Others = failedTools(Rest),
+        Tools = if list::isMember(Tool, Others) then Others else [Tool | Others] end if.
+
+class predicates
+    reasons : (string Tool, failedCall* Calls) -> failedCall* OfTool.
+clauses
+    reasons(_Tool, []) = [].
+    reasons(Tool, [Call | Rest]) = OfTool :-
+        failedCall(_Stamp, Name, _Text) = Call,
+        Tail = reasons(Tool, Rest),
+        OfTool = if Tool = Name then [Call | Tail] else Tail end if.
+
+predicates
+    showUnrecovered : (string Tool).
+clauses
+    showUnrecovered(Tool) :-
+        if not(list::isMember(Tool, succeededTools)) then
+            Unrecovered = reasons(Tool, failedCalls),
+            showLine(string::format("error: %: все попытки неудачны (%), причины:", Tool, list::length(Unrecovered))),
+            foreach Call = list::getMember_nd(Unrecovered) do
+                failedCall(Stamp, _Name, Text) = Call,
+                showLine(Stamp, string::format("error: % failed: %", Tool, Text))
+            end foreach
+        end if.
+
+predicates
+    showLine : (string Text).
+    showLine : (string Stamp, string Text).
+    % one line on the console, shaped like the record the server writes to its log; it starts on a
+    % new line, also after streamed text
+clauses
+    showLine(Text) :-
+        showLine(utils::logTimeStamp(), Text).
+    showLine(Stamp, Text) :-
         if true = lineOpen then
             console::write("\n")
         end if,
-        console::writef("% error: % failed: %\n", utils::logTimeStamp(), Name, Text),
+        console::writef("% %\n", Stamp, Text),
         lineOpen := false.
 
 % ---------------------------------------------------------------- JSON helpers

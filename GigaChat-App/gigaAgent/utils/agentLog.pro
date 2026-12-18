@@ -33,6 +33,10 @@ clauses
         pfc\log\log::writeException(pfc\log\log::error, TraceId, Context).
 
 clauses
+    warn(Message) :-
+        pfc\log\log::write(pfc\log\log::warn, Message).
+
+clauses
     messageOf(TraceId) = Message :-
         Message = string::trim(exceptionDump::tryGetUserMessage(TraceId)),
         !.

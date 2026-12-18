@@ -42,7 +42,7 @@ class predicates
 clauses
     onToolsList(_Session, _Args) = o(Result) :-
         Result = jsonObject::new(),
-        Result:set("tools", a([echoTool(), getTimeTool(), onecConnectTool(), onecQueryTool()])).
+        Result:set("tools", a([echoTool(), getTimeTool(), onecConnectTool(), onecQueryTool(), onecExecTool()])).
 
 class predicates
     onToolsCall : mcpSession::mcpMethod.
@@ -102,6 +102,9 @@ clauses
         Tool:set_string("description",
             "Connects to the 1C:ERP infobase and keeps the connection for the rest of the session,"
             " so that onec_query reuses it instead of connecting on every call."
+            " Call it only when onec_query or onec_exec answer that there is no connection:"
+            " the connection is usually opened before the conversation starts, and then this tool is not needed."
+            " Take the parameters from the user when no connection was made before."
             " An omitted or empty parameter reuses the value of the previous onec_connect call."),
         Tool:set_object("inputSchema", Schema).
 
@@ -129,7 +132,34 @@ clauses
             "Runs a query in the 1C:ERP infobase using the 1C query language (read only)"
             " and returns columns and rows as JSON. Use SELECT TOP N to limit large selections."
             " Parameters are referenced in the query text as &Name."
-            " Needs the connection established by onec_connect."),
+            " It uses the connection that is already open, so call it directly;"
+            " only when it answers that there is no connection, call onec_connect first."),
+        Tool:set_object("inputSchema", Schema).
+
+class predicates
+    onecExecTool : () -> jsonValue Tool.
+clauses
+    onecExecTool() = o(Tool) :-
+        Props = jsonObject::new(),
+        Props:set_object("code", schemaProperty("string",
+            "Code in the 1C built-in language: a fragment that runs without procedure and function headers."
+            " To return a value assign it to the variable Результат (or Result); do not use Возврат/Return")),
+        Schema = jsonObject::new(),
+        Schema:set_string("type", "object"),
+        Schema:set_object("properties", Props),
+        Schema:set("required", a([s("code")])),
+        Tool = jsonObject::new(),
+        Tool:set_string("name", "onec_exec"),
+        Tool:set_string("description",
+            "Runs code written in the 1C built-in language in the 1C infobase and returns {result} as JSON."
+            " The code runs in the server context of the cached connection, so forms, messages and other"
+            " interactive features are not available."
+            " It runs with the rights of the connected 1C user and can change data: write, post or delete only what the user asked for."
+            " References come back as {type, value, presentation}, arrays as arrays, structures as objects,"
+            " value tables as {columns, rows}, other objects as their string representation."
+            " Prefer onec_query for tabular data. A result over 50000 characters is not returned."
+            " Like onec_query, it uses the connection that is already open, so call it directly."
+            " It also needs the executor extension in the infobase."),
         Tool:set_object("inputSchema", Schema).
 
 class predicates
@@ -169,12 +199,20 @@ clauses
             Parameters = if some(P) = Args:get_object_optional("parameters") then P else jsonObject::new() end if,
             if some(MaxRows) = maxRows(Args) then
                 Outcome = onecQuery::execute(QueryText, Parameters, MaxRows),
-                Result = onecResult(Session, "onec_query", queryText, Outcome)
+                Result = onecResult(Session, "onec_query", dataText, Outcome)
             else
                 Result = textResult("max_rows must be a positive integer (at most 1000)", true)
             end if
         else
             Result = textResult("Missing required argument: query", true)
+        end if.
+
+    callTool(Session, "onec_exec", Args) = Result :-
+        !,
+        if some(Code) = Args:get_string_optional("code"), "" <> string::trim(Code) then
+            Result = onecResult(Session, "onec_exec", dataText, onecExec::execute(Code))
+        else
+            Result = textResult("Missing required argument: code", true)
         end if.
 
     callTool(_Session, Name, _Args) = _Result :-
@@ -214,9 +252,10 @@ clauses
         end if.
 
 class predicates
-    queryText : (jsonObject Data) -> string Text.
+    dataText : (jsonObject Data) -> string Text.
+    % what the model reads for the 1C tools: the JSON of the result itself
 clauses
-    queryText(Data) = json::asString(o(Data)).
+    dataText(Data) = json::asString(o(Data)).
 
 class predicates
     connectedText : (jsonObject Data) -> string Text.
