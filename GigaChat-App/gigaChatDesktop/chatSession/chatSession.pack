@@ -1,0 +1,9 @@
+﻿#include @"chatSession\chatSession.ph"
+
+% privately used packages
+#include @"pfc\multiThread\thread\thread.ph"
+#include @"pfc\multiThread\syncObject\syncObject.ph"
+#include @"utils\utils.ph"
+
+% implementations
+#include @"chatSession\chatSession.pro"
