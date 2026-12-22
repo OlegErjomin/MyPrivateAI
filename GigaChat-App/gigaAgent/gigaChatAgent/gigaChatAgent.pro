@@ -20,6 +20,8 @@ facts
 clauses
     new(Giga, Mcp, SystemPrompt) :-
         tokenHandler := writeToken,
+        lineHandler := writeLine,
+        diagnosticHandler := writeDiagnostic,
         giga := Giga,
         mcp := Mcp,
         if some(true) = giga:stream then
@@ -85,7 +87,7 @@ clauses
     step(_Functions, _Messages, _Depth) = shown("Malformed response.").
 
 % Runs the tool; failures are reported to the model as text instead of aborting the whole run, and noted
-% on the console: the answer of the model does not have to mention them.
+% through the lineHandler: the answer of the model does not have to mention them.
 predicates
     runTool : (string Name, jsonObject Args) -> string Text.
 clauses
@@ -107,15 +109,15 @@ clauses
             noteFailure(Name, Message)
         end try.
 
-% A failed call gets one short line at once. A model that corrects its query after an error is the
+% A failed call gets one short record at once. A model that corrects its query after an error is the
 % normal case, and the reasons would then only distract from the answer. They are kept for
-% showUnrecovered, which shows them after the run for every tool that did not return a result once.
+% showUnrecovered, which reports them after the run for every tool that did not return a result once.
 predicates
     noteFailure : (string Tool, string Text).
 clauses
     noteFailure(Tool, Text) :-
         failedCalls := list::append(failedCalls, [failedCall(utils::logTimeStamp(), Tool, Text)]),
-        % the reason is always in the log file, also when the console does without it
+        % the reason is always in the log file, also when nobody looks at the records
         agentLog::warn(string::format("% failed: %", Tool, Text)),
         showLine(string::format("warn: %: запрос неудачен, попробую по-другому", Tool)).
 
@@ -170,12 +172,19 @@ clauses
 predicates
     showLine : (string Text).
     showLine : (string Stamp, string Text).
-    % one line on the console, shaped like the record the server writes to its log; it starts on a
-    % new line, also after streamed text
+    % one service record, handed to the lineHandler
 clauses
     showLine(Text) :-
         showLine(utils::logTimeStamp(), Text).
     showLine(Stamp, Text) :-
+        lineHandler(Stamp, Text).
+
+predicates
+    writeLine : lineCallback.
+    % the default lineHandler: the console, shaped like the record the server writes to its log;
+    % it starts on a new line, also after streamed text
+clauses
+    writeLine(Stamp, Text) :-
         if true = lineOpen then
             console::write("\n")
         end if,
@@ -243,6 +252,8 @@ clauses
 facts
     streaming : boolean := false.
     tokenHandler : tokenCallback := erroneous. % new installs the default
+    lineHandler : lineCallback := erroneous. % new installs the default
+    diagnosticHandler : tokenCallback := erroneous. % new installs the default
     answerOpen : boolean := false. % true once the timestamp of the current answer is on the console
     lineOpen : boolean := false. % true while text was written to the console line and it is not ended
 
@@ -269,11 +280,11 @@ clauses
 
 predicates
     shown : (string Text) -> string Text.
-    % an answer that did not arrive as tokens is written like one, so that it is not lost in streaming mode
+    % an answer that did not arrive as tokens is handed to the tokenHandler like one, so that it is not lost in streaming mode
 clauses
     shown(Text) = Text :-
         if true = streaming then
-            writeToken(Text)
+            tokenHandler(Text)
         end if.
 
 predicates
@@ -359,9 +370,16 @@ predicates
 clauses
     log(Text) :-
         if true = diagnostic then
-            stdio::errorStream:write(Text),
-            stdio::errorStream:nl()
+            diagnosticHandler(Text)
         end if.
+
+predicates
+    writeDiagnostic : tokenCallback.
+    % the default diagnosticHandler: stderr, one line per record
+clauses
+    writeDiagnostic(Text) :-
+        stdio::errorStream:write(Text),
+        stdio::errorStream:nl().
 
 class predicates
     loggedArgs : (jsonObject Args) -> jsonObject LoggedArgs.

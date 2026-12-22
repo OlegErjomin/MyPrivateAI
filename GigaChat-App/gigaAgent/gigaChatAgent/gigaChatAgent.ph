@@ -9,3 +9,4 @@
 
 % exported classes
 #include @"gigaChatAgent\gigaChatAgent.cl"
+#include @"gigaChatAgent\agentSetup.cl"

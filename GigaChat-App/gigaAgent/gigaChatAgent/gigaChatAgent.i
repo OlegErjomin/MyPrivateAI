@@ -41,4 +41,25 @@ properties
     % @short Called with each fragment of the answer text in streaming mode. Default prints to the console.
     % @end
 
+/******************************************************************
+ Output handlers
+   Everything the agent reports goes through one of these three handlers,
+   so a window can show it instead of the console.
+******************************************************************/
+domains
+    lineCallback = (string Stamp, string Text).
+
+properties
+    lineHandler : lineCallback.
+    % @short Called with every service record: a failed tool call at once, and after the run the reasons
+    % of every tool that did not return a result once. `Stamp` is the time of the record.
+    % Default prints to the console.
+    % @end
+
+properties
+    diagnosticHandler : tokenCallback.
+    % @short Called with every diagnostic record (a tool call and its result, passwords masked) while
+    % `diagnostic` is true. Default writes to stderr.
+    % @end
+
 end interface gigaChatAgent
