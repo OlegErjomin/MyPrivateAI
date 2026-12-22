@@ -1,0 +1,17 @@
+﻿% own pack
+#include @"main.ph"
+
+% privately used packages
+#include @"pfc\application\Exe\exe.ph"
+#include @"pfc\gui\gui.ph"
+#include @"pfc\gui\messageLoop\messageLoop.ph"
+#include @"pfc\commandLineParser\commandLineParser.ph"
+#include @"pfc\programControl\programControl.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\stream\stream.ph"
+#include @"gigaChatAgent\gigaChatAgent.ph"
+#include @"utils\utils.ph"
+#include @"chatWindow\chatWindow.ph"
+
+% implementations
+#include @"main.pro"

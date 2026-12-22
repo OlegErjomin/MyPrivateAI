@@ -1,0 +1,19 @@
+﻿#include @"chatWindow\chatWindow.ph"
+
+% privately used packages
+#include @"pfc\gui\controls\webView2\webView2.ph"
+#include @"pfc\gui\messageBox\messageBox.ph"
+#include @"pfc\windowsApi\Shell_api\Shell_api.ph"
+#include @"pfc\windowsApi\systemInformation_api\systemInformation_api.ph"
+#include @"pfc\fileSystem\fileSystem.ph"
+#include @"pfc\list\list.ph"
+#include @"pfc\string\string.ph"
+#include @"pfc\exception\exception.ph"
+#include @"pfc\exception\exceptionDump\exceptionDump.ph"
+#include @"pfc\vpi\vpi.ph"
+#include @"chatPage\chatPage.ph"
+#include @"chatSession\chatSession.ph"
+#include @"utils\utils.ph"
+
+% implementations
+#include @"chatWindow\chatWindow.pro"

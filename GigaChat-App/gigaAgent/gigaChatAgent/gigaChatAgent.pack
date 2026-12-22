@@ -12,3 +12,4 @@
 
 % implementations
 #include @"gigaChatAgent\gigaChatAgent.pro"
+#include @"gigaChatAgent\agentSetup.pro"

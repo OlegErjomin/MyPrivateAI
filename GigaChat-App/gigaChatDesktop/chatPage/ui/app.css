@@ -1,0 +1,606 @@
+/* GigaChat desktop agent: the transcript of the conversation, an endless feed in a WebView2. */
+
+:root {
+    --bg: #f5f6f8;
+    --panel: #ffffff;
+    --text: #1c1c21;
+    --muted: #6c6c78;
+    --line: #e2e3e8;
+    --accent: #2f6fed;
+    --accent-ink: #ffffff;
+    --user: #2f6fed;
+    --user-ink: #ffffff;
+    --code-bg: #f0f1f4;
+    --border: #d7d9e0;
+    --warn: #8a5a00;
+    --warn-bg: #fff6dc;
+    --error: #b42318;
+    --error-bg: #fdf0ef;
+    --onec: #0b7a3e;
+    --onec-bg: #ebfaf1;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1c1d21;
+        --panel: #26272c;
+        --text: #e7e7ec;
+        --muted: #a1a1ad;
+        --line: #35363d;
+        --accent: #6f9dff;
+        --accent-ink: #0f1420;
+        --user: #3a6cd9;
+        --user-ink: #ffffff;
+        --code-bg: #141518;
+        --border: #3c3d46;
+        --warn: #f2b34c;
+        --warn-bg: #3a2e12;
+        --error: #ff8078;
+        --error-bg: #3c1e1c;
+        --onec: #66c973;
+        --onec-bg: #15301e;
+    }
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.topbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo, .avatar {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    font-weight: 600;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.state {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.badge {
+    padding: 1px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--line);
+}
+
+.badge.connected {
+    background: var(--onec-bg);
+    color: var(--onec);
+    border-color: transparent;
+}
+
+.badge.failed {
+    background: var(--error-bg);
+    color: var(--error);
+    border-color: transparent;
+}
+
+.ghost {
+    padding: 4px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.ghost:not(:disabled):hover {
+    color: var(--text);
+    border-color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- feed */
+
+.feed {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 4px;
+    scroll-padding-bottom: 8px;
+}
+
+#messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hint {
+    max-width: 900px;
+    margin: 48px auto;
+    text-align: center;
+    color: var(--muted);
+}
+
+#anchor {
+    height: 1px;
+}
+
+.jump {
+    position: fixed;
+    right: 28px;
+    bottom: 96px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* the question of the user */
+
+.row.user {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.bubble {
+    max-width: 80%;
+    padding: 9px 13px 5px;
+    border-radius: 16px 16px 4px 16px;
+    background: var(--user);
+    color: var(--user-ink);
+}
+
+.bubble .text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bubble time {
+    display: block;
+    margin-top: 2px;
+    text-align: right;
+    font-size: 11.5px;
+    opacity: 0.8;
+}
+
+/* the answer of the model */
+
+.row.assistant {
+    display: flex;
+    gap: 10px;
+}
+
+.article {
+    flex: 1;
+    min-width: 0;
+}
+
+.head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.who {
+    color: var(--text);
+    font-weight: 600;
+}
+
+time {
+    white-space: nowrap;
+}
+
+.caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.18em;
+    background: var(--accent);
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.empty {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* the model is thinking: three pulsing dots in place of the answer */
+
+.row.typing {
+    align-items: center;
+}
+
+.dots {
+    display: flex;
+    gap: 4px;
+    padding: 12px 2px;
+}
+
+.dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes pulse {
+    0%, 60%, 100% {
+        opacity: 0.25;
+        transform: none;
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+/* service records: what the console agent prints between the answers.
+   A run of records is one block: the lines inside it are tight, around it the gap of the feed */
+
+.rec {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 10px;
+    border-left: 3px solid var(--border);
+    border-radius: 0 6px 6px 0;
+    background: var(--panel);
+    font: 12.5px/1.5 Consolas, "Cascadia Mono", "Courier New", monospace;
+    overflow-wrap: anywhere;
+}
+
+#messages > .rec + .rec, #messages > .rec + details, #messages > details + .rec, #messages > details + details {
+    margin-top: -10px;
+}
+
+.rec time {
+    flex: none;
+    color: var(--muted);
+}
+
+.rec .tag {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.rec.warn {
+    border-left-color: var(--warn);
+    background: var(--warn-bg);
+}
+
+.rec.warn .tag {
+    color: var(--warn);
+}
+
+.rec.error {
+    border-left-color: var(--error);
+    background: var(--error-bg);
+}
+
+.rec.error .tag {
+    color: var(--error);
+}
+
+.rec.onec {
+    border-left-color: var(--onec);
+    background: var(--onec-bg);
+}
+
+.rec.onec .tag {
+    color: var(--onec);
+}
+
+/* diagnostic records: a tool call and its result, unfolded on demand */
+
+details.note {
+    display: block;
+    padding: 3px 10px;
+    border-left: 3px solid var(--border);
+    border-radius: 0 6px 6px 0;
+    background: var(--panel);
+    font: 12.5px/1.5 Consolas, "Cascadia Mono", "Courier New", monospace;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+details.note summary {
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    list-style: none;
+}
+
+details.note summary::-webkit-details-marker {
+    display: none;
+}
+
+details.note summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+}
+
+details.note[open] summary::before {
+    content: "\25BE";
+}
+
+details.note pre {
+    margin: 6px 0 2px;
+    padding: 8px 10px;
+    max-height: 280px;
+    overflow: auto;
+    white-space: pre-wrap;
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--text);
+}
+
+/* ---------------------------------------------------------------- Markdown of an answer */
+
+.body {
+    min-width: 24px;
+    overflow-wrap: anywhere;
+}
+
+.body > :first-child {
+    margin-top: 0;
+}
+
+.body > :last-child {
+    margin-bottom: 0;
+}
+
+.body h1, .body h2, .body h3, .body h4, .body h5, .body h6 {
+    margin: 1.1em 0 0.45em;
+    line-height: 1.3;
+}
+
+.body h1 {
+    font-size: 1.45em;
+}
+
+.body h2 {
+    font-size: 1.28em;
+}
+
+.body h3 {
+    font-size: 1.12em;
+}
+
+.body p, .body ul, .body ol, .body blockquote, .body pre, .body table {
+    margin: 0 0 0.7em;
+}
+
+.body ul, .body ol {
+    padding-left: 1.5em;
+}
+
+.body li + li {
+    margin-top: 0.15em;
+}
+
+.body li > p {
+    margin-bottom: 0.15em;
+}
+
+.body a {
+    color: var(--accent);
+}
+
+.body code {
+    padding: 0.12em 0.36em;
+    border-radius: 5px;
+    background: var(--code-bg);
+    font: 0.9em Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+.body pre {
+    position: relative;
+    padding: 2.5em 12px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--code-bg);
+    overflow-x: auto;
+}
+
+.body pre code {
+    padding: 0;
+    background: none;
+    font-size: 0.9em;
+    white-space: pre;
+}
+
+.codebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px 2px 12px;
+}
+
+.lang {
+    color: var(--muted);
+    font: 11.5px "Segoe UI", system-ui, sans-serif;
+}
+
+.copy {
+    padding: 1px 9px;
+    font-size: 12px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.copy:hover {
+    color: var(--text);
+    border-color: var(--muted);
+}
+
+.body blockquote {
+    padding: 2px 14px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+}
+
+.body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+.body th, .body td {
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+.body th {
+    background: var(--code-bg);
+    font-weight: 600;
+}
+
+.body hr {
+    margin: 1em 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+.body img {
+    max-width: 100%;
+}
+
+/* ---------------------------------------------------------------- composer */
+
+.composer {
+    flex: none;
+    padding: 10px 16px 12px;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+}
+
+.composer-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+textarea {
+    flex: 1;
+    min-height: 38px;
+    max-height: 200px;
+    padding: 8px 12px;
+    resize: none;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--accent);
+}
+
+textarea:disabled {
+    opacity: 0.6;
+}
+
+.send {
+    flex: none;
+    padding: 8px 18px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+}
+
+.send:not(:disabled):hover {
+    filter: brightness(1.08);
+}
+
+.offscreen {
+    position: fixed;
+    top: 0;
+    left: -9999px;
+}
