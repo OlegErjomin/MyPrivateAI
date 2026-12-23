@@ -157,7 +157,7 @@
         row.appendChild(avatar);
         row.appendChild(article);
         list.appendChild(row);
-        current = {body: body, text: ''};
+        current = {body: body, head: head, text: ''};
         render();
     }
 
@@ -179,11 +179,23 @@
         if (current.text) {
             current.body.innerHTML = md.render(current.text);
             decorate(current.body);
+            addCopyButton(current.text, current.head);
         } else {
             current.body.appendChild(el('p', 'empty', 'Модель вернула пустой ответ'));
         }
         current = null;
         keepBottom();
+    }
+
+    // once the answer is complete it can be copied as it came from the model: a button in the
+    // header of the answer
+    function addCopyButton(text, head) {
+        const copy = iconButton('copy', 'Скопировать ответ');
+        copy.classList.add('answer-copy');
+        copy.addEventListener('click', function () {
+            copyText(text, copy);
+        });
+        head.appendChild(copy);
     }
 
     // the model is thinking: a row with three pulsing dots where the answer will stand. The service
@@ -215,14 +227,41 @@
             const language = code && /language-([\w-]+)/.exec(code.className);
             const bar = el('div', 'codebar');
             bar.appendChild(el('span', 'lang', language ? language[1] : ''));
-            const copy = el('button', 'copy', 'Копировать');
-            copy.type = 'button';
+            const copy = iconButton('copy', 'Копировать');
             copy.addEventListener('click', function () {
                 copyText(code ? code.textContent : pre.textContent, copy);
             });
             bar.appendChild(copy);
             pre.appendChild(bar);
         });
+    }
+
+    // a copy button is an icon whose meaning stands in the tooltip; after a click the tick or the
+    // cross takes the place of the icon for a moment, and the tooltip says the same
+    const icons = {
+        copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+        check: '<path d="M20 6L9 17l-5-5"/>',
+        cross: '<path d="M18 6L6 18M6 6l12 12"/>'
+    };
+
+    function iconButton(icon, label) {
+        const button = el('button', 'copy');
+        button.type = 'button';
+        button.setAttribute('data-label', label);
+        setIcon(button, icons[icon]);
+        setLabel(button, label);
+        return button;
+    }
+
+    function setIcon(button, shape) {
+        button.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"' +
+            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + '</svg>';
+    }
+
+    // the tooltip of the button, and the same text for a screen reader
+    function setLabel(button, label) {
+        button.title = label;
+        button.setAttribute('aria-label', label);
     }
 
     function copyText(text, button) {
@@ -237,9 +276,14 @@
             copied = false;
         }
         document.body.removeChild(area);
-        button.textContent = copied ? 'Скопировано' : 'Не удалось скопировать';
+        const result = copied ? 'Скопировано' : 'Не удалось скопировать';
+        button.classList.toggle('failed', !copied);
+        setIcon(button, copied ? icons.check : icons.cross);
+        setLabel(button, result);
         setTimeout(function () {
-            button.textContent = 'Копировать';
+            button.classList.remove('failed');
+            setIcon(button, icons.copy);
+            setLabel(button, button.getAttribute('data-label'));
         }, 1500);
     }
 

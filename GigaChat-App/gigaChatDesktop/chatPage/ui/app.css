@@ -244,6 +244,13 @@ time {
     white-space: nowrap;
 }
 
+/* the copy button of a complete answer stands at the right end of the header */
+
+.head .answer-copy {
+    align-self: center;
+    margin-left: auto;
+}
+
 .caret {
     display: inline-block;
     width: 2px;
@@ -500,17 +507,27 @@ details.note pre {
     font: 11.5px "Segoe UI", system-ui, sans-serif;
 }
 
+/* the copy button of a code block and of an answer: an icon, its meaning in the tooltip */
+
 .copy {
-    padding: 1px 9px;
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
     color: var(--muted);
     background: transparent;
-    border: 1px solid var(--border);
 }
 
 .copy:hover {
     color: var(--text);
-    border-color: var(--muted);
+    background: var(--line);
+}
+
+.copy.failed {
+    color: var(--error);
 }
 
 .body blockquote {
