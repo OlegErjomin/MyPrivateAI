@@ -1,21 +1,22 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<projectData-map auto-formatting="true" description="GigaChat desktop agent" final_directory="exe" intermediate_directory="obj" debug_directory="deb" pattern="GUI application (SDI)" rules="GUI" version="6">
+<projectData-map auto-formatting="true" debug_directory="deb" description="GigaChat desktop agent" final_directory="exe" intermediate_directory="obj" pattern="GUI application (SDI)" rules="GUI" version="6">
   <include_directory-list>
     <include_directory>.</include_directory>
     <include_directory>$(ProDir)</include_directory>
     <include_directory>..\gigaAgent</include_directory>
   </include_directory-list>
   <item-set key="filename">
+    <item-map filename="$(ProDir)dll\WebView2Loader.dll" />
+    <item-map filename="$(ProDir)lib\boostRegex.lib" />
     <item-map filename="$(ProDir)lib\vipInit.lib" />
     <item-map filename="$(ProDir)lib\vipKernel.lib" />
     <item-map filename="$(ProDir)lib\vipRun.lib" />
-    <item-map filename="$(ProDir)lib\win32.lib" />
     <item-map filename="$(ProDir)lib\vipVpi.lib" />
-    <item-map filename="$(ProDir)lib\boostRegex.lib" />
+    <item-map filename="$(ProDir)lib\win32.lib" />
     <item-map filename="$(ProDir)pfc\application\Exe\exe.pack" />
     <item-map filename="$(ProDir)pfc\async\async.pack" />
-    <item-map filename="$(ProDir)pfc\async\executionContext\executionContext_pool\executionContext_pool.pack" />
     <item-map filename="$(ProDir)pfc\async\executionContext\executionContext.pack" />
+    <item-map filename="$(ProDir)pfc\async\executionContext\executionContext_pool\executionContext_pool.pack" />
     <item-map filename="$(ProDir)pfc\async\future\future.pack" />
     <item-map filename="$(ProDir)pfc\async\queueAsync\queueAsync.pack" />
     <item-map filename="$(ProDir)pfc\async\support\resumable\resumable.pack" />
@@ -43,13 +44,13 @@
     <item-map filename="$(ProDir)pfc\collection\M\arrayM_inline\arrayM_inline.pack" />
     <item-map filename="$(ProDir)pfc\collection\M\mapM_redBlack\mapM_redBlack.pack" />
     <item-map filename="$(ProDir)pfc\collection\M\queueM_fact\queueM_fact.pack" />
-    <item-map filename="$(ProDir)pfc\collection\M\setM_redBlack_cas\setM_redBlack_cas.pack" />
     <item-map filename="$(ProDir)pfc\collection\M\setM_redBlack\setM_redBlack.pack" />
+    <item-map filename="$(ProDir)pfc\collection\M\setM_redBlack_cas\setM_redBlack_cas.pack" />
+    <item-map filename="$(ProDir)pfc\collection\M\varM\varM.pack" />
     <item-map filename="$(ProDir)pfc\collection\M\varM\varM_boolean\varM_boolean.pack" />
     <item-map filename="$(ProDir)pfc\collection\M\varM\varM_integer\varM_integer.pack" />
     <item-map filename="$(ProDir)pfc\collection\M\varM\varM_lazy\varM_lazy.pack" />
     <item-map filename="$(ProDir)pfc\collection\M\varM\varM_optional\varM_optional.pack" />
-    <item-map filename="$(ProDir)pfc\collection\M\varM\varM.pack" />
     <item-map filename="$(ProDir)pfc\collection\support\collectionMsupport\collectionMsupport.pack" />
     <item-map filename="$(ProDir)pfc\collection\support\collectionSupport\collectionSupport.pack" />
     <item-map filename="$(ProDir)pfc\collection\support\mapMSupport\mapMSupport.pack" />
@@ -131,12 +132,12 @@
     <item-map filename="$(ProDir)pfc\math\math.pack" />
     <item-map filename="$(ProDir)pfc\math\random\random.pack" />
     <item-map filename="$(ProDir)pfc\memory\memory.pack" />
+    <item-map filename="$(ProDir)pfc\memory\segmented\segmented.pack" />
     <item-map filename="$(ProDir)pfc\memory\segmented\segmented_binary\segmented_binary.pack" />
     <item-map filename="$(ProDir)pfc\memory\segmented\segmented_utf16\segmented_utf16.pack" />
     <item-map filename="$(ProDir)pfc\memory\segmented\segmented_utf16\textSupport_utf16\textSupport_utf16.pack" />
     <item-map filename="$(ProDir)pfc\memory\segmented\segmented_utf8\segmented_utf8.pack" />
     <item-map filename="$(ProDir)pfc\memory\segmented\segmented_utf8\textSupport_utf8\textSupport_utf8.pack" />
-    <item-map filename="$(ProDir)pfc\memory\segmented\segmented.pack" />
     <item-map filename="$(ProDir)pfc\memory\segmented\segmentedSupport\segmentedSupport.pack" />
     <item-map filename="$(ProDir)pfc\memory\weakReference\weakReference.pack" />
     <item-map filename="$(ProDir)pfc\multiThread\compareAndSwap\compareAndSwap.pack" />
@@ -168,8 +169,8 @@
     <item-map filename="$(ProDir)pfc\syntax\scannerSupport\scannerSupport.pack" />
     <item-map filename="$(ProDir)pfc\time\iso8601Parser\iso8601Parser.pack" />
     <item-map filename="$(ProDir)pfc\time\time.pack" />
-    <item-map filename="$(ProDir)pfc\vpi\vpi_native\vpi_native.pack" />
     <item-map filename="$(ProDir)pfc\vpi\vpi.pack" />
+    <item-map filename="$(ProDir)pfc\vpi\vpi_native\vpi_native.pack" />
     <item-map filename="$(ProDir)pfc\vpi\vpiDomains\vpiDomains.pack" />
     <item-map filename="$(ProDir)pfc\web\http\http.pack" />
     <item-map filename="$(ProDir)pfc\web\http\httpHeaders\httpHeaders.pack" />
@@ -229,7 +230,6 @@
     <item-map filename="$(ProDir)pfc\windowsApi\WinErrors\WinErrors.pack" />
     <item-map filename="$(ProDir)pfc\windowsAPI\winHttp_api\winHttp_api.pack" />
     <item-map filename="$(ProDir)pfc\windowsapi\winSock2_api\winSock2_api.pack" />
-    <item-map filename="$(ProDir)dll\WebView2Loader.dll" />
     <item-map filename="..\gigaAgent\gigaChatAgent\gigaChatAgent.pack" />
     <item-map filename="..\gigaAgent\gigaChatApi\gigaChatApi.pack" />
     <item-map filename="..\gigaAgent\HttpUtility\HttpUtility.pack" />
