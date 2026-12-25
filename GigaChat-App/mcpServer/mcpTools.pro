@@ -117,7 +117,9 @@ clauses
                 "Values of &Name parameters, keyed by name without &. A value is a string, number, boolean,"
                 " array (for IN), or an object with fields type and value, for example type Date and value"
                 " 2026-01-31T00:00:00, or type CatalogRef.Name and value GUID"),
-        ParametersProp:set_object("properties", jsonObject::new()),
+        %ParametersProp:set_object("properties", jsonObject::new()),
+        ParametersProp:set_string("description",
+            "Query parameters. Key is parameter name without &. " "Value is string, number, or boolean. " "Example: {\"Номер\": \"834594590\"}"),
         Props = jsonObject::new(),
         Props:set_object("query", schemaProperty("string", "Query text in the 1C query language")),
         Props:set_object("parameters", ParametersProp),
@@ -125,7 +127,7 @@ clauses
         Schema = jsonObject::new(),
         Schema:set_string("type", "object"),
         Schema:set_object("properties", Props),
-        Schema:set("required", a([s("query")])),
+        Schema:set("required", a([s("query"), s("parameters")])),
         Tool = jsonObject::new(),
         Tool:set_string("name", "onec_query"),
         Tool:set_string("description",
@@ -141,9 +143,10 @@ class predicates
 clauses
     onecExecTool() = o(Tool) :-
         Props = jsonObject::new(),
-        Props:set_object("code", schemaProperty("string",
-            "Code in the 1C built-in language: a fragment that runs without procedure and function headers."
-            " To return a value assign it to the variable Результат (or Result); do not use Возврат/Return")),
+        Props:set_object("code",
+            schemaProperty("string",
+                "Code in the 1C built-in language: a fragment that runs without procedure and function headers."
+                " To return a value assign it to the variable Результат (or Result); do not use Возврат/Return")),
         Schema = jsonObject::new(),
         Schema:set_string("type", "object"),
         Schema:set_object("properties", Props),
@@ -189,8 +192,8 @@ clauses
 
     callTool(Session, "onec_connect", Args) = Result :-
         !,
-        Outcome = onecConnection::connect(Args:get_string_default("connection_string"), Args:get_string_default("usr"),
-            Args:get_string_default("pwd")),
+        Outcome =
+            onecConnection::connect(Args:get_string_default("connection_string"), Args:get_string_default("usr"), Args:get_string_default("pwd")),
         Result = onecResult(Session, "onec_connect", connectedText, Outcome).
 
     callTool(Session, "onec_query", Args) = Result :-
@@ -209,7 +212,7 @@ clauses
 
     callTool(Session, "onec_exec", Args) = Result :-
         !,
-        if some(Code) = Args:get_string_optional("code"), "" <> string::trim(Code) then
+        if some(Code) = Args:get_string_optional("code") and "" <> string::trim(Code) then
             Result = onecResult(Session, "onec_exec", dataText, onecExec::execute(Code))
         else
             Result = textResult("Missing required argument: code", true)

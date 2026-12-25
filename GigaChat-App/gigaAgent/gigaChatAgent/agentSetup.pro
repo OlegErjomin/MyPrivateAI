@@ -4,11 +4,12 @@ implement agentSetup
     open core, json
 
 constants
-    baseInstructions : string = "Ты квалифицированный пользователь 1С. Используй MCP сервер для выполнения запросов к информационной базе, и другие инструменты когда это нужно.".
+    baseInstructions : string =
+        "Ты квалифицированный пользователь 1С. Используй MCP сервер для выполнения запросов к информационной базе, и другие инструменты когда это нужно.".
 
 clauses
     logFileOf(Config, Default) = LogFile :-
-        if o(ConfigObj) = Config, some(s(Configured)) = ConfigObj:get_optional("logFile"), "" <> Configured then
+        if o(ConfigObj) = Config and some(s(Configured)) = ConfigObj:get_optional("logFile") and "" <> Configured then
             LogFile = Configured
         else
             LogFile = Default
@@ -16,7 +17,7 @@ clauses
 
 clauses
     diagnosticEnabled(Config) = Enabled :-
-        if o(ConfigObj) = Config, some(true) = ConfigObj:get_boolean_optional("diagnostic") then
+        if o(ConfigObj) = Config and some(true) = ConfigObj:get_boolean_optional("diagnostic") then
             Enabled = true
         else
             Enabled = false
@@ -40,7 +41,7 @@ clauses
 
 clauses
     connectOnec(Mcp, Config, Reporter) = State :-
-        if o(ConfigObj) = Config, some(o(Onec)) = ConfigObj:get_optional("onec"), some(Arguments) = onecArguments(Onec) then
+        if o(ConfigObj) = Config and some(o(Onec)) = ConfigObj:get_optional("onec") and some(Arguments) = onecArguments(Onec) then
             try
                 % said before the call: a 1C server that does not answer holds this record for a long time
                 Reporter(string::format("1C: connecting to the infobase as user %...", Arguments:get_string("usr"))),
@@ -57,19 +58,23 @@ clauses
         end if.
 
 clauses
-    instructions(connected) = string::concat(baseInstructions,
-        " Подключение к информационной базе 1С уже установлено и действует до конца сеанса."
-        " Вызывай onec_query и onec_exec напрямую. Не вызывай onec_connect"
-        " и не проси у пользователя строку подключения, имя пользователя или пароль.").
-    instructions(failed) = string::concat(baseInstructions,
-        " Подключиться к информационной базе 1С не удалось, сообщение об ошибке агент только что показал пользователю,"
-        " а параметры подключения задаются в его файле config.json."
-        " Сообщи пользователю об этом: параметры нужно исправить в config.json и перезапустить агента."
-        " Сам параметры подключения не запрашивай. Если пользователь попросит повторить подключение,"
-        " вызови onec_connect без аргументов: сервер повторит попытку с теми же параметрами.").
-    instructions(notConfigured) = string::concat(baseInstructions,
-        " Подключения к информационной базе 1С сейчас нет. Если для ответа нужны данные 1С,"
-        " попроси у пользователя строку подключения, имя пользователя и пароль и вызови onec_connect,"
-        " затем onec_query и onec_exec.").
+    instructions(connected) =
+        string::concat(baseInstructions,
+            " Подключение к информационной базе 1С уже установлено и действует до конца сеанса."
+            " Вызывай onec_query и onec_exec напрямую. Не вызывай onec_connect"
+            " и не проси у пользователя строку подключения, имя пользователя или пароль."
+            " Обязательно извлекай параметры запроса из промпта.").
+    instructions(failed) =
+        string::concat(baseInstructions,
+            " Подключиться к информационной базе 1С не удалось, сообщение об ошибке агент только что показал пользователю,"
+            " а параметры подключения задаются в его файле config.json."
+            " Сообщи пользователю об этом: параметры нужно исправить в config.json и перезапустить агента."
+            " Сам параметры подключения не запрашивай. Если пользователь попросит повторить подключение,"
+            " вызови onec_connect без аргументов: сервер повторит попытку с теми же параметрами.").
+    instructions(notConfigured) =
+        string::concat(baseInstructions,
+            " Подключения к информационной базе 1С сейчас нет. Если для ответа нужны данные 1С,"
+            " попроси у пользователя строку подключения, имя пользователя и пароль и вызови onec_connect,"
+            " затем onec_query и onec_exec.").
 
 end implement agentSetup
