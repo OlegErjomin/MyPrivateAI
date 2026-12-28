@@ -3,8 +3,10 @@ import * as path from "path";
 import * as vscode from "vscode";
 import { runBuild } from "./build";
 import { goToCounterpart } from "./counterpart";
+import { startDebug } from "./debug";
 import { splitCommandLine } from "./edit";
 import { newClass } from "./newClass";
+import { runPlatform } from "./platform";
 import { VipWorkspace } from "./viprolog";
 import { buildablePlatforms, outputFile, VipProject } from "./vipProject";
 
@@ -12,18 +14,6 @@ import { buildablePlatforms, outputFile, VipProject } from "./vipProject";
 const PREFIX = "visualProlog";
 
 const error = (e: unknown): string => (e instanceof Error ? e.message : String(e));
-
-/** The platform **Run** starts: the setting, else the one of the build setting, else the one whose program is there. */
-function runPlatform(project: VipProject, projectFile: string, setting: string, buildSetting: string): string {
-    const buildable = buildablePlatforms(project);
-    if (setting !== "auto") {
-        return setting;
-    }
-    if (buildSetting !== "all" && buildable.includes(buildSetting)) {
-        return buildSetting;
-    }
-    return buildable.find((platform) => fs.existsSync(outputFile(project, projectFile, platform))) ?? buildable[0] ?? "Win32";
-}
 
 export function registerCommands(vip: VipWorkspace): vscode.Disposable[] {
     const config = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration("visualProlog");
@@ -114,6 +104,15 @@ export function registerCommands(vip: VipWorkspace): vscode.Disposable[] {
         newClass: (argument?: unknown) => newClass(vip, argument),
         goToCounterpart: () => goToCounterpart(),
         openHelp: () => vip.openHelp(),
+
+        /** Builds and debugs the project with the Debug Adapter; the session is a `visual-prolog` launch configuration. */
+        debug: async (argument?: unknown): Promise<boolean | undefined> => {
+            const project = await projectOf(argument);
+            if (!project) {
+                return undefined;
+            }
+            return startDebug(vip, project);
+        },
     };
     /** The commands whose project file is the argument, the current one otherwise. */
     const withProject = (action: (project: vscode.Uri) => Promise<unknown>) => async (argument?: unknown): Promise<void> => {

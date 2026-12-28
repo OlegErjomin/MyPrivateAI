@@ -1,8 +1,8 @@
 {
   "name": "visual-prolog",
   "displayName": "Visual Prolog",
-  "description": "Visual Prolog language support: syntax highlighting, snippets, build and run with vipBuilder, project navigation.",
-  "version": "0.1.0",
+  "description": "Visual Prolog language support: syntax highlighting, snippets, build, run and debug with vipBuilder and the Debug Adapter, project navigation.",
+  "version": "0.1.2",
   "publisher": "olegerjomin",
   "repository": {
     "type": "git",
@@ -26,7 +26,8 @@
   "icon": "icons/Vip-icon-9012-256x256.png",
   "main": "./out/extension.js",
   "activationEvents": [
-    "onTaskType:visual-prolog"
+    "onTaskType:visual-prolog",
+    "onDebugResolve:visual-prolog"
   ],
   "contributes": {
     "languages": [
@@ -156,6 +157,93 @@
         ]
       }
     ],
+    "debuggers": [
+      {
+        "type": "visual-prolog",
+        "label": "Visual Prolog",
+        "languages": [
+          "visual-prolog"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [],
+            "properties": {
+              "project": {
+                "type": "string",
+                "description": "The .vipprj file of the project to debug. Leave empty for the project of the active file or the selected one."
+              },
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "Win32",
+                  "x64"
+                ],
+                "default": "auto",
+                "description": "Platform to build and debug. auto: the build setting when it names one, else the platform whose program is there."
+              },
+              "program": {
+                "type": "string",
+                "description": "The program to debug. Default: the program the project builds for the platform."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Working directory of the program. Default: the directory of the project file, where config.json is."
+              },
+              "args": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "default": [],
+                "description": "Arguments of the program; a string is split the way a command line is. Default: visualProlog.debug.arguments."
+              },
+              "build": {
+                "type": "boolean",
+                "default": true,
+                "description": "Build the project before debugging."
+              },
+              "debugDirectory": {
+                "type": "string",
+                "description": "Where the debug information is. Default: the debug directory the project names for the platform, deb or deb64."
+              },
+              "adapter": {
+                "type": "string",
+                "description": "The Debug Adapter to start: its executable, a folder or a command line. Default: visualProlog.debug.adapter, else the adapter found in the installation."
+              },
+              "adapterArguments": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": [],
+                "description": "Extra arguments for the Debug Adapter."
+              }
+            }
+          }
+        },
+        "configurationSnippets": [
+          {
+            "label": "Visual Prolog: Debug project",
+            "description": "Build and debug a Visual Prolog project with the Debug Adapter of the installation",
+            "body": {
+              "type": "visual-prolog",
+              "request": "launch",
+              "name": "Debug Visual Prolog program",
+              "project": "^\"\\${workspaceFolder}/app.vipprj\""
+            }
+          }
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "visual-prolog"
+      }
+    ],
     "configuration": {
       "title": "Visual Prolog",
       "properties": {
@@ -163,7 +251,7 @@
           "type": "string",
           "default": "",
           "scope": "machine-overridable",
-          "markdownDescription": "Directory of the Visual Prolog installation, the one that contains `bin64\u000bipBuilder.exe` (or `bin\u000bipBuilder.exe`). Leave empty to auto-detect: each workspace folder and its parents are searched, then the folders below it, for `node_modules@pdc_vip\u000bisual-prolog`; then `vipBuilder` is looked up on `PATH`, in the registry and in `C:VIP-*`."
+          "markdownDescription": "Directory of the Visual Prolog installation, the one that contains `bin64\\vipBuilder.exe` (or `bin\\vipBuilder.exe`). Leave empty to auto-detect: each workspace folder and its parents are searched, then the folders below it, for `node_modules\\@pdc_vip\\visual-prolog`; then `vipBuilder` is looked up on `PATH`, in the registry and in `C:\\VIP-*`."
         },
         "visualProlog.build.platform": {
           "type": "string",
@@ -212,6 +300,27 @@
           ],
           "scope": "resource",
           "description": "Glob patterns for folders that are not searched for .vipprj project files."
+        },
+        "visualProlog.debug.adapter": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The Debug Adapter of Visual Prolog: the executable, a folder to look in, or an executable with arguments, e.g. `C:\\VIP\\bin64\\vipDA.exe` or `vipDA.exe --log`. Leave empty to look for `vipDA.exe` in `bin64`, then `bin`, of the installation — or failing that an `.exe` whose name speaks of debugging and an adapter."
+        },
+        "visualProlog.debug.builderArguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "Extra arguments for `vipBuilder`, on top of `#visualProlog.build.builderArguments#`, when a debug session builds the project."
+        },
+        "visualProlog.debug.arguments": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Arguments passed to the program started by a debug session whose configuration names none."
         }
       }
     },
@@ -234,6 +343,11 @@
         "command": "visualProlog.run",
         "title": "Run",
         "icon": "$(play)"
+      },
+      {
+        "command": "visualProlog.debug",
+        "title": "Debug",
+        "icon": "$(debug-alt)"
       },
       {
         "command": "visualProlog.selectProject",
@@ -287,6 +401,10 @@
           "when": "workspaceFolderCount > 0"
         },
         {
+          "command": "visualProlog.debug",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
           "command": "visualProlog.selectProject",
           "when": "workspaceFolderCount > 0"
         },
@@ -305,6 +423,11 @@
           "command": "visualProlog.run",
           "when": "resourceLangId == visual-prolog || resourceExtname == .vipprj",
           "group": "navigation@11"
+        },
+        {
+          "command": "visualProlog.debug",
+          "when": "resourceLangId == visual-prolog || resourceExtname == .vipprj",
+          "group": "navigation@12"
         }
       ],
       "editor/context": [
@@ -331,9 +454,14 @@
           "group": "2_workspace@12"
         },
         {
-          "command": "visualProlog.openInIde",
+          "command": "visualProlog.debug",
           "when": "resourceExtname == .vipprj",
           "group": "2_workspace@13"
+        },
+        {
+          "command": "visualProlog.openInIde",
+          "when": "resourceExtname == .vipprj",
+          "group": "2_workspace@14"
         },
         {
           "command": "visualProlog.newClass",
