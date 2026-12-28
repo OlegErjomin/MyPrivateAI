@@ -106,6 +106,11 @@ export function outputFile(project: VipProject, projectFile: string, platform: s
     return path.resolve(path.dirname(projectFile), directoryOf(project, "final", platform), path.basename(projectFile, path.extname(projectFile)) + extension);
 }
 
+/** Where the debug information of a platform's build goes, absolute: the debug directory the debugger reads. */
+export function debugDirectoryOf(project: VipProject, projectFile: string, platform: string): string {
+    return path.resolve(path.dirname(projectFile), directoryOf(project, "debug", platform));
+}
+
 /**
  * Where a file goes in the project: after the last item of its list, on a line indented like the
  * items already there.

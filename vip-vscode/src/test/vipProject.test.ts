@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import * as path from "path";
 import { test } from "node:test";
 import { applyInsertion } from "../edit";
-import { buildablePlatforms, directoryOf, expandVariables, outputFile, parseVipProject, planItem, projectPacks, resolveProjectPath, targetOf, VipProjectError } from "../vipProject";
+import { buildablePlatforms, debugDirectoryOf, directoryOf, expandVariables, outputFile, parseVipProject, planItem, projectPacks, resolveProjectPath, targetOf, VipProjectError } from "../vipProject";
 
 const PROJECT = [
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
@@ -79,6 +79,12 @@ test("the program a build produces is named after the project file", () => {
     assert.equal(outputFile(project, PROJECT_FILE, "x64"), path.resolve("C:\\work", "GigaChat-App", "gigaAgent", "exe64", "gigaAgent.exe"));
     assert.equal(outputFile(project, PROJECT_FILE, "Win32"), path.resolve("C:\\work", "GigaChat-App", "gigaAgent", "exe", "gigaAgent.exe"));
     assert.equal(outputFile(parseVipProject('<projectData-map rules="DLL" version="6" />'), "C:\\x\\thing.vipprj", "Win32"), path.resolve("C:\\x", "exe", "thing.dll"));
+});
+
+test("the debug directory of a platform's build", () => {
+    const project = parseVipProject(PROJECT);
+    assert.equal(debugDirectoryOf(project, PROJECT_FILE, "Win32"), path.resolve("C:\\work", "GigaChat-App", "gigaAgent", "deb"));
+    assert.equal(debugDirectoryOf(project, PROJECT_FILE, "x64"), path.resolve("C:\\work", "GigaChat-App", "gigaAgent", "deb64"));
 });
 
 test("variables, the project's own packs, the path of a listed file", () => {
