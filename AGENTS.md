@@ -4,6 +4,7 @@
 - Independent Windows Visual Prolog (PDC / BestProlog) projects; no root build, workspace, or package manager.
 - `GigaChat-App/` is the active app: `gigaAgent` (32-bit console client), `gigaChatDesktop` (window client with the transcript in a WebView2 control, built on the packages of `gigaAgent`) and `mcpServer` (64-bit MCP stdio server with a 1C COM tool).
 - `VIP-Ollama/`, `TestCOM/`, and `Python Exercises/` are separate experiments.
+- `vip-vscode/` is the VS Code extension for Visual Prolog (TypeScript, with its own `package.json`, `npm run compile` and `npm test`): coloring, outline and folding, `vipBuilder` tasks that put the builder's problems in the Problems panel, and a New Class wizard. `vip-vscode/README.md` has the rest.
 - Load the repo-local `visual-prolog` skill (`skills/visual-prolog/SKILL.md`) before editing `.pro`/`.cl`/`.i`/`.pack`.
 
 ## Build and run

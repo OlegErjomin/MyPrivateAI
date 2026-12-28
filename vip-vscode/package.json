@@ -1,0 +1,369 @@
+{
+  "name": "visual-prolog",
+  "displayName": "Visual Prolog",
+  "description": "Visual Prolog language support: syntax highlighting, snippets, build and run with vipBuilder, project navigation.",
+  "version": "0.1.0",
+  "publisher": "olegerjomin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OlegErjomin/MyPrivateAI.git",
+    "directory": "vip-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "visual prolog",
+    "prolog",
+    "vip",
+    "pdc"
+  ],
+  "icon": "icons/Vip-icon-9012-256x256.png",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onTaskType:visual-prolog"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "visual-prolog",
+        "aliases": [
+          "Visual Prolog",
+          "visual-prolog"
+        ],
+        "extensions": [
+          ".pro",
+          ".cl",
+          ".i",
+          ".ph",
+          ".pack"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/vip-file-light.svg",
+          "dark": "./icons/vip-file-dark.svg"
+        }
+      },
+      {
+        "id": "visual-prolog-grammar",
+        "aliases": [
+          "Visual Prolog Grammar"
+        ],
+        "extensions": [
+          ".vipgrm"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/vip-file-light.svg",
+          "dark": "./icons/vip-file-dark.svg"
+        }
+      },
+      {
+        "id": "xml",
+        "extensions": [
+          ".vipprj",
+          ".vipsln"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "visual-prolog",
+        "scopeName": "source.visual-prolog",
+        "path": "./syntaxes/visual-prolog.tmLanguage.json"
+      },
+      {
+        "language": "visual-prolog-grammar",
+        "scopeName": "source.vip-grammar",
+        "path": "./syntaxes/vip-grammar.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "visual-prolog",
+        "path": "./snippets/visual-prolog.json"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "visual-prolog",
+        "required": [
+          "project"
+        ],
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Path of the .vipprj file, relative to the workspace folder or absolute."
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "build",
+              "rebuild"
+            ],
+            "description": "build compiles what changed (the default), rebuild compiles everything."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "all",
+              "Win32",
+              "x64"
+            ],
+            "description": "Platform to build. Defaults to the visualProlog.build.platform setting."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Additional arguments for vipBuilder."
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "visual-prolog",
+        "label": "Visual Prolog builder",
+        "owner": "visual-prolog",
+        "source": "vipBuilder",
+        "fileLocation": [
+          "absolute"
+        ],
+        "pattern": [
+          {
+            "regexp": "^(.+?)\\((\\d+),\\s*(\\d+)\\)\\s*:\\s*(?:fatal\\s+)?(error|warning|info)(?:rmation)?\\s+([A-Za-z]*\\d*)\\s*:\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          },
+          {
+            "regexp": "^(.+?)\\s*:\\s*(?:fatal\\s+)?(error|warning|info)(?:rmation)?\\s+(LNK\\d+)\\s*:\\s*(.*)$",
+            "file": 1,
+            "severity": 2,
+            "code": 3,
+            "message": 4
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Visual Prolog",
+      "properties": {
+        "visualProlog.vipDir": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Directory of the Visual Prolog installation, the one that contains `bin64\u000bipBuilder.exe` (or `bin\u000bipBuilder.exe`). Leave empty to auto-detect: each workspace folder and its parents are searched, then the folders below it, for `node_modules@pdc_vip\u000bisual-prolog`; then `vipBuilder` is looked up on `PATH`, in the registry and in `C:VIP-*`."
+        },
+        "visualProlog.build.platform": {
+          "type": "string",
+          "enum": [
+            "all",
+            "Win32",
+            "x64"
+          ],
+          "default": "all",
+          "scope": "window",
+          "markdownDescription": "Platform used by the **Build** and **Rebuild** commands and by the build task. `all` is what `vipBuilder` does without `/platform`: Win32 first, then x64."
+        },
+        "visualProlog.build.builderArguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "Extra arguments appended to the `vipBuilder` command line, e.g. `\"/numberofprocess\", \"4\"`."
+        },
+        "visualProlog.run.platform": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "Win32",
+            "x64"
+          ],
+          "default": "auto",
+          "scope": "resource",
+          "markdownDescription": "Platform of the program the **Run** command starts. `auto`: the `#visualProlog.build.platform#` setting when it names one, else the platform whose program the project already has, Win32 before x64. Run builds that platform only."
+        },
+        "visualProlog.run.arguments": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Arguments passed to the program started by the Run command."
+        },
+        "visualProlog.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**"
+          ],
+          "scope": "resource",
+          "description": "Glob patterns for folders that are not searched for .vipprj project files."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "visualProlog.build",
+        "title": "Build",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "visualProlog.rebuild",
+        "title": "Rebuild",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "visualProlog.buildPlatform",
+        "title": "Build for Platform..."
+      },
+      {
+        "command": "visualProlog.run",
+        "title": "Run",
+        "icon": "$(play)"
+      },
+      {
+        "command": "visualProlog.selectProject",
+        "title": "Select Project"
+      },
+      {
+        "command": "visualProlog.locateVipDir",
+        "title": "Locate Visual Prolog Installation..."
+      },
+      {
+        "command": "visualProlog.newClass",
+        "title": "New Class..."
+      },
+      {
+        "command": "visualProlog.goToCounterpart",
+        "title": "Go to Counterpart File"
+      },
+      {
+        "command": "visualProlog.openInIde",
+        "title": "Open Project in Visual Prolog IDE"
+      },
+      {
+        "command": "visualProlog.openHelp",
+        "title": "Open Visual Prolog Help"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "visualProlog.goToCounterpart",
+          "when": "editorLangId == visual-prolog"
+        },
+        {
+          "command": "visualProlog.openInIde",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "visualProlog.build",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "visualProlog.rebuild",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "visualProlog.buildPlatform",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "visualProlog.run",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "visualProlog.selectProject",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "visualProlog.newClass",
+          "when": "workspaceFolderCount > 0"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "visualProlog.build",
+          "when": "resourceLangId == visual-prolog || resourceExtname == .vipprj",
+          "group": "navigation@10"
+        },
+        {
+          "command": "visualProlog.run",
+          "when": "resourceLangId == visual-prolog || resourceExtname == .vipprj",
+          "group": "navigation@11"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "visualProlog.goToCounterpart",
+          "when": "editorLangId == visual-prolog",
+          "group": "navigation@12"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "visualProlog.build",
+          "when": "resourceExtname == .vipprj",
+          "group": "2_workspace@10"
+        },
+        {
+          "command": "visualProlog.rebuild",
+          "when": "resourceExtname == .vipprj",
+          "group": "2_workspace@11"
+        },
+        {
+          "command": "visualProlog.run",
+          "when": "resourceExtname == .vipprj",
+          "group": "2_workspace@12"
+        },
+        {
+          "command": "visualProlog.openInIde",
+          "when": "resourceExtname == .vipprj",
+          "group": "2_workspace@13"
+        },
+        {
+          "command": "visualProlog.newClass",
+          "when": "resourceExtname == .vipprj || explorerResourceIsFolder",
+          "group": "2_workspace@20"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "visualProlog.run",
+        "key": "ctrl+f5",
+        "when": "editorLangId == visual-prolog && editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "test": "node --test out/test/",
+    "package": "npm run compile && vsce package",
+    "make-icon": "node scripts/make-icon.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
+}

@@ -1,0 +1,599 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Visual Prolog",
+    "scopeName": "source.visual-prolog",
+    "comment": "Visual Prolog (PDC). The keyword classes follow the lexer of the Visual Prolog IDE itself (pfc\\gui\\controls\\sciLexer\\sciLexer.pro): major keywords, minor keywords, directives and the keys of documentation comments. Lexical rules follow the Language Reference: block comments nest, a % inside a block comment hides a */ until the end of the line, regular strings end at the end of the line, @-strings take any non-letter delimiter.",
+    "patterns": [
+        { "include": "#comments" },
+        { "include": "#directives" },
+        { "include": "#scopes" },
+        { "include": "#sections" },
+        { "include": "#base" }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                { "include": "#line-comment" },
+                { "include": "#block-comment" }
+            ]
+        },
+        "line-comment": {
+            "patterns": [
+                {
+                    "name": "comment.line.percentage.documentation.visual-prolog",
+                    "match": "(%)[ \\t]*(@(?:short|detail|example|end|exception|withdomain|noformat|fail)\\b)(.*)",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.comment.visual-prolog" },
+                        "2": { "name": "entity.name.tag.documentation.visual-prolog" }
+                    }
+                },
+                {
+                    "name": "comment.line.percentage.visual-prolog",
+                    "match": "(%).*",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.comment.visual-prolog" }
+                    }
+                }
+            ]
+        },
+        "block-comment": {
+            "name": "comment.block.visual-prolog",
+            "begin": "/\\*",
+            "end": "\\*/",
+            "beginCaptures": {
+                "0": { "name": "punctuation.definition.comment.visual-prolog" }
+            },
+            "endCaptures": {
+                "0": { "name": "punctuation.definition.comment.visual-prolog" }
+            },
+            "patterns": [
+                { "include": "#line-comment" },
+                { "include": "#block-comment" }
+            ]
+        },
+        "directives": {
+            "patterns": [
+                {
+                    "match": "(#)(bininclude|stringinclude|grammarinclude|grammargenerate|include|requires|orrequires|if|then|elseif|else|endif|message|error|export|externally|options)\\b",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.directive.visual-prolog" },
+                        "2": { "name": "keyword.control.directive.visual-prolog" }
+                    }
+                }
+            ]
+        },
+        "scopes": {
+            "patterns": [
+                {
+                    "comment": "class X ... end class X, interface Y ... end interface Y, implement Z ... end implement Z, and the object expressions `implement : X ... end implement` nested in sections. `class predicates/facts/properties` are sections. The keyword must be followed by a name, a construction interface or the end of the line, and must not follow `end`, `delegate` or `resolve`: `delegate interface i to f` and the bare keywords of embedded syntax (`scopeKind[| class |]`) are not scopes.",
+                    "begin": "(?<!\\b(?:end|delegate|resolve)[ \\t]+)\\b(monitor[ \\t]+)?(class|interface|implement)\\b(?![ \\t]+(?:predicates|facts|properties)\\b)(?=[ \\t]*(?:[a-z]|:(?!-)|$))(?:[ \\t]+([a-z][A-Za-z0-9_]*)(\\{[^}\\n]*\\})?)?",
+                    "beginCaptures": {
+                        "1": { "name": "storage.type.visual-prolog" },
+                        "2": { "name": "storage.type.visual-prolog" },
+                        "3": { "name": "entity.name.type.visual-prolog" },
+                        "4": { "name": "entity.name.type.visual-prolog" }
+                    },
+                    "end": "\\b(end)[ \\t]+(\\2)\\b(?:[ \\t]+([a-z][A-Za-z0-9_]*))?",
+                    "endCaptures": {
+                        "1": { "name": "storage.type.visual-prolog" },
+                        "2": { "name": "storage.type.visual-prolog" },
+                        "3": { "name": "entity.name.type.visual-prolog" }
+                    },
+                    "patterns": [
+                        { "include": "#comments" },
+                        { "include": "#directives" },
+                        { "include": "#qualifiers" },
+                        { "include": "#sections" },
+                        { "include": "#base" }
+                    ]
+                }
+            ]
+        },
+        "qualifiers": {
+            "patterns": [
+                {
+                    "match": "\\b(open)\\b((?:[ \\t]+(?:\\\\|[a-z][A-Za-z0-9_]*)(?:\\\\[a-z][A-Za-z0-9_]*)*)(?:[ \\t]*,[ \\t]*(?:\\\\|[a-z][A-Za-z0-9_]*)(?:\\\\[a-z][A-Za-z0-9_]*)*)*)",
+                    "captures": {
+                        "1": { "name": "storage.modifier.visual-prolog" },
+                        "2": { "name": "entity.name.namespace.visual-prolog" }
+                    }
+                },
+                {
+                    "match": "\\b(supports|inherits)\\b((?:[ \\t]+[a-z][A-Za-z0-9_]*(?:\\\\[a-z][A-Za-z0-9_]*)*)(?:[ \\t]*,[ \\t]*[a-z][A-Za-z0-9_]*(?:\\\\[a-z][A-Za-z0-9_]*)*)*)",
+                    "captures": {
+                        "1": { "name": "storage.modifier.visual-prolog" },
+                        "2": { "name": "entity.name.type.interface.visual-prolog" }
+                    }
+                },
+                {
+                    "match": "\\b(namespace)\\b((?:[ \\t]+(?:\\\\|[a-z][A-Za-z0-9_]*)(?:\\\\[a-z][A-Za-z0-9_]*)*)?)",
+                    "captures": {
+                        "1": { "name": "storage.type.visual-prolog" },
+                        "2": { "name": "entity.name.namespace.visual-prolog" }
+                    }
+                }
+            ]
+        },
+        "sections": {
+            "patterns": [
+                { "include": "#section-constants" },
+                { "include": "#section-domains" },
+                { "include": "#section-predicates" },
+                { "include": "#section-constructors" },
+                { "include": "#section-properties" },
+                { "include": "#section-facts" },
+                { "include": "#section-clauses" }
+            ]
+        },
+        "section-constants": {
+            "comment": "A section runs until the next section keyword, scope keyword or scope end that starts a line.",
+            "begin": "^[ \\t]*(constants)\\b",
+            "beginCaptures": {
+                "1": { "name": "storage.type.visual-prolog" }
+            },
+            "end": "^(?=[ \\t]*(?:(?:class[ \\t]+)?(?:constants|domains|predicates|constructors|properties|facts|clauses)\\b|(?:monitor[ \\t]+)?(?:class|interface|implement)\\b|end[ \\t]+(?:class|interface|implement)\\b))",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#directives" },
+                { "include": "#scopes" },
+                {
+                    "match": "^[ \\t]*([a-z][A-Za-z0-9_]*(?:[ \\t]*,[ \\t]*[a-z][A-Za-z0-9_]*)*)[ \\t]*(?=[:=])",
+                    "captures": {
+                        "1": { "name": "constant.other.visual-prolog" }
+                    }
+                },
+                { "include": "#base" }
+            ]
+        },
+        "section-domains": {
+            "begin": "^[ \\t]*(domains)\\b",
+            "beginCaptures": {
+                "1": { "name": "storage.type.visual-prolog" }
+            },
+            "end": "^(?=[ \\t]*(?:(?:class[ \\t]+)?(?:constants|domains|predicates|constructors|properties|facts|clauses)\\b|(?:monitor[ \\t]+)?(?:class|interface|implement)\\b|end[ \\t]+(?:class|interface|implement)\\b))",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#directives" },
+                { "include": "#scopes" },
+                {
+                    "match": "^[ \\t]*([a-z][A-Za-z0-9_]*)(\\{[^}\\n]*\\})?[ \\t]*(?==)",
+                    "captures": {
+                        "1": { "name": "entity.name.type.visual-prolog" }
+                    }
+                },
+                { "include": "#base" }
+            ]
+        },
+        "section-predicates": {
+            "begin": "^[ \\t]*(class[ \\t]+)?(predicates)\\b",
+            "beginCaptures": {
+                "1": { "name": "storage.modifier.visual-prolog" },
+                "2": { "name": "storage.type.visual-prolog" }
+            },
+            "end": "^(?=[ \\t]*(?:(?:class[ \\t]+)?(?:constants|domains|predicates|constructors|properties|facts|clauses)\\b|(?:monitor[ \\t]+)?(?:class|interface|implement)\\b|end[ \\t]+(?:class|interface|implement)\\b))",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#directives" },
+                { "include": "#scopes" },
+                {
+                    "match": "^[ \\t]*([a-z][A-Za-z0-9_]*(?:[ \\t]*,[ \\t]*[a-z][A-Za-z0-9_]*)*)[ \\t]*(?=:)",
+                    "captures": {
+                        "1": { "name": "entity.name.function.visual-prolog" }
+                    }
+                },
+                { "include": "#base" }
+            ]
+        },
+        "section-constructors": {
+            "begin": "^[ \\t]*(constructors)\\b",
+            "beginCaptures": {
+                "1": { "name": "storage.type.visual-prolog" }
+            },
+            "end": "^(?=[ \\t]*(?:(?:class[ \\t]+)?(?:constants|domains|predicates|constructors|properties|facts|clauses)\\b|(?:monitor[ \\t]+)?(?:class|interface|implement)\\b|end[ \\t]+(?:class|interface|implement)\\b))",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#directives" },
+                { "include": "#scopes" },
+                {
+                    "match": "^[ \\t]*([a-z][A-Za-z0-9_]*(?:[ \\t]*,[ \\t]*[a-z][A-Za-z0-9_]*)*)[ \\t]*(?=:)",
+                    "captures": {
+                        "1": { "name": "entity.name.function.visual-prolog" }
+                    }
+                },
+                { "include": "#base" }
+            ]
+        },
+        "section-properties": {
+            "begin": "^[ \\t]*(class[ \\t]+)?(properties)\\b",
+            "beginCaptures": {
+                "1": { "name": "storage.modifier.visual-prolog" },
+                "2": { "name": "storage.type.visual-prolog" }
+            },
+            "end": "^(?=[ \\t]*(?:(?:class[ \\t]+)?(?:constants|domains|predicates|constructors|properties|facts|clauses)\\b|(?:monitor[ \\t]+)?(?:class|interface|implement)\\b|end[ \\t]+(?:class|interface|implement)\\b))",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#directives" },
+                { "include": "#scopes" },
+                {
+                    "match": "^[ \\t]*([a-z][A-Za-z0-9_]*(?:[ \\t]*,[ \\t]*[a-z][A-Za-z0-9_]*)*)[ \\t]*(?=:)",
+                    "captures": {
+                        "1": { "name": "variable.other.member.visual-prolog" }
+                    }
+                },
+                { "include": "#base" }
+            ]
+        },
+        "section-facts": {
+            "begin": "^[ \\t]*(class[ \\t]+)?(facts)\\b(?:[ \\t]*-[ \\t]*([a-z][A-Za-z0-9_]*))?",
+            "beginCaptures": {
+                "1": { "name": "storage.modifier.visual-prolog" },
+                "2": { "name": "storage.type.visual-prolog" },
+                "3": { "name": "variable.other.member.visual-prolog" }
+            },
+            "end": "^(?=[ \\t]*(?:(?:class[ \\t]+)?(?:constants|domains|predicates|constructors|properties|facts|clauses)\\b|(?:monitor[ \\t]+)?(?:class|interface|implement)\\b|end[ \\t]+(?:class|interface|implement)\\b))",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#directives" },
+                { "include": "#scopes" },
+                {
+                    "match": "^[ \\t]*([a-z][A-Za-z0-9_]*(?:[ \\t]*,[ \\t]*[a-z][A-Za-z0-9_]*)*)[ \\t]*(?=[:=(]|:=)",
+                    "captures": {
+                        "1": { "name": "variable.other.member.visual-prolog" }
+                    }
+                },
+                { "include": "#base" }
+            ]
+        },
+        "section-clauses": {
+            "begin": "^[ \\t]*(clauses)\\b",
+            "beginCaptures": {
+                "1": { "name": "storage.type.visual-prolog" }
+            },
+            "end": "^(?=[ \\t]*(?:(?:class[ \\t]+)?(?:constants|domains|predicates|constructors|properties|facts|clauses)\\b|(?:monitor[ \\t]+)?(?:class|interface|implement)\\b|end[ \\t]+(?:class|interface|implement)\\b))",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#directives" },
+                { "include": "#scopes" },
+                {
+                    "comment": "Clause heads: p(...) :- or = ... . The name touches the parenthesis and is not a keyword, so that `case (foo) :-` and `match (R)` stay keywords.",
+                    "match": "^[ \\t]*((?!(?:end|if|then|elseif|else|foreach|do|try|catch|finally|match|case|and|or|orelse|otherwise|guard|not)\\b)[a-z][A-Za-z0-9_]*)[ \\t]*(?=\\()",
+                    "captures": {
+                        "1": { "name": "entity.name.function.visual-prolog" }
+                    }
+                },
+                {
+                    "match": "^[ \\t]*((?!(?:end|if|then|elseif|else|foreach|do|try|catch|finally|match|case|and|or|orelse|otherwise|guard|not)\\b)[a-z][A-Za-z0-9_]*)[ \\t]*(?==|:-)",
+                    "captures": {
+                        "1": { "name": "entity.name.function.visual-prolog" }
+                    }
+                },
+                { "include": "#base" }
+            ]
+        },
+        "base": {
+            "patterns": [
+                { "include": "#keywords" },
+                { "include": "#literals" },
+                { "include": "#identifiers" },
+                { "include": "#operators" },
+                { "include": "#punctuation" }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "match": "\\b(end)[ \\t]+(if|foreach|try|match)\\b",
+                    "captures": {
+                        "1": { "name": "keyword.control.visual-prolog" },
+                        "2": { "name": "keyword.control.visual-prolog" }
+                    }
+                },
+                {
+                    "name": "keyword.control.visual-prolog",
+                    "match": "\\b(if|then|elseif|else|foreach|do|try|catch|finally|match|case|and|or|orelse|otherwise)\\b"
+                },
+                {
+                    "name": "storage.type.visual-prolog",
+                    "match": "\\b(goal)\\b"
+                },
+                {
+                    "name": "storage.modifier.visual-prolog",
+                    "match": "\\b(open|inherits|supports|resolve|delegate|where|from|externally|guard|digits|align|bitsize|single|suspending|procedure|determ|nondeterm|multi|failure|erroneous|anyflow|in|to)\\b"
+                },
+                {
+                    "comment": "`language` and `as` are not reserved words; they only count as keywords in a calling convention.",
+                    "match": "\\b(language)\\b([ \\t]+(?:prolog|c|stdcall|apicall|fastcall|thiscall)\\b)?",
+                    "captures": {
+                        "1": { "name": "storage.modifier.visual-prolog" },
+                        "2": { "name": "storage.modifier.visual-prolog" }
+                    }
+                },
+                {
+                    "name": "storage.modifier.visual-prolog",
+                    "match": "\\b(as)(?=[ \\t]+\")"
+                },
+                {
+                    "name": "keyword.operator.arithmetic.visual-prolog",
+                    "match": "\\b(div|mod|quot|rem)\\b"
+                },
+                {
+                    "name": "constant.language.visual-prolog",
+                    "match": "\\b(fail|succeed)\\b"
+                },
+                {
+                    "name": "storage.modifier.visual-prolog",
+                    "match": "\\[[ \\t]*(?:out|in)(?![A-Za-z0-9_])[^\\]\\n]*\\]"
+                }
+            ]
+        },
+        "literals": {
+            "patterns": [
+                { "include": "#string-at" },
+                {
+                    "comment": "Generic type parameters: @T in map{@K, @V}",
+                    "name": "storage.type.visual-prolog",
+                    "match": "@[A-Z][A-Za-z0-9_]*"
+                },
+                {
+                    "name": "constant.character.visual-prolog",
+                    "match": "'(?:\\\\(?:u[0-9A-Fa-f]{4}|.)|[^'\\\\\n])'"
+                },
+                {
+                    "name": "string.quoted.double.visual-prolog",
+                    "begin": "\"",
+                    "end": "\"|$",
+                    "beginCaptures": {
+                        "0": { "name": "punctuation.definition.string.begin.visual-prolog" }
+                    },
+                    "endCaptures": {
+                        "0": { "name": "punctuation.definition.string.end.visual-prolog" }
+                    },
+                    "patterns": [
+                        { "include": "#string-escapes" }
+                    ]
+                },
+                {
+                    "name": "string.quoted.single.visual-prolog",
+                    "begin": "'",
+                    "end": "'|$",
+                    "beginCaptures": {
+                        "0": { "name": "punctuation.definition.string.begin.visual-prolog" }
+                    },
+                    "endCaptures": {
+                        "0": { "name": "punctuation.definition.string.end.visual-prolog" }
+                    },
+                    "patterns": [
+                        { "include": "#string-escapes" }
+                    ]
+                },
+                {
+                    "name": "punctuation.definition.binary.visual-prolog",
+                    "match": "\\$(?=\\[)"
+                },
+                {
+                    "name": "constant.numeric.hex.visual-prolog",
+                    "match": "\\b0[xX][0-9A-Fa-f][0-9A-Fa-f_]*\\b"
+                },
+                {
+                    "name": "constant.numeric.octal.visual-prolog",
+                    "match": "\\b0[oO][0-7][0-7_]*\\b"
+                },
+                {
+                    "name": "constant.numeric.float.visual-prolog",
+                    "match": "(?<![A-Za-z0-9_.])(?:\\d[\\d_]*\\.\\d[\\d_]*|\\.\\d[\\d_]*)(?:[eE][+-]?\\d[\\d_]*)?|\\b\\d[\\d_]*[eE][+-]?\\d[\\d_]*\\b"
+                },
+                {
+                    "name": "constant.numeric.integer.visual-prolog",
+                    "match": "\\b\\d[\\d_]*\\b"
+                }
+            ]
+        },
+        "string-escapes": {
+            "patterns": [
+                {
+                    "name": "constant.character.escape.visual-prolog",
+                    "match": "\\\\(?:u[0-9A-Fa-f]{4}|.)"
+                }
+            ]
+        },
+        "string-at": {
+            "comment": "@-strings: the opening character is the closing one, except for brackets, which close with the mirror character. A doubled closer is one closer inside the string: a child pattern consumes it and `end` only accepts a closer that is not followed by another one. Child patterns cannot refer to the opening character, so there is one rule per punctuation delimiter.",
+            "patterns": [
+                { "begin": "@\\\"", "end": "\\\"(?!\\\")", "name": "string.quoted.double.visual-prolog", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.visual-prolog" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.visual-prolog" } }, "patterns": [ { "match": "\\\"\\\"", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@'", "end": "'(?!')", "name": "string.quoted.single.visual-prolog", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.visual-prolog" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.visual-prolog" } }, "patterns": [ { "match": "''", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\(", "end": "\\)(?!\\))", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\)\\)", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\)", "end": "\\((?!\\()", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\(\\(", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\[", "end": "\\](?!\\])", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\]\\]", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\]", "end": "\\[(?!\\[)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\[\\[", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\{", "end": "\\}(?!\\})", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\}\\}", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\}", "end": "\\{(?!\\{)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\{\\{", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@<", "end": ">(?!>)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": ">>", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@>", "end": "<(?!<)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "<<", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@=", "end": "=(?!=)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "==", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@!", "end": "!(?!!)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "!!", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\|", "end": "\\|(?!\\|)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\|\\|", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@#", "end": "#(?!#)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "##", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@~", "end": "~(?!~)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "~~", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@/", "end": "/(?!/)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "//", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\\\", "end": "\\\\(?!\\\\)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\\\\\\\", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\^", "end": "\\^(?!\\^)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\^\\^", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\*", "end": "\\*(?!\\*)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\*\\*", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\+", "end": "\\+(?!\\+)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\+\\+", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\?", "end": "\\?(?!\\?)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\?\\?", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@&", "end": "&(?!&)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "&&", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@%", "end": "%(?!%)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "%%", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\$", "end": "\\$(?!\\$)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\$\\$", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@,", "end": ",(?!,)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": ",,", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@;", "end": ";(?!;)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": ";;", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@:", "end": ":(?!:)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "::", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@-", "end": "-(?!-)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "--", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@\\.", "end": "\\.(?!\\.)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "\\.\\.", "name": "constant.character.escape.visual-prolog" } ] },
+                { "begin": "@`", "end": "`(?!`)", "name": "string.quoted.other.visual-prolog", "patterns": [ { "match": "``", "name": "constant.character.escape.visual-prolog" } ] },
+                { "comment": "Any other non-letter character also delimits a string; a doubled closer of such a character is not handled.", "begin": "@([^A-Za-z0-9_\\s\"'(\\[{<])", "end": "\\1", "name": "string.quoted.other.visual-prolog", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.visual-prolog" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.visual-prolog" } } }
+            ]
+        },
+        "identifiers": {
+            "patterns": [
+                {
+                    "name": "variable.language.this.visual-prolog",
+                    "match": "\\bThis\\b"
+                },
+                {
+                    "comment": "Predicate calls, constructors and functors: a lowercase name followed by a parenthesis.",
+                    "name": "entity.name.function.visual-prolog",
+                    "match": "\\b([a-z][A-Za-z0-9_]*)(?=[ \\t]*\\()"
+                },
+                {
+                    "comment": "Fact variable or property assignment: name := ...",
+                    "name": "variable.other.member.visual-prolog",
+                    "match": "\\b([a-z][A-Za-z0-9_]*)(?=[ \\t]*:=)"
+                },
+                {
+                    "comment": "Namespace, class or interface on the left of ::",
+                    "name": "entity.name.namespace.visual-prolog",
+                    "match": "\\b([a-z][A-Za-z0-9_]*(?:\\\\[a-z][A-Za-z0-9_]*)*)(?=::)"
+                },
+                {
+                    "comment": "A built-in domain followed by a parameter name, e.g. `string Name`",
+                    "match": "\\b((?:[a-z][A-Za-z0-9_]*(?:\\\\[a-z][A-Za-z0-9_]*)*(?:::)?)?(?:any|binary|binaryNonAtomic|boolean|byte|char|factDB|factDescriptor|handle|integer|integer64|integerNative|object|pointer|pointerTo|real|real32|short|string|string8|symbol|unsigned|unsigned64|unsignedNative|void))([ \\t]+)([A-Z_][A-Za-z0-9_]*)",
+                    "captures": {
+                        "1": { "name": "support.type.primitive.visual-prolog" },
+                        "3": { "name": "variable.parameter.visual-prolog" }
+                    }
+                },
+                {
+                    "comment": "A domain followed by a parameter name, e.g. `color Shade`",
+                    "match": "\\b((?:[a-z][A-Za-z0-9_]*(?:\\\\[a-z][A-Za-z0-9_]*)*(?:::)?)?[a-z][A-Za-z0-9_]*)([ \\t]+)([A-Z_][A-Za-z0-9_]*)",
+                    "captures": {
+                        "1": { "name": "entity.name.type.visual-prolog" },
+                        "3": { "name": "variable.parameter.visual-prolog" }
+                    }
+                },
+                {
+                    "comment": "A built-in domain in a type position: after a comma, a parenthesis, a colon or the return arrow. Not when a parameter name follows: that case belongs to the rule above.",
+                    "name": "support.type.primitive.visual-prolog",
+                    "match": "(?:(?<=[(,])|(?<=:)|(?<=->))[ \\t]*(?:any|binary|binaryNonAtomic|boolean|byte|char|factDB|factDescriptor|handle|integer|integer64|integerNative|object|pointer|pointerTo|real|real32|short|string|string8|symbol|unsigned|unsigned64|unsignedNative|void)(?![A-Za-z0-9_])(?![ \\t]+[A-Z_][A-Za-z0-9_]*)(?![ \\t]*\\))"
+                },
+                {
+                    "comment": "Flow pattern: (i), (o), (i, any)",
+                    "name": "constant.language.flow.visual-prolog",
+                    "match": "(?<=[(,])[ \\t]*(?:i|o|any)(?=[ \\t]*[,)|])"
+                },
+                {
+                    "name": "variable.other.anonymous.visual-prolog",
+                    "match": "\\b_\\b"
+                },
+                {
+                    "name": "variable.other.visual-prolog",
+                    "match": "\\b[A-Z_][A-Za-z0-9_]*"
+                }
+            ]
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.control.clause.visual-prolog",
+                    "match": ":-"
+                },
+                {
+                    "name": "keyword.operator.assignment.visual-prolog",
+                    "match": ":="
+                },
+                {
+                    "name": "keyword.operator.arrow.visual-prolog",
+                    "match": "->"
+                },
+                {
+                    "comment": "Before the comparison rule: << and >> are shifts, not two relations.",
+                    "name": "keyword.operator.bitwise.visual-prolog",
+                    "match": "<<|>>"
+                },
+                {
+                    "name": "keyword.operator.comparison.visual-prolog",
+                    "match": "==|<>|><|<=|>=|<|>|="
+                },
+                {
+                    "name": "keyword.operator.bitwise.visual-prolog",
+                    "match": "\\*\\*|\\+\\+|--|\\^\\^|~~"
+                },
+                {
+                    "name": "keyword.operator.arithmetic.visual-prolog",
+                    "match": "[\\^*/+-]"
+                },
+                {
+                    "name": "keyword.operator.range.visual-prolog",
+                    "match": "\\.\\."
+                },
+                {
+                    "name": "keyword.control.cut.visual-prolog",
+                    "match": "!"
+                }
+            ]
+        },
+        "punctuation": {
+            "patterns": [
+                {
+                    "name": "punctuation.definition.ellipsis.visual-prolog",
+                    "match": "\\.\\.\\."
+                },
+                {
+                    "name": "punctuation.separator.namespace.visual-prolog",
+                    "match": "\\\\"
+                },
+                {
+                    "name": "punctuation.accessor.double-colon.visual-prolog",
+                    "match": "::"
+                },
+                {
+                    "name": "punctuation.accessor.colon.visual-prolog",
+                    "match": ":"
+                },
+                {
+                    "name": "punctuation.terminator.clause.visual-prolog",
+                    "match": "\\.(?![0-9])"
+                },
+                {
+                    "name": "punctuation.separator.comma.visual-prolog",
+                    "match": ","
+                },
+                {
+                    "name": "punctuation.separator.semicolon.visual-prolog",
+                    "match": ";"
+                },
+                {
+                    "comment": "The separator of a list comprehension: [ X || Gen ]",
+                    "name": "punctuation.separator.double-pipe.visual-prolog",
+                    "match": "\\|\\|"
+                },
+                {
+                    "name": "punctuation.separator.pipe.visual-prolog",
+                    "match": "\\|"
+                },
+                {
+                    "name": "punctuation.section.parens.begin.visual-prolog",
+                    "match": "\\("
+                },
+                {
+                    "name": "punctuation.section.parens.end.visual-prolog",
+                    "match": "\\)"
+                },
+                {
+                    "name": "punctuation.section.brackets.begin.visual-prolog",
+                    "match": "\\["
+                },
+                {
+                    "name": "punctuation.section.brackets.end.visual-prolog",
+                    "match": "\\]"
+                },
+                {
+                    "name": "punctuation.section.braces.begin.visual-prolog",
+                    "match": "\\{"
+                },
+                {
+                    "name": "punctuation.section.braces.end.visual-prolog",
+                    "match": "\\}"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Visual Prolog Grammar",
+    "scopeName": "source.vip-grammar",
+    "comment": "Grammar definition files (*.vipgrm) of the Visual Prolog LALR generator: Prolog with the sections grammar/open/terminals/nonterminals/precedence/startsymbols/rules, references in brackets ([name], [\"literal\"]) and the rule arrows ==> and ==.",
+    "patterns": [
+        { "include": "source.visual-prolog#comments" },
+        { "include": "#sections" },
+        { "include": "#tokens" },
+        { "include": "source.visual-prolog" }
+    ],
+    "repository": {
+        "sections": {
+            "patterns": [
+                {
+                    "match": "^[ \\t]*(grammar)[ \\t]+([a-z][A-Za-z0-9_]*)",
+                    "captures": {
+                        "1": { "name": "storage.type.visual-prolog" },
+                        "2": { "name": "entity.name.type.visual-prolog" }
+                    }
+                },
+                {
+                    "match": "^[ \\t]*(open|terminals|nonterminals|startsymbols|precedence|rules)\\b",
+                    "captures": {
+                        "1": { "name": "storage.type.visual-prolog" }
+                    }
+                },
+                {
+                    "comment": "Associativity of a precedence line: [orop] right.",
+                    "match": "(?<=\\][ \\t]*)(left|right|nonassoc)(?=[ \\t]*\\.)",
+                    "name": "storage.modifier.visual-prolog"
+                }
+            ]
+        },
+        "tokens": {
+            "patterns": [
+                {
+                    "comment": "The rule arrow: Nonterminal { Head } ==> Body.",
+                    "name": "keyword.operator.definition.visual-prolog",
+                    "match": "==>"
+                },
+                {
+                    "comment": "A reference to a terminal or nonterminal by name; the literals are strings.",
+                    "match": "\\[([a-z][A-Za-z0-9_]*)\\]",
+                    "captures": {
+                        "1": { "name": "entity.name.tag.visual-prolog" }
+                    }
+                }
+            ]
+        }
+    }
+}
