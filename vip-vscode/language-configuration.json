@@ -1,0 +1,111 @@
+{
+    "comments": {
+        "lineComment": "%",
+        "blockComment": [
+            "/*",
+            "*/"
+        ]
+    },
+    "brackets": [
+        [
+            "(",
+            ")"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "{",
+            "}"
+        ]
+    ],
+    "autoClosingPairs": [
+        {
+            "open": "(",
+            "close": ")"
+        },
+        {
+            "open": "[",
+            "close": "]"
+        },
+        {
+            "open": "{",
+            "close": "}"
+        },
+        {
+            "open": "\"",
+            "close": "\"",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        },
+        {
+            "open": "@\"",
+            "close": "\"",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        },
+        {
+            "open": "'",
+            "close": "'",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        }
+    ],
+    "surroundingPairs": [
+        "(",
+        ")",
+        "[",
+        "]",
+        "{",
+        "}",
+        "\"",
+        "'"
+    ],
+    "indentationRules": {
+        "increaseIndentPattern": "\\b(:-|then|do|else|try|finally|match|=|\\(|\\{|predicates|clauses|domains|constants|facts|properties|constructors)\\s*$",
+        "decreaseIndentPattern": "^\\s*(end\\b|else\\b|elseif\\b|catch\\b|finally\\b|then\\b|do\\b|\\))"
+    },
+    "onEnterRules": [
+        {
+            "beforeText": "\\b(if|foreach|try|match)\\b.*",
+            "afterText": "\\bend (if|foreach|try|match)\\b.*",
+            "action": {
+                "indent": "indentOutdent"
+            }
+        },
+        {
+            "beforeText": "\\b(class|interface|implement)\\b.*",
+            "afterText": "\\bend (class|interface|implement)\\b.*",
+            "action": {
+                "indent": "indentOutdent"
+            }
+        },
+        {
+            "beforeText": "\\([^()]*$",
+            "afterText": "\\).*",
+            "action": {
+                "indent": "indentOutdent"
+            }
+        },
+        {
+            "beforeText": "^\\s*#if\\b.*",
+            "afterText": "#endif.*",
+            "action": {
+                "indent": "indentOutdent"
+            }
+        }
+    ],
+    "folding": {
+        "markers": {
+            "start": "^\\s*(implement|class|interface)\\b",
+            "end": "^\\s*end\\s+(implement|class|interface)\\b"
+        }
+    }
+}

@@ -1,0 +1,239 @@
+{
+    "implement": {
+        "prefix": "implement",
+        "body": [
+            "implement ${1:name}",
+            "    open core",
+            "",
+            "clauses",
+            "    $0",
+            "end implement $1"
+        ],
+        "description": "implement name ... end implement"
+    },
+    "class": {
+        "prefix": "class",
+        "body": [
+            "class ${1:name}",
+            "    open core",
+            "",
+            "predicates",
+            "    $0",
+            "end class $1"
+        ],
+        "description": "class name ... end class"
+    },
+    "interface": {
+        "prefix": "interface",
+        "body": [
+            "interface ${1:name}",
+            "    open core",
+            "",
+            "predicates",
+            "    $0",
+            "end interface $1"
+        ],
+        "description": "interface name ... end interface"
+    },
+    "predicates": {
+        "prefix": "predicates",
+        "body": [
+            "predicates",
+            "    $0"
+        ],
+        "description": "predicates section"
+    },
+    "class predicates": {
+        "prefix": "class predicates",
+        "body": [
+            "class predicates",
+            "    $0"
+        ],
+        "description": "class predicates section"
+    },
+    "pred": {
+        "prefix": "pred",
+        "body": [
+            "${1:name} : (${2:integer X}) -> ${3:integer} ${4|procedure,determ,nondeterm,multi,erroneous,failure,anyflow|}."
+        ],
+        "description": "function declaration"
+    },
+    "predv": {
+        "prefix": "predv",
+        "body": [
+            "${1:name} : (${2:integer X}) ${3|procedure,determ,nondeterm,multi,erroneous,failure,anyflow|}."
+        ],
+        "description": "predicate declaration"
+    },
+    "ctor": {
+        "prefix": "ctor",
+        "body": [
+            "constructors",
+            "    new : (${1:Args})."
+        ],
+        "description": "constructors section"
+    },
+    "prop": {
+        "prefix": "prop",
+        "body": [
+            "properties",
+            "    ${1:name} : ${2:integer}."
+        ],
+        "description": "properties section"
+    },
+    "clauses": {
+        "prefix": "clauses",
+        "body": [
+            "clauses",
+            "    $0"
+        ],
+        "description": "clauses section"
+    },
+    "cl": {
+        "prefix": "cl",
+        "body": [
+            "${1:name}($2) :-",
+            "    $0."
+        ],
+        "description": "clause: name(Args) :- Body."
+    },
+    "fn": {
+        "prefix": "fn",
+        "body": [
+            "${1:name}($2) = ${3:Result} :-",
+            "    $0."
+        ],
+        "description": "function clause: name(Args) = Result :- Body."
+    },
+    "new": {
+        "prefix": "new",
+        "body": [
+            "new(${1:Args}) :-",
+            "    $0."
+        ],
+        "description": "constructor clause"
+    },
+    "facts": {
+        "prefix": "facts",
+        "body": [
+            "facts",
+            "    ${1:name} : (${2:string Value}).",
+            "",
+            "clauses",
+            "    $0"
+        ],
+        "description": "facts section"
+    },
+    "class facts": {
+        "prefix": "class facts",
+        "body": [
+            "class facts",
+            "    $0"
+        ],
+        "description": "class facts section"
+    },
+    "factvar": {
+        "prefix": "factvar",
+        "body": [
+            "${1:counter} : ${2:integer} := ${3:0}."
+        ],
+        "description": "fact variable with an initial value"
+    },
+    "domains": {
+        "prefix": "domains",
+        "body": [
+            "domains",
+            "    ${1:name} = ${2:alternative1; alternative2}."
+        ],
+        "description": "domains section"
+    },
+    "constants": {
+        "prefix": "constants",
+        "body": [
+            "constants",
+            "    ${1:name} = ${2:100}."
+        ],
+        "description": "constants section"
+    },
+    "if": {
+        "prefix": "if",
+        "body": [
+            "if ${1:Condition} then",
+            "    ${2:Then}",
+            "else",
+            "    ${3:Else}",
+            "end if"
+        ],
+        "description": "if ... then ... else ... end if"
+    },
+    "foreach": {
+        "prefix": "foreach",
+        "body": [
+            "foreach ${1:X} = ${2:list::getMember_nd(List)} do",
+            "    $0",
+            "end foreach"
+        ],
+        "description": "foreach ... do ... end foreach"
+    },
+    "try": {
+        "prefix": "try",
+        "body": [
+            "try",
+            "    ${1:Body}",
+            "catch ${2:TraceId} do",
+            "    $0",
+            "end try"
+        ],
+        "description": "try ... catch ... do ... end try"
+    },
+    "match": {
+        "prefix": "match",
+        "body": [
+            "match (${1:Term})",
+            "case (${2:Pattern}) :-",
+            "    ${3:Body}",
+            "case (_) :-",
+            "    $0",
+            "end match"
+        ],
+        "description": "match ... case ... end match"
+    },
+    "obj": {
+        "prefix": "obj",
+        "body": [
+            "{ (${1:Args}) :- $0 }"
+        ],
+        "description": "anonymous predicate"
+    },
+    "open": {
+        "prefix": "open",
+        "body": [
+            "open core${1:, list}"
+        ],
+        "description": "open namespaces"
+    },
+    "goal": {
+        "prefix": "goal",
+        "body": [
+            "goal",
+            "    ${1:console::runUtf8(main::run)}."
+        ],
+        "description": "goal section"
+    },
+    "include": {
+        "prefix": "inc",
+        "body": [
+            "#include @\"${1:pfc\\\\core.ph}\""
+        ],
+        "description": "#include directive"
+    },
+    "doc": {
+        "prefix": "doc",
+        "body": [
+            "% @short ${1:Summary}",
+            "% @detail $0",
+            "% @end"
+        ],
+        "description": "documentation comment"
+    }
+}
