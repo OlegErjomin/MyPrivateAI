@@ -108,12 +108,21 @@ export function configuredAdapter(setting: string): DebugAdapter | undefined {
     return undefined;
 }
 
-/** The Debug Adapter of an installation: the configured one, else the one found in `bin64`, then `bin`. */
-export function findDebugAdapter(installation: { readonly directory: string }, configured = ""): DebugAdapter | undefined {
+/**
+ * The folders of the installation that hold an adapter, most suitable first. `bin` is the 32-bit
+ * adapter and `bin64` the 64-bit one; an adapter only debugs a program of its own bitness — the
+ * 64-bit `vipDA.exe` on a Win32 program stops with a WOW64 exception and never hits a breakpoint.
+ */
+export function adapterFolders(platform: string): readonly string[] {
+    return platform === "Win32" ? ["bin", "bin64"] : ["bin64", "bin"];
+}
+
+/** The Debug Adapter of an installation: the configured one, else the one matching `platform`. */
+export function findDebugAdapter(installation: { readonly directory: string }, configured = "", platform = ""): DebugAdapter | undefined {
     if (configured.trim()) {
         return configuredAdapter(configured);
     }
-    for (const bin of ["bin64", "bin"]) {
+    for (const bin of adapterFolders(platform)) {
         const found = adapterIn(path.join(installation.directory, bin));
         if (found) {
             return { command: found, args: [] };

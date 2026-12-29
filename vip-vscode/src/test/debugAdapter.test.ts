@@ -34,6 +34,11 @@ before(() => {
     touch(path.join(root, "vipda", "bin64", "vipBuilder.exe"));
     touch(path.join(root, "vipda", "bin64", "vipDA.exe"));
     touch(path.join(root, "vipda", "bin64", "Vip.exe"));
+    // Both bitnesses: the 32-bit adapter in bin, the 64-bit one in bin64.
+    touch(path.join(root, "bothbits", "bin64", "vipDA.exe"));
+    touch(path.join(root, "bothbits", "bin64", "vipBuilder.exe"));
+    touch(path.join(root, "bothbits", "bin", "vipDA.exe"));
+    touch(path.join(root, "bothbits", "bin", "vipBuilder.exe"));
     // Two candidates: the one that names the adapter wins over a bare `vipDebug.exe`.
     touch(path.join(root, "both", "bin64", "vipBuilder.exe"));
     touch(path.join(root, "both", "bin64", "vipDebug.exe"));
@@ -56,6 +61,16 @@ test("vipDA.exe, the adapter of the 12.x installations, is found", () => {
     assert.equal(findDebugAdapter({ directory: path.join(root, "vipda") })?.command, path.join(root, "vipda", "bin64", "vipDA.exe"));
     // A known name beats an unknown one that merely looks like a debugger.
     assert.equal(findDebugAdapter({ directory: path.join(root, "both") })?.command, path.join(root, "both", "bin64", "vipDA.exe"));
+});
+
+test("a Win32 program gets the 32-bit adapter, an x64 program the 64-bit one", () => {
+    const installation = { directory: path.join(root, "bothbits") };
+    assert.equal(findDebugAdapter(installation, "", "Win32")?.command, path.join(root, "bothbits", "bin", "vipDA.exe"));
+    assert.equal(findDebugAdapter(installation, "", "x64")?.command, path.join(root, "bothbits", "bin64", "vipDA.exe"));
+    assert.equal(findDebugAdapter(installation, "", "")?.command, path.join(root, "bothbits", "bin64", "vipDA.exe"));
+    // A folder that holds one bitness only still gives its adapter for the other platform.
+    assert.equal(findDebugAdapter({ directory: path.join(root, "plain") }, "", "Win32")?.command, path.join(root, "plain", "bin64", "VipDebugAdapter.exe"));
+    assert.equal(findDebugAdapter({ directory: path.join(root, "old") }, "", "x64")?.command, path.join(root, "old", "bin", "DebugAdapter.exe"));
 });
 
 test("the configured adapter: a file, a folder, or a command line", () => {

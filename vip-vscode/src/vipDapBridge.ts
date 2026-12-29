@@ -108,12 +108,19 @@ export interface VipDapBridgeOptions {
 /** A running `vipDA.exe` behind the framing and launch-request bridge. */
 export class VipDapBridge {
     private readonly child: ChildProcessWithoutNullStreams;
-    private readonly decoder = new VipDapDecoder();
+    private readonly decoder: VipDapDecoder;
     private readonly pendingSetBreakpoints = new Map<number, SetBreakpointsRequest>();
     private nextBreakpointId = 1;
+    private launchRequestSeq: number | undefined;
+    private syntheticSeq = 1_000_000;
+    /** Sequence numbers of the messages sent to VS Code: one increasing series for all of them. */
+    private clientSeq = 1;
     private disposed = false;
 
     constructor(private readonly options: VipDapBridgeOptions) {
+        this.decoder = new VipDapDecoder((text) => {
+            options.onMessage({ seq: this.clientSeq++, type: "event", event: "output", body: { category: "stdout", output: text } });
+        });
         const powershell = path.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
         const args = [
             "-NoProfile",
@@ -141,6 +148,11 @@ export class VipDapBridge {
             for (const message of messages) {
                 const incoming = message as DapMessage;
                 let normalized = normalizeAdapterMessage(incoming);
+                if (normalized.type === "response" && normalized.command === "launch" && normalized.success !== false && this.launchRequestSeq !== undefined && normalized.request_seq === this.launchRequestSeq) {
+                    this.launchRequestSeq = undefined;
+                    // The request the Visual Prolog IDE sends right after the launch response.
+                    this.send({ seq: this.syntheticSeq++, type: "request", command: "ideRequest", arguments: { request: "disabledModules", text: "[\"vipdebug.dll\"]" } });
+                }
                 if (normalized.type === "response" && normalized.command === "setBreakpoints" && typeof normalized.request_seq === "number") {
                     const request = this.pendingSetBreakpoints.get(normalized.request_seq);
                     this.pendingSetBreakpoints.delete(normalized.request_seq);
@@ -148,7 +160,9 @@ export class VipDapBridge {
                     normalized = completeSetBreakpoints(normalized, request, this.nextBreakpointId);
                     this.nextBreakpointId += count;
                 }
-                options.onMessage(normalized);
+                // VS Code gets its own increasing sequence, so an event synthesized by the bridge
+                // never leaves an adapter message with a smaller `seq` behind it.
+                options.onMessage({ ...normalized, seq: this.clientSeq++ });
             }
         });
         this.child.stderr.on("data", (chunk: Buffer) => {
@@ -157,12 +171,15 @@ export class VipDapBridge {
                 options.log?.(`debug adapter pipe: ${text}`);
             }
         });
-        this.child.on("exit", (code, signal) => options.onExit(code, signal));
+        this.child.on("exit", (code, signal) => {
+            this.disposed = true;
+            options.onExit(code, signal);
+        });
     }
 
     /** Sends a request, response or event from VS Code to the adapter. */
     send(message: DapMessage): void {
-        if (this.disposed) {
+        if (this.disposed || this.child.stdin.destroyed || !this.child.stdin.writable) {
             return;
         }
         let outgoing = message;
@@ -170,6 +187,7 @@ export class VipDapBridge {
             outgoing = withInitialize(message, this.options.rulesDirectory);
         } else if (message.type === "request" && message.command === "launch") {
             outgoing = withLaunchInfo(message, this.options.launchInfo);
+            this.launchRequestSeq = typeof message.seq === "number" ? message.seq : undefined;
         } else if (message.type === "request" && message.command === "setBreakpoints" && message.arguments && typeof message.arguments === "object") {
             const args = message.arguments as { source?: { path?: string }; breakpoints?: unknown };
             const source = args.source && typeof args.source.path === "string"

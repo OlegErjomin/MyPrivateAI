@@ -188,7 +188,7 @@
               },
               "cwd": {
                 "type": "string",
-                "description": "Working directory of the program. Default: the directory of the project file, where config.json is."
+                "description": "Working directory of the program. Default: the directory of the program, where its config.json is."
               },
               "args": {
                 "type": [
@@ -220,7 +220,7 @@
                   "type": "string"
                 },
                 "default": [],
-                "description": "Extra arguments for the Debug Adapter."
+                "description": "Extra arguments for the Debug Adapter, e.g. \"/nopresent\" to hide the program's console window."
               }
             }
           }
@@ -305,7 +305,7 @@
           "type": "string",
           "default": "",
           "scope": "machine-overridable",
-          "markdownDescription": "The Debug Adapter of Visual Prolog: the executable, a folder to look in, or an executable with arguments, e.g. `C:\\VIP\\bin64\\vipDA.exe` or `vipDA.exe --log`. Leave empty to look for `vipDA.exe` in `bin64`, then `bin`, of the installation — or failing that an `.exe` whose name speaks of debugging and an adapter."
+          "markdownDescription": "The Debug Adapter of Visual Prolog: the executable, a folder to look in, or an executable with arguments, e.g. `C:\\VIP\\bin64\\vipDA.exe` or `vipDA.exe --log`. Leave empty to look for `vipDA.exe` in the installation: `bin` for a Win32 program, `bin64` for an x64 one, then the other bitness — or failing that an `.exe` whose name speaks of debugging and an adapter."
         },
         "visualProlog.debug.builderArguments": {
           "type": "array",

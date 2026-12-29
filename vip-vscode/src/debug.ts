@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as vscode from "vscode";
 import { runBuild } from "./build";
-import { findDebugAdapter, DebugAdapter } from "./debugAdapter";
+import { adapterFolders, findDebugAdapter, DebugAdapter } from "./debugAdapter";
 import { launchInfo, LaunchInfo } from "./debugLaunch";
 import { splitCommandLine } from "./edit";
 import { contains } from "./paths";
@@ -119,17 +119,6 @@ export class VipDebugConfigurationProvider implements vscode.DebugConfigurationP
         if (!installation) {
             return undefined;
         }
-        if (!findDebugAdapter(installation, adapterSetting(config))) {
-            const answer = await vscode.window.showErrorMessage(
-                `No Visual Prolog Debug Adapter was found in '${installation.directory}' (bin64, bin). Name it in the setting visualProlog.debug.adapter.`,
-                "Open Settings",
-            );
-            if (answer === "Open Settings") {
-                void vscode.commands.executeCommand("workbench.action.openSettings", "visualProlog.debug.adapter");
-            }
-            return undefined;
-        }
-
         const settings = vscode.workspace.getConfiguration("visualProlog", project);
         const platform = runPlatform(
             parsed,
@@ -137,6 +126,16 @@ export class VipDebugConfigurationProvider implements vscode.DebugConfigurationP
             typeof config.platform === "string" ? config.platform : "auto",
             settings.get<string>("build.platform", "all"),
         );
+        if (!findDebugAdapter(installation, adapterSetting(config), platform)) {
+            const answer = await vscode.window.showErrorMessage(
+                `No Visual Prolog Debug Adapter was found in '${installation.directory}' (${adapterFolders(platform).join(", ")}). Name it in the setting visualProlog.debug.adapter.`,
+                "Open Settings",
+            );
+            if (answer === "Open Settings") {
+                void vscode.commands.executeCommand("workbench.action.openSettings", "visualProlog.debug.adapter");
+            }
+            return undefined;
+        }
         if (config.build !== false) {
             const code = await runBuild(this.vip, { project, target: "build", platform, args: settings.get<string[]>("debug.builderArguments", []) });
             if (code !== 0) {
@@ -162,7 +161,9 @@ export class VipDebugConfigurationProvider implements vscode.DebugConfigurationP
         const args = Array.isArray(config.args)
             ? config.args
             : splitCommandLine(typeof config.args === "string" ? config.args : settings.get<string>("debug.arguments", ""));
-        const cwd = typeof config.cwd === "string" && config.cwd.trim() ? resolvePath(folder, config.cwd) : path.dirname(project.fsPath);
+        // The program's own directory, as the Visual Prolog IDE starts the debugged program; it is
+        // where the program finds its `config.json` and what the console prompt shows.
+        const cwd = typeof config.cwd === "string" && config.cwd.trim() ? resolvePath(folder, config.cwd) : path.dirname(program);
         config.project = project.fsPath;
         config.platform = platform;
         config.program = program;
@@ -216,7 +217,7 @@ export class VipDebugAdapterFactory implements vscode.DebugAdapterDescriptorFact
         const config = session.configuration;
         const projectPath = typeof config.project === "string" ? config.project : "";
         const installation = this.vip.installation(vscode.Uri.file(projectPath));
-        const adapter = installation && findDebugAdapter(installation, adapterSetting(config));
+        const adapter = installation && findDebugAdapter(installation, adapterSetting(config), typeof config.platform === "string" ? config.platform : "");
         if (!adapter) {
             void vscode.window.showErrorMessage("No Visual Prolog Debug Adapter was found. Set visualProlog.debug.adapter to the Debug Adapter of the installation.");
             return undefined;
@@ -226,8 +227,11 @@ export class VipDebugAdapterFactory implements vscode.DebugAdapterDescriptorFact
             void vscode.window.showErrorMessage("The Visual Prolog launch configuration has no launchInfo: resolve the configuration through the Visual Prolog debugger.");
             return undefined;
         }
-        const own = Array.isArray(config.adapterArguments) ? config.adapterArguments.filter((arg: unknown): arg is string => typeof arg === "string") : [];
-        const cwd = typeof config.cwd === "string" && config.cwd && fs.existsSync(config.cwd) ? config.cwd : path.dirname(projectPath);
+        const configuredArgs = Array.isArray(config.adapterArguments) ? config.adapterArguments.filter((arg: unknown): arg is string => typeof arg === "string") : [];
+        // Without `/nopresent` the adapter shows the debugged program's console in its own terminal
+        // window; with it the program's output goes to a console nobody sees.
+        const own = configuredArgs;
+        const cwd = typeof config.cwd === "string" && config.cwd && fs.existsSync(config.cwd) ? config.cwd : path.dirname(info.executablePath);
         this.vip.log.info(`debug adapter: ${adapter.command}${adapter.args.length || own.length ? " " + [...adapter.args, ...own].join(" ") : ""}`);
         const rulesDirectory = rulesDirectoryOf(installation!.directory);
         if (!fs.existsSync(rulesDirectory)) {
@@ -247,14 +251,34 @@ export class VipDebugAdapterTrackerFactory implements vscode.DebugAdapterTracker
         const log = this.vip.log;
         const text = (message: unknown): string => {
             try {
-                return typeof message === "string" ? message : JSON.stringify(message);
+                const json = typeof message === "string" ? message : JSON.stringify(message);
+                return json === undefined ? String(message) : json;
             } catch {
                 return String(message);
             }
         };
+        const tracked = new Set(["initialize", "launch", "setBreakpoints", "configurationDone", "continue", "next", "stepIn", "stepOut", "pause", "disconnect", "threads", "stackTrace"]);
+        const trackedEvents = new Set(["initialized", "stopped", "continued", "exited", "terminated", "breakpoint"]);
         return {
-            onWillReceiveMessage: (message) => log.trace(`dap → ${text(message)}`),
-            onDidSendMessage: (message) => log.trace(`dap ← ${text(message)}`),
+            onWillReceiveMessage: (message) => {
+                const m = message as { type?: string; command?: string; arguments?: unknown };
+                if (m.type === "request" && m.command && tracked.has(m.command)) {
+                    const args = m.command === "initialize" || m.command === "launch" || m.command === "setBreakpoints" ? ` ${text(m.arguments).slice(0, 400)}` : "";
+                    log.info(`dap → ${m.command}${args}`);
+                } else {
+                    log.trace(`dap → ${text(message)}`);
+                }
+            },
+            onDidSendMessage: (message) => {
+                const m = message as { type?: string; event?: string; command?: string; body?: unknown };
+                if (m.type === "event" && m.event && trackedEvents.has(m.event)) {
+                    log.info(`dap ← event ${m.event} ${text(m.body).slice(0, 400)}`);
+                } else if (m.type === "response" && m.command && tracked.has(m.command)) {
+                    log.info(`dap ← response ${m.command} ${text(m.body).slice(0, 200)}`);
+                } else {
+                    log.trace(`dap ← ${text(message)}`);
+                }
+            },
             onError: (error) => log.warn(`debug adapter error: ${error.message}`),
             onExit: (code, signal) => log.warn(`debug adapter exited: code ${code ?? "-"}, signal ${signal ?? "-"}`),
         };
