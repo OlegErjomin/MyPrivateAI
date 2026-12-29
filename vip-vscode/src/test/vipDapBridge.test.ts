@@ -25,6 +25,22 @@ test("the adapter's malformed initialized event is corrected", () => {
     assert.equal(normalizeAdapterMessage(thread), thread);
 });
 
+test("a threads response gets the protocol's id on every thread", () => {
+    const response = { seq: 70, type: "response", request_seq: 5, success: true, command: "threads", body: { threads: [{ threadId: 40976, name: "Main thread" }, { threadId: 15836, name: "ntdll.dll thread" }] } };
+    const out = normalizeAdapterMessage(response);
+    assert.deepEqual(out.body.threads, [
+        { threadId: 40976, id: 40976, name: "Main thread" },
+        { threadId: 15836, id: 15836, name: "ntdll.dll thread" },
+    ]);
+    assert.equal((response.body.threads[0] as { id?: number }).id, undefined, "the original message is not changed");
+    const standard = { seq: 71, type: "response", command: "threads", body: { threads: [{ id: 7, name: "t" }] } };
+    assert.deepEqual(normalizeAdapterMessage(standard), standard);
+    const empty = { seq: 72, type: "response", command: "threads", body: { threads: [] } };
+    assert.deepEqual(normalizeAdapterMessage(empty), empty);
+    const other = { seq: 73, type: "response", command: "stackTrace", body: { stackFrames: [] } };
+    assert.equal(normalizeAdapterMessage(other), other);
+});
+
 test("the adapter's touched breakpoint event becomes a standard changed event", () => {
     assert.deepEqual(normalizeAdapterMessage({ seq: 66, type: "event", event: "breakpoint", body: { reason: "touched", breakpoint: { verified: true, id: 1 } } }), {
         seq: 66,
