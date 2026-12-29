@@ -41,7 +41,7 @@ export class VipDapDecoder {
         this.buffer = this.buffer.length === 0 ? chunk : Buffer.concat([this.buffer, chunk]);
         const messages: unknown[] = [];
         for (;;) {
-            const header = this.findHeader();
+            let header = this.findHeader();
             if (!header) {
                 this.flushText();
                 break;
@@ -49,14 +49,18 @@ export class VipDapDecoder {
             const prefix = this.buffer.subarray(0, header.at).toString("latin1");
             const match = /ContentLength\s*:\s*(\d+)/i.exec(prefix);
             if (!match) {
-                // Not a frame this decoder knows: the text is the program's output, and the
-                // terminator is dropped; look for the next header.
-                this.emitText(this.buffer.subarray(0, header.at));
-                this.buffer = this.buffer.subarray(header.end);
+                // Not a frame: text outside a frame, up to and including the terminator — a
+                // blank line in it; look for the next header.
+                this.takeText(header.end);
                 continue;
             }
             if (match.index > 0) {
-                this.emitText(this.buffer.subarray(0, match.index));
+                // Text outside a frame, right before the header. It is taken off the buffer at
+                // once, so a frame that is still incomplete does not make the next chunk emit it
+                // again.
+                const text = match.index;
+                this.takeText(text);
+                header = { at: header.at - text, end: header.end - text };
             }
             const length = parseInt(match[1], 10);
             const bytes: number[] = [];
@@ -95,13 +99,15 @@ export class VipDapDecoder {
         return { at, end: at + width };
     }
 
-    private emitText(bytes: Buffer): void {
-        if (bytes.length > 0) {
-            const decoded = this.text.write(bytes);
+    /** Passes the start of the buffer to `onText` as text outside a frame, and removes it. */
+    private takeText(end: number): void {
+        if (end > 0) {
+            const decoded = this.text.write(this.buffer.subarray(0, end));
             if (decoded) {
                 this.onText?.(decoded);
             }
         }
+        this.buffer = this.buffer.subarray(end);
     }
 
     /**
@@ -126,8 +132,6 @@ export class VipDapDecoder {
                 }
             }
         }
-        const pending = this.buffer.subarray(0, keepFrom);
-        this.buffer = this.buffer.subarray(keepFrom);
-        this.emitText(pending);
+        this.takeText(keepFrom);
     }
 }

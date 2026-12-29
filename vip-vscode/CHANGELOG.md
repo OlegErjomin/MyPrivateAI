@@ -2,10 +2,11 @@
 
 ## 0.1.2
 
-- The adapter is picked to match the program's bitness: a Win32 program gets `binipDA.exe`, an x64 program `bin64ipDA.exe`. The 64-bit adapter on a Win32 program stopped with a WOW64 exception and never hit a breakpoint.
+- The adapter is picked to match the program's bitness: a Win32 program gets `bin\vipDA.exe`, an x64 program `bin64\vipDA.exe`. The 64-bit adapter on a Win32 program stopped with a WOW64 exception and never hit a breakpoint.
 - The program's working directory defaults to the directory of the program itself, where its `config.json` is, as the Visual Prolog IDE starts it.
 - The debugged program's console is shown in its own terminal window again: the adapter is started without `/nopresent`, which had hidden the window and with it the program's output.
 - Text the adapter writes outside a DAP frame is passed on to VS Code as program output.
+- Blank lines in that output are kept, and output right before a frame that arrives in parts is passed once.
 - Debugging works with `vipDA.exe` again: the extension bridges VS Code's DAP framing to the adapter's `ContentLength:` framing and starts it through a PowerShell/.NET pipe helper, because the adapter cannot read Node's pipes.
 - The launch request to `vipDA.exe` carries a camelCase `launchInfo` object (`executablePath`, `runArguments`, `startPath`, `projectFilename`, `debPath`, `dLLPath`, `idePID`) and `initialize` gets the installation's `appData\_Rules` folder as `clientID` — without it the adapter refuses to launch.
 - The adapter's `initialized` event and its `touched` breakpoint event are normalized for VS Code; the empty `setBreakpoints` response is completed so breakpoints show as set.
