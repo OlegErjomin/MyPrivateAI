@@ -57,6 +57,42 @@ test("a split UTF-8 character in the program's output is reassembled", () => {
     assert.equal(text.join(""), "Привет\r\n");
 });
 
+test("blank lines in the program's output are kept", () => {
+    const text: string[] = [];
+    const decoder = new VipDapDecoder((t) => text.push(t));
+    const a = { seq: 3, type: "event", event: "exited" };
+    // A blank line is CR LF CR LF, the terminator of a standard DAP header.
+    assert.deepEqual(decoder.push(Buffer.concat([Buffer.from("First\r\n\r\n"), encodeVipDap(a)])), [a]);
+    assert.deepEqual(decoder.push(Buffer.from("Second\r\n\r\nThird\r\n\r\n")), []);
+    assert.equal(text.join(""), "First\r\n\r\nSecond\r\n\r\nThird\r\n\r\n");
+});
+
+test("the program's output before a frame that arrives in parts is passed once", () => {
+    const text: string[] = [];
+    const decoder = new VipDapDecoder((t) => text.push(t));
+    const a = { seq: 4, type: "event", event: "stopped", body: { reason: "breakpoint", threadId: 1 } };
+    // The text, the header and the start of the body in one chunk; the rest in the next.
+    const frame = encodeVipDap(a);
+    const all = Buffer.concat([Buffer.from("Hello Agent\r\n"), frame]);
+    const split = "Hello Agent\r\n".length + frame.indexOf("{") + 5;
+    assert.deepEqual(decoder.push(all.subarray(0, split)), []);
+    assert.deepEqual(decoder.push(all.subarray(split)), [a]);
+    assert.equal(text.join(""), "Hello Agent\r\n");
+});
+
+test("the program's output around a frame, a byte at a time", () => {
+    const text: string[] = [];
+    const decoder = new VipDapDecoder((t) => text.push(t));
+    const a = { seq: 5, type: "event", event: "exited" };
+    const all = Buffer.concat([Buffer.from("Hello\r\n\r\nAgent\r\n"), encodeVipDap(a), Buffer.from("Bye\r\n")]);
+    const output: unknown[] = [];
+    for (let i = 0; i < all.length; i++) {
+        output.push(...decoder.push(all.subarray(i, i + 1)));
+    }
+    assert.deepEqual(output, [a]);
+    assert.equal(text.join(""), "Hello\r\n\r\nAgent\r\nBye\r\n");
+});
+
 test("decoder handles a frame split across chunks and CRLF in the body", () => {
     const decoder = new VipDapDecoder();
     // vipDA pretty-prints its JSON with CRLF; ContentLength counts the body without CRs.
