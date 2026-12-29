@@ -7,6 +7,8 @@
  * between the two.
  */
 
+import { StringDecoder } from "string_decoder";
+
 /** The header terminator `vipDA.exe` writes: `\r\r\n\r\r\n`. */
 const VIP_TERMINATOR = Buffer.from("\r\r\n\r\r\n", "ascii");
 
@@ -20,9 +22,19 @@ export function encodeVipDap(message: unknown): Buffer {
     return Buffer.concat([header, body]);
 }
 
-/** Decodes a stream of messages in the Visual Prolog adapter's framing. */
+/**
+ * Decodes a stream of messages in the Visual Prolog adapter's framing.
+ *
+ * The debugged program shares the adapter's standard output, so the text the program writes
+ * (`console::write`, …) arrives on the same stream, between the adapter's frames or right before a
+ * frame header. That text is passed to `onText`, where the bridge turns it into `output` events.
+ */
 export class VipDapDecoder {
     private buffer: Buffer = Buffer.alloc(0);
+    /** The program's text is UTF-8 and comes in arbitrary chunks; this keeps a split character. */
+    private readonly text = new StringDecoder("utf8");
+
+    constructor(private readonly onText?: (text: string) => void) {}
 
     /** Adds a chunk of the adapter's output and returns every complete message in it. */
     push(chunk: Buffer): unknown[] {
@@ -31,13 +43,20 @@ export class VipDapDecoder {
         for (;;) {
             const header = this.findHeader();
             if (!header) {
+                this.flushText();
                 break;
             }
-            const match = /ContentLength\s*:\s*(\d+)/i.exec(header.text);
+            const prefix = this.buffer.subarray(0, header.at).toString("latin1");
+            const match = /ContentLength\s*:\s*(\d+)/i.exec(prefix);
             if (!match) {
-                // Not a frame this decoder knows: drop the header and look for the next one.
+                // Not a frame this decoder knows: the text is the program's output, and the
+                // terminator is dropped; look for the next header.
+                this.emitText(this.buffer.subarray(0, header.at));
                 this.buffer = this.buffer.subarray(header.end);
                 continue;
+            }
+            if (match.index > 0) {
+                this.emitText(this.buffer.subarray(0, match.index));
             }
             const length = parseInt(match[1], 10);
             const bytes: number[] = [];
@@ -58,7 +77,7 @@ export class VipDapDecoder {
     }
 
     /** The header at the start of the buffer and the offset where its body starts. */
-    private findHeader(): { text: string; end: number } | undefined {
+    private findHeader(): { at: number; end: number } | undefined {
         const vip = this.buffer.indexOf(VIP_TERMINATOR);
         const dap = this.buffer.indexOf(DAP_TERMINATOR);
         let at = -1;
@@ -73,6 +92,42 @@ export class VipDapDecoder {
         if (at < 0) {
             return undefined;
         }
-        return { text: this.buffer.subarray(0, at).toString("ascii"), end: at + width };
+        return { at, end: at + width };
+    }
+
+    private emitText(bytes: Buffer): void {
+        if (bytes.length > 0) {
+            const decoded = this.text.write(bytes);
+            if (decoded) {
+                this.onText?.(decoded);
+            }
+        }
+    }
+
+    /**
+     * Emits the text of a buffer that holds no header terminator yet — the program's output that
+     * has no frame after it (a prompt, for example) — keeping a possible incomplete header.
+     */
+    private flushText(): void {
+        if (!this.onText) {
+            return;
+        }
+        const text = this.buffer.toString("latin1").toLowerCase();
+        let keepFrom = this.buffer.length;
+        const keyword = text.lastIndexOf("contentlength");
+        if (keyword >= 0 && /^contentlength\s*(?::\s*\d*\s*[\r\n]*)?$/.test(text.slice(keyword))) {
+            keepFrom = keyword;
+        } else {
+            for (let k = Math.min(14, text.length); k > 0; k--) {
+                const suffix = text.slice(text.length - k);
+                if ("contentlength".startsWith(suffix) || /^contentlength\s*:\s*$/.test(suffix)) {
+                    keepFrom = this.buffer.length - k;
+                    break;
+                }
+            }
+        }
+        const pending = this.buffer.subarray(0, keepFrom);
+        this.buffer = this.buffer.subarray(keepFrom);
+        this.emitText(pending);
     }
 }

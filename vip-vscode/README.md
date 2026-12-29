@@ -52,7 +52,7 @@ When nothing is found, a message offers **Locate…** (pick `vipBuilder.exe`; th
 | `visualProlog.build.builderArguments` | `[]` | Extra arguments for the builder, e.g. `["/numberofprocess", "4"]`. |
 | `visualProlog.run.platform` | `"auto"` | What **Run** builds and starts: `Win32`, `x64`, or `auto` — the build platform when it names one, else the platform whose program is already there, Win32 before x64. |
 | `visualProlog.run.arguments` | `""` | Arguments of the program **Run** starts. |
-| `visualProlog.debug.adapter` | `""` | The Debug Adapter: its executable, a folder to look in, or a command line. Empty: look in `bin64`, then `bin`, for `vipDA.exe`, or failing that an `.exe` whose name speaks of debugging and an adapter. |
+| `visualProlog.debug.adapter` | `""` | The Debug Adapter: its executable, a folder to look in, or a command line. Empty: look in the installation for `vipDA.exe` — `bin` for a Win32 program, `bin64` for an x64 one, then the other — or failing that an `.exe` whose name speaks of debugging and an adapter. |
 | `visualProlog.debug.builderArguments` | `[]` | Extra arguments for `vipBuilder` when a debug session builds the project. |
 | `visualProlog.debug.arguments` | `""` | Arguments of the program a debug session starts when its configuration names none; split as a command line. |
 | `visualProlog.exclude` | `["**/node_modules/**"]` | Folders that are not searched for `.vipprj` files. |
@@ -89,9 +89,10 @@ When nothing is found, a message offers **Locate…** (pick `vipBuilder.exe`; th
 Since version 11 Visual Prolog debugs through a **Debug Adapter**: a separate program of the installation that connects to the debugged process and speaks the Debug Adapter Protocol. VS Code speaks that protocol too, so the extension starts the adapter of the installation and hands it the session: the project, the platform, the program, its working directory and arguments, and the debug directory with the symbols.
 
 - **Debug** — in the command palette, on the editor title bar, and in the Explorer's context menu of a `.vipprj` file — builds the platform it debugs and starts the session. No `launch.json` is needed; F5 in a Visual Prolog file asks for the project to debug when there is none.
-- The adapter is `vipDA.exe` in `bin64` (then `bin`) of the installation. The search also takes an `.exe` whose name tells of debugging and an adapter; if your installation names it differently, set `visualProlog.debug.adapter` to the executable, to a folder, or to a command line.
+- The adapter is `vipDA.exe` of the installation, matched to the bitness of the program: `binipDA.exe` (32-bit) for a Win32 program, `bin64ipDA.exe` (64-bit) for an x64 one. The 64-bit adapter stops a Win32 program with a WOW64 exception and never hits a breakpoint. The search also takes an `.exe` whose name tells of debugging and an adapter; if your installation names it differently, set `visualProlog.debug.adapter` to the executable, to a folder, or to a command line.
 - Building is the default before debugging and can be turned off in the configuration; the build is a task of the usual kind, so its problems appear in the Problems panel, and a failed build does not start the session.
 - `vipDA.exe` is close to the protocol but not quite: it frames messages with Visual Prolog's `ContentLength:` header (not DAP's `Content-Length:`), wants the launch data as a camelCase `launchInfo` object, wants the installation's `appData\_Rules` folder in `initialize`, and cannot read the pipes Node creates for a child process. The extension's bridge translates the framing and the messages and starts the adapter through a small PowerShell helper (`resources/vipDapPipe.ps1`) with .NET's pipes.
+- The debugged program runs in its own console window, as a Windows Terminal window titled with the program's path, so its output and input work there; `"adapterArguments": ["/nopresent"]` hides that window and the program's output with it.
 - What passes between VS Code and the adapter is logged in the Output panel under **Visual Prolog**: the DAP messages and the adapter's exit code, which is the first place to look when a session does not start or breakpoints stay hollow.
 - Breakpoints are set in `.pro`, `.cl`, `.i`, `.ph` and `.pack` files; the extension contributes the `visual-prolog` language to VS Code's breakpoint support, and the bridge completes the adapter's empty `setBreakpoints` responses so VS Code shows the breakpoints as set.
 
@@ -114,12 +115,12 @@ A configuration of your own in `launch.json` — **Run and Debug → create a la
 | `project` | the project of the active file, else the selected one | The `.vipprj` file to debug. |
 | `platform` | `"auto"` | `Win32`, `x64` or `auto` — the build setting when it names one, else the platform whose program is already there. |
 | `program` | the program the project builds | The program to debug. |
-| `cwd` | the directory of the project file | Working directory of the program, where its `config.json` is. |
+| `cwd` | the directory of the program | Working directory of the program, where its `config.json` is. |
 | `args` | `[]`, or `visualProlog.debug.arguments` | Arguments of the program; a string is split as a command line. |
 | `build` | `true` | Build the project before debugging. |
 | `debugDirectory` | `deb`, `deb64` for x64 | Where the debug information is. |
 | `adapter` | `visualProlog.debug.adapter`, else the adapter found | The Debug Adapter to start. |
-| `adapterArguments` | `[]` | Extra arguments for the Debug Adapter. |
+| `adapterArguments` | `[]` | Extra arguments for the Debug Adapter, e.g. `["/nopresent"]` to hide the program's console window. |
 
 ## Key bindings
 
