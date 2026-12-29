@@ -257,13 +257,13 @@ export class VipDebugAdapterTrackerFactory implements vscode.DebugAdapterTracker
                 return String(message);
             }
         };
-        const tracked = new Set(["initialize", "launch", "setBreakpoints", "configurationDone", "continue", "next", "stepIn", "stepOut", "pause", "disconnect", "threads", "stackTrace"]);
-        const trackedEvents = new Set(["initialized", "stopped", "continued", "exited", "terminated", "breakpoint"]);
+        const tracked = new Set(["initialize", "launch", "setBreakpoints", "configurationDone", "continue", "next", "stepIn", "stepOut", "pause", "disconnect", "threads", "stackTrace", "scopes", "variables", "evaluate", "terminate"]);
+        const trackedEvents = new Set(["initialized", "stopped", "continued", "exited", "terminated", "breakpoint", "thread"]);
         return {
             onWillReceiveMessage: (message) => {
                 const m = message as { type?: string; command?: string; arguments?: unknown };
                 if (m.type === "request" && m.command && tracked.has(m.command)) {
-                    const args = m.command === "initialize" || m.command === "launch" || m.command === "setBreakpoints" ? ` ${text(m.arguments).slice(0, 400)}` : "";
+                    const args = m.arguments === undefined ? "" : ` ${text(m.arguments).slice(0, 400)}`;
                     log.info(`dap → ${m.command}${args}`);
                 } else {
                     log.trace(`dap → ${text(message)}`);

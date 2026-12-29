@@ -69,7 +69,15 @@ export function completeSetBreakpoints(response: DapMessage, request: SetBreakpo
     return { ...response, body: { ...body, breakpoints } };
 }
 
-/** Fixes the adapter's `initialized` event and its non-standard `breakpoint` event. */
+/**
+ * Fixes the adapter's `initialized` event, its non-standard `breakpoint` event, and its `threads`
+ * response.
+ *
+ * `vipDA.exe` lists a thread as `{ "threadId": 40976, "name": "Main thread" }`; the protocol's
+ * `Thread` type has `id`. VS Code keys its thread model by `id`, so without it every thread is
+ * `undefined`: no call stack is requested when the program stops, and requests made from a thread
+ * (`stackTrace`, `continue`, `next`, …) lose their `threadId` and the adapter exits on them.
+ */
 export function normalizeAdapterMessage(message: DapMessage): DapMessage {
     if (message && message.type === "event" && !message.event && message.body === "initialized") {
         return { seq: message.seq, type: "event", event: "initialized" };
@@ -79,6 +87,14 @@ export function normalizeAdapterMessage(message: DapMessage): DapMessage {
             ? { verified: true, ...message.body.breakpoint }
             : message.body.breakpoint;
         return { ...message, body: { ...message.body, reason: "changed", breakpoint } };
+    }
+    if (message && message.type === "response" && message.command === "threads" && message.body && Array.isArray(message.body.threads)) {
+        const threads = message.body.threads.map((thread: DapMessage) =>
+            thread && typeof thread === "object" && thread.id === undefined && thread.threadId !== undefined
+                ? { ...thread, id: thread.threadId }
+                : thread,
+        );
+        return { ...message, body: { ...message.body, threads } };
     }
     return message;
 }
