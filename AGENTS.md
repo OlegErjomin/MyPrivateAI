@@ -5,6 +5,7 @@
 - `GigaChat-App/` is the active app: `gigaAgent` (32-bit console client), `gigaChatDesktop` (window client with the transcript in a WebView2 control, built on the packages of `gigaAgent`) and `mcpServer` (64-bit MCP stdio server with a 1C COM tool).
 - `VIP-Ollama/`, `TestCOM/`, and `Python Exercises/` are separate experiments.
 - `vip-vscode/` is the VS Code extension for Visual Prolog (TypeScript, with its own `package.json`, `npm run compile` and `npm test`): coloring, outline and folding, `vipBuilder` tasks that put the builder's problems in the Problems panel, and a New Class wizard. `vip-vscode/README.md` has the rest.
+- `create-vip/` is the npm package behind `npx create-vip <name> --template console|dll|service`: it scaffolds a Visual Prolog project from the installation's `appData\ProjectTemplates`, expanded as the IDE's project wizard expands them. Plain Node, no dependencies; `npm test` there (`VIP_BUILD_TEST=1` also builds one project of each kind). `create-vip/README.md` has the rest.
 - Load the repo-local `visual-prolog` skill (`skills/visual-prolog/SKILL.md`) before editing `.pro`/`.cl`/`.i`/`.pack`.
 
 ## Build and run

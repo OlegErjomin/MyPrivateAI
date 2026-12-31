@@ -1,0 +1,33 @@
+{
+  "name": "create-vip",
+  "version": "0.1.0",
+  "description": "Scaffold a Visual Prolog project from the IDE's project templates: console application, DLL, Windows service.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OlegErjomin/MyPrivateAI.git",
+    "directory": "create-vip"
+  },
+  "bin": {
+    "create-vip": "bin/create-vip.js"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "visual prolog",
+    "prolog",
+    "vip",
+    "pdc",
+    "scaffold",
+    "boilerplate",
+    "create"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
