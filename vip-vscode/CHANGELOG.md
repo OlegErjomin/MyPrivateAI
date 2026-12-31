@@ -1,5 +1,10 @@
 # Change Log
 
+## 0.1.3
+
+- **Go to Definition** on a name: to its declaration, from a declaration to its clauses and back; `class::pred` is found in the project's packages and in the PFC, a bare name where Visual Prolog looks for it. **Hover** shows the declaration as written, its comment and its file; **signature help** in a call; **Go to Symbol in Workspace** over the project and the PFC; completion after `scope::`, after `This:` and on a word.
+- The PFC and the sources of the project in work are indexed in the background, once; the status bar says so while it lasts.
+
 ## 0.1.2
 
 - The adapter is picked to match the program's bitness: a Win32 program gets `bin\vipDA.exe`, an x64 program `bin64\vipDA.exe`. The 64-bit adapter on a Win32 program stopped with a WOW64 exception and never hit a breakpoint.
