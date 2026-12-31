@@ -66,10 +66,11 @@ function skipAtString(text: string, start: number, blank: Blanker): number {
 
 /**
  * Returns `text` with every character of a comment or a string literal replaced by a space.
- * The result has the same length and the same line breaks, so a position in it is the same
- * position in the original, and structural regular expressions only ever see code.
+ * The result has the same length and the same line breaks, so that a position in it is the same
+ * position in the original, and structural regular expressions only ever see code. With
+ * `keepStrings` the literals stay — for text that is shown, where a constant's value matters.
  */
-export function stripCommentsAndStrings(text: string): string {
+export function stripCommentsAndStrings(text: string, keepStrings = false): string {
     const out = text.split("");
     const blank: Blanker = (from, to) => {
         for (let i = from; i < to; i++) {
@@ -78,6 +79,7 @@ export function stripCommentsAndStrings(text: string): string {
             }
         }
     };
+    const blankLiteral: Blanker = keepStrings ? () => undefined : blank;
     let blockDepth = 0;
     let i = 0;
     while (i < text.length) {
@@ -114,9 +116,9 @@ export function stripCommentsAndStrings(text: string): string {
             blockDepth = 1;
             i += 2;
         } else if (c === '"' || c === "'") {
-            i = skipQuoted(text, c, i, blank);
+            i = skipQuoted(text, c, i, blankLiteral);
         } else if (c === "@" && text[i + 1] !== undefined && !/[A-Za-z0-9_\s]/.test(text[i + 1])) {
-            i = skipAtString(text, i, blank);
+            i = skipAtString(text, i, blankLiteral);
         } else {
             i++; // code, or `@T`: a type parameter
         }

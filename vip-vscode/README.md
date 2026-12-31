@@ -1,6 +1,6 @@
 # Visual Prolog for VS Code
 
-Language support and toolchain integration for **Visual Prolog** (PDC, tested with 12.7) in VS Code: coloring, snippets, an outline, folding, building with `vipBuilder` and the problems in the Problems panel, running the program, debugging through the Debug Adapter, navigation between the files of a class and a wizard that creates a class.
+Language support and toolchain integration for **Visual Prolog** (PDC, tested with 12.7) in VS Code: coloring, snippets, an outline, folding, go-to-definition, hover and completion over the project and the PFC, building with `vipBuilder` and the problems in the Problems panel, running the program, debugging through the Debug Adapter, navigation between the files of a class and a wizard that creates a class.
 
 ## What it gives you
 
@@ -13,7 +13,14 @@ Language support and toolchain integration for **Visual Prolog** (PDC, tested wi
 - **Outline** and **breadcrumbs**: `namespace › implement › predicates › run`; every predicate, property, fact, domain, constant and clause is listed with its declaration.
 - **Folding** of scopes, sections, declarations, clauses and the `if`, `foreach`, `try` and `match` statements.
 - `#include @"…"` and `#requires @"…"` are links to the file, and path completion inside them; the files are looked up in the include directories of the project and in the installation.
+- **Go to Definition** (`f12`) on a name: to the declaration, from a declaration to its clauses, from a clause back to its declaration. `class::pred` finds the member of that class, in the project or in the PFC; a bare name is looked for where Visual Prolog looks for it — in the scope, in what it supports and `open`s, in the namespaces opened — and by its arity.
+- **Hover**: the declaration as written, its `% @short` / `% @detail` comment, and the file it is in.
+- **Signature help** in a call: the parameters of every predicate of that name and arity, the one under the cursor highlighted.
+- **Go to Symbol in Workspace** (`ctrl+t`): the classes and interfaces of the project and of the PFC by a subsequence of their names, and their members.
+- **Completion**: after `scope::` the members of the scope, after `This:` the object members in reach, on a word the scopes so named and the members in reach. `:` and `\` trigger it; suggestions as you type follow `editor.quickSuggestions` — to have them in Visual Prolog files, set `"[visual-prolog]": {"editor.quickSuggestions": {"other": "on"}}`.
 - **Go to Counterpart File**, in the editor's context menu: `.cl ↔ .pro ↔ .i`, and from a class declaration to the interface it supports.
+
+The PFC and the sources of the project in work are indexed in the background once, the first time anything asks; the status bar says so while it lasts, and a request that comes before it is done waits for it.
 
 **Projects and the toolchain**
 
@@ -130,7 +137,7 @@ A configuration of your own in `launch.json` — **Run and Debug → create a la
 
 ## What it does not do
 
-There is no language server: no completion of predicates, no hover, no go-to-definition across files, no compiler-grade diagnostics while typing. The structure comes from the text of each file; errors come from the builder when you build.
+There is no language server: names are resolved by name, from the declarations of the project's files and of the PFC, and the type of an expression is not inferred. A member through some object (`Stream:close`) is not found; one through `This` or a scope's name (`stdio::errorStream`) is. There are no diagnostics while typing: errors come from the builder when you build.
 
 ## Development
 
@@ -138,10 +145,13 @@ There is no language server: no completion of predicates, no hover, no go-to-def
 npm install
 npm run compile      :: TypeScript
 npm test             :: node --test out/test/ — the logic and the grammars, without VS Code
+npm run test:host    :: the navigation features in a real VS Code, on ..\GigaChat-App
 npm run package      :: the .vsix
 ```
 
-F5 starts the **Extension Development Host**. The grammar is `syntaxes/visual-prolog.tmLanguage.json`; the code that reads a file's structure is `src/structure.ts`, kept free of `vscode` so that it runs in plain Node.
+F5 starts the **Extension Development Host**. The grammar is `syntaxes/visual-prolog.tmLanguage.json`; the code that reads a file's structure is `src/structure.ts`, kept free of `vscode` so that it runs in plain Node. The navigation is three such modules — `src/declarations.ts` reads a file's declarations, `src/symbolIndex.ts` indexes them and resolves names, `src/useSite.ts` reads the name at a cursor — and `src/navigation.ts` wires them to VS Code.
+
+`npm run test:host` starts VS Code with the extension under development, a profile of its own and `..\GigaChat-App` open, and asks the providers for definitions, hovers, signature help, workspace symbols and completion on the agent's sources, as the editor does.
 
 `VIP_BUILD_TEST=1 npm test` also builds, with the real `vipBuilder`, a copy of `GigaChat-App\mcpServer` with classes made from the wizard's templates.
 

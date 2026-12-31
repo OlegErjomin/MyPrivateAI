@@ -2,7 +2,7 @@
   "name": "visual-prolog",
   "displayName": "Visual Prolog",
   "description": "Visual Prolog language support: syntax highlighting, snippets, build, run and debug with vipBuilder and the Debug Adapter, project navigation.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "olegerjomin",
   "repository": {
     "type": "git",
@@ -483,6 +483,7 @@
     "compile": "tsc -p ./",
     "watch": "tsc -w -p ./",
     "test": "node --test out/test/",
+    "test:host": "node scripts/test-host.js",
     "package": "npm run compile && vsce package",
     "make-icon": "node scripts/make-icon.js"
   },

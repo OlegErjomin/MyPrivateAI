@@ -2,9 +2,10 @@
 src/**
 scripts/**
 out/test/**
+out/host/**
 out/**/*.map
 node_modules/**
 tsconfig.json
 .gitignore
 .vscodeignore
-**/*.vsix
+**/*.vsix*
